@@ -1,0 +1,6 @@
+source/bundle/game/
+source/bundle/bundle.json
+source/win/
+source/out/
+__pycache__/
+node_modules/

@@ -1,0 +1,130 @@
+{
+ "version": "1.3.0",
+ "runtime": 1,
+ "notes": [
+  "Kaleb's World is now its own Windows program. No account needed.",
+  "Multiplayer runs over your home network."
+ ],
+ "files": [
+  {
+   "p": "game/fonts/overpass-600.woff2",
+   "s": 17640,
+   "h": "4c0a6833d2b05e7996a0c0faa222b201b68525cd7b838ef066b519b23709169e"
+  },
+  {
+   "p": "game/fonts/overpass-700.woff2",
+   "s": 17596,
+   "h": "efc3890caf644b14d1fd3df363637860e5fc241157918f7afc311f5d94b1c0ad"
+  },
+  {
+   "p": "game/fonts/overpass-800.woff2",
+   "s": 17536,
+   "h": "76a7959d2e62c943c6b66b07939856a290003301baf03dcb2a71d5be674b23eb"
+  },
+  {
+   "p": "game/index.html",
+   "s": 34665,
+   "h": "bfd3b25c7c406c8bdc5ae9cd0dc1ef47a68c3e7b25163bfb1c01a0b138df2e62"
+  },
+  {
+   "p": "game/js/ai.js",
+   "s": 24917,
+   "h": "0f1bda6874817d69ac17c2114c99cc9fec6350d0567a1f5a2ac1b7053b0f5fb8"
+  },
+  {
+   "p": "game/js/app.js",
+   "s": 6780,
+   "h": "f39b26243c67c1450ce9d1cfaf23a94b3abf6f363c1f16cb7e131f5ef505c3b8"
+  },
+  {
+   "p": "game/js/boss.js",
+   "s": 11567,
+   "h": "368ae736fcb2f8b448d539c626e3746ce5c1a399d569143b00e8b264edce9dd5"
+  },
+  {
+   "p": "game/js/cars.js",
+   "s": 32409,
+   "h": "d63b0c6c3a55f6a83b95ddb8da4dfa95ea52225d2b5dc0078f867312e2f28003"
+  },
+  {
+   "p": "game/js/combat.js",
+   "s": 64350,
+   "h": "85bbf8c3beabd7df7d27a1ac6c4a6d5054d5f414cd1a22412bc67f8e8d90673c"
+  },
+  {
+   "p": "game/js/core.js",
+   "s": 21423,
+   "h": "c5ad656f14b2af3cfa05a93976b97d2290e99539aee37659231de30e8d8bb2b4"
+  },
+  {
+   "p": "game/js/figures.js",
+   "s": 40464,
+   "h": "cd8673070a6701557b0929383d7cfadd6b4287c301092a1df5ac74a09ba9a14d"
+  },
+  {
+   "p": "game/js/game.js",
+   "s": 89528,
+   "h": "02014e614e24b81632c8e7fd871aaea49ed44b4478a9bf7cae8e96e34ea5731c"
+  },
+  {
+   "p": "game/js/match.js",
+   "s": 18979,
+   "h": "a6a2da22ec40cbce520f32ff9f3508ece866be0ede6a306676c38b897c9e20fa"
+  },
+  {
+   "p": "game/js/more.js",
+   "s": 33543,
+   "h": "70f47b0c46539eba79166064d71e3f6f8d1bafc4745d0555f9289a3ffff11e49"
+  },
+  {
+   "p": "game/js/net.js",
+   "s": 37173,
+   "h": "b679b549bc496e8316e41d15d7e891d79d615b485e9136c4c8d8a72be5f606bf"
+  },
+  {
+   "p": "game/js/pcgfx.js",
+   "s": 42320,
+   "h": "b0160ba97b7257a3fbd8f1bad2800cf22ecbce23eded963b141e38c3bd6c6e1e"
+  },
+  {
+   "p": "game/js/pcplay.js",
+   "s": 19539,
+   "h": "53f1d5ef4c8413b6b1ba0c6aa5479a80fcceb13e4130290446242df7d5ab29d1"
+  },
+  {
+   "p": "game/js/pieces.js",
+   "s": 92165,
+   "h": "59b04f35502e7dcbc9a6a0003c3d5407d3c42f88591e4dcc67066db0c454413b"
+  },
+  {
+   "p": "game/js/play.js",
+   "s": 13112,
+   "h": "15f7e81f2942c76bcd21d418f084acebadb583c4bd31d3002fb3efef03bdf294"
+  },
+  {
+   "p": "game/js/rides.js",
+   "s": 26638,
+   "h": "3adc78e08f56540795427a61f42a7b84c6b10288604deba41c4b5e9e9f8711a9"
+  },
+  {
+   "p": "game/js/three.min.js",
+   "s": 669884,
+   "h": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+  },
+  {
+   "p": "lan.js",
+   "s": 5359,
+   "h": "d8dc19d35f2fa5131dbfa8d050314c3b43797ef40f4649ad6011d02c09e11ccd"
+  },
+  {
+   "p": "main.js",
+   "s": 4587,
+   "h": "0ae3e5fe983161aeebb0e0969973010466a4cece6d6ac92fe371e4f2f2a8a337"
+  },
+  {
+   "p": "preload.js",
+   "s": 577,
+   "h": "80b263ce676d0a1ca21eed35f9704fe7fef66a8ed4858d422a47012f44771a7d"
+  }
+ ]
+}
