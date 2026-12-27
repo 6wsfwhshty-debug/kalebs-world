@@ -385,67 +385,84 @@ function writeDamage(parts) { dmN = 0; for (const p of parts) { p.d0 = p.dn = 0;
 const RW = 6;                                      // half width with pavements
 const roadHash = new Map(), rk = (x, z) => ((x + 2000) / 16 | 0) * 1000 + ((z + 2000) / 16 | 0);
 function rehashRoads() { roadHash.clear(); W.roads.forEach((r, ri) => r.p.forEach((p, i) => { if (i === r.p.length - 1) return; const k = rk(p[0], p[2]); let a = roadHash.get(k); if (!a) roadHash.set(k, a = []); a.push([ri, i]); })); }
+const _nr = new Map();
+// the nearest road, and the height of the road surface here. Where roads come together their heights are blended, so they always meet flush
 function nearRoad(x, z, max = 16) {
-  let best = null, bd = max; const sp = Math.max(1, Math.ceil(max / 16)); const cx = (x + 2000) / 16 | 0, cz = (z + 2000) / 16 | 0;
+  let best = null, bd = max; _nr.clear(); const sp = Math.max(1, Math.ceil(max / 16)); const cx = (x + 2000) / 16 | 0, cz = (z + 2000) / 16 | 0;
   for (let i = -sp; i <= sp; i++) for (let j = -sp; j <= sp; j++) for (const [ri, k] of roadHash.get((cx + i) * 1000 + cz + j) || []) {
     const p = W.roads[ri]?.p; if (!p) continue; const a = p[k], b = p[k + 1], dx = b[0] - a[0], dz = b[2] - a[2], t = clamp(((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1), 0, 1), px = a[0] + dx * t, pz = a[2] + dz * t, d = Math.hypot(x - px, z - pz);
+    if (d < 15) { const q = _nr.get(ri); if (!q || d < q[0]) _nr.set(ri, [d, a[1] + (b[1] - a[1]) * t]); }
     if (d < bd) { bd = d; best = { d, x: px, z: pz, h: lerp(a[1], b[1], t), ri, k, dx, dz }; }
-  } return best;
+  }
+  if (best && _nr.size > 1) { let s = 0, w = 0; for (const [d, h] of _nr.values()) { const f = 1 - d / 15, q = f * f / (d * d * d + .06); s += q * h; w += q; } if (w) best.h = s / w; } return best;
 }
-const roadTex = (() => {
-  const c = document.createElement('canvas'); c.width = 192; c.height = 128; const g = c.getContext('2d'), R = rng(4);
-  g.fillStyle = '#55585b'; g.fillRect(0, 0, 192, 128); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${R() < .5 ? '20,22,24' : '150,150,150'},${R() * .16})`; g.fillRect(32 + R() * 128, R() * 128, 2, 2); }
-  for (const x of [58, 78, 114, 134]) { const q = g.createLinearGradient(x - 9, 0, x + 9, 0); q.addColorStop(0, 'rgba(20,20,22,0)'); q.addColorStop(.5, 'rgba(20,20,22,.22)'); q.addColorStop(1, 'rgba(20,20,22,0)'); g.fillStyle = q; g.fillRect(x - 9, 0, 18, 128); }
-  for (const x of [0, 162]) { g.fillStyle = '#b9b4aa'; g.fillRect(x, 0, 30, 128); g.fillStyle = 'rgba(70,66,60,.45)'; for (let y = 0; y < 128; y += 32) g.fillRect(x, y, 30, 1.5); }
-  g.fillStyle = '#dcd8ce'; g.fillRect(29, 0, 4, 128); g.fillRect(159, 0, 4, 128); g.fillStyle = '#efe9d6'; g.fillRect(94, 18, 4, 60);
-  const t = new T.CanvasTexture(c); t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
-})();
-const roadMesh = new T.Mesh(new T.BufferGeometry(), [0, 1, 2, 3].map(i => window.PCX ? PCX.road(i, roadTex) : new T.MeshLambertMaterial({ map: roadTex, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -i * 2, polygonOffsetUnits: -i * 4 }))); roadMesh.receiveShadow = true; roadMesh.frustumCulled = false;
-let roadParts = [], lamps = [], nodes = [], roadSigns = [];
 const dirAt = (p, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1; return [(b[0] - a[0]) / l, (b[2] - a[2]) / l]; };
+const roadMesh = new T.Mesh(new T.BufferGeometry(), [PCX.road(0), PCX.road(1)]), railMesh = new T.Mesh(new T.BufferGeometry(), PCX.rail()); for (const m of [roadMesh, railMesh]) { m.receiveShadow = true; m.frustumCulled = false; } railMesh.castShadow = true;
+let lampsAll = []; function trimLamps() { const L = W.objs.filter(o => o.t === 'sta' || o.t === 'stop'); lamps = lampsAll.filter(([x, , z]) => !L.some(o => inObj(o, x, z, o.t === 'sta' ? .4 : .5))); updateLamps(); PCX.litMap?.(); }
+let roadParts = [], lamps = [], nodes = [], roadSigns = [];
+// how far a spot is from the middle of the nearest road, with the corners of junctions rounded off. Under 4 is roadway, under 6 is pavement
+const roadWedge = (x, z, a, b) => { const l = Math.hypot(x, z); if (!b) return l - 3; const t1 = x * a[0] + z * a[1], t2 = x * b[0] + z * b[1]; if (t1 <= 0 || t2 <= 0) return 99; const d1 = Math.abs(x * a[1] - z * a[0]), d2 = Math.abs(x * b[1] - z * b[0]), k = 5 * smooth(0, 3.5, Math.min(t1, t2)), h = Math.max(k - Math.abs(d1 - d2), 0) / Math.max(k, .01); return Math.min(d1, d2) - h * h * k * .25 + Math.max(0, l - 11) * 1.2; };
+const roadD = (x, z) => { let d = nearRoad(x, z, 16)?.d ?? 99; for (const n of nodes) if (Math.abs(n.x - x) < 17 && Math.abs(n.z - z) < 17) for (const [a, b] of n.w) d = Math.min(d, roadWedge(x - n.x, z - n.z, a, b)); return d; };
 function updateRoads() {
-  rehashRoads(); const P = [], UV = [], I = [], I1 = [], I2 = [], I3 = []; roadParts = []; lamps = []; roadSigns = [];
-  const part = (x, y, z, sx, sy, sz, ry, c, mat, solid) => roadParts.push(makePart('box', M4(x, y, z, sx, sy, sz, 0, ry), c, { mat }, solid ? { k: 'box', x, z, c: Math.cos(ry), s: Math.sin(ry), hx: sx / 2, hz: sz / 2, y0: y, y1: y + sy } : null));
-  W.roads.forEach((r, ri) => {
-    const p = r.p, lift = (ri % 5) * .012; let s = 0;
-    p.forEach((q, i) => {
-      const [dx, dz] = dirAt(p, i), nx = -dz, nz = dx, o = P.length / 3; if (i) s += Math.hypot(q[0] - p[i - 1][0], q[2] - p[i - 1][2]);
-      const y = q[1] + lift, br = hAt(q[0], q[2]) < q[1] - 1.6;
-      for (const [a, b, u] of [[-RW, -1.1, .01], [-RW, 0, .02], [RW, 0, .98], [RW, -1.1, .99]]) { P.push(q[0] + nx * a, y + b, q[2] + nz * a); UV.push(u, s / 8); }
-      if (i) for (let k = 0; k < 3; k++) { const a = o - 4 + k, b = o + k; I.push(a, a + 1, b, a + 1, b + 1, b); }
-      const ry = Math.atan2(dx, dz);
-      if (br) { for (const e of [-1, 1]) part(q[0] + nx * e * 5.8, q[1], q[2] + nz * e * 5.8, .22, 1.05, 4.2, ry, 0xd8d2c6, 3, 1); if (i % 5 === 2) { part(q[0], hAt(q[0], q[2]) - 3, q[2], 8.5, q[1] - hAt(q[0], q[2]) + 2.1, 1.5, ry, 0xb8b2a6, 3); part(q[0], q[1] - 1.3, q[2], 12.4, .9, 1.9, ry, 0xc4beb2, 3); } }
-      if (i % 7 === 3 && i < p.length - 1) { const e = (i / 7 | 0) % 2 ? 1 : -1, x = q[0] + nx * e * 5.2, z = q[2] + nz * e * 5.2; let ok = true; for (let j = 0; j < W.roads.length; j++) if (j !== ri) { const c = nearRoad(x, z, 6); if (c && c.ri !== ri) ok = false; break; } if (ok) lamps.push([x, q[1], z, Math.atan2(-nx * e, -nz * e)]); }
-    });
-  });
-  // junctions: find every place roads meet, then lay one clean crossing there
-  nodes = []; const node = (x, y, z) => { if (!nodes.some(n => Math.hypot(n.x - x, n.z - z) < 6)) nodes.push({ x, y, z, arms: [], ends: [] }); };
+  rehashRoads(); roadParts = []; lamps = []; roadSigns = [];
+  const part = (x, y, z, sx, sy, sz, ry, c, mat) => roadParts.push(makePart('box', M4(x, y, z, sx, sy, sz, 0, ry), c, { mat }, null));
+  // find every place roads meet or stop
+  nodes = []; const node = (x, y, z) => { if (!nodes.some(n => Math.hypot(n.x - x, n.z - z) < 6)) nodes.push({ x, y, z, arms: [], ends: [], w: [] }); };
   W.roads.forEach((r, ri) => { const p = r.p; for (let j = 0; j < ri; j++) { const b = W.roads[j].p; for (let i = 0; i < p.length - 1; i++) for (let k = 0; k < b.length - 1; k++) {
     const a0 = p[i], a1 = p[i + 1], b0 = b[k], b1 = b[k + 1]; if (Math.abs(a0[0] - b0[0]) > 9 || Math.abs(a0[2] - b0[2]) > 9) continue;
     const rx = a1[0] - a0[0], rz = a1[2] - a0[2], sx = b1[0] - b0[0], sz = b1[2] - b0[2], den = rx * sz - rz * sx; if (Math.abs(den) < 1) continue; const t = ((b0[0] - a0[0]) * sz - (b0[2] - a0[2]) * sx) / den, u = ((b0[0] - a0[0]) * rz - (b0[2] - a0[2]) * rx) / den; if (t < 0 || t > 1 || u < 0 || u > 1) continue; node(a0[0] + rx * t, lerp(a0[1], a1[1], t), a0[2] + rz * t); } } });
   W.roads.forEach(r => { for (const q of [r.p[0], r.p[r.p.length - 1]]) node(q[0], q[1], q[2]); });
-  const poly = (x, y, z, r, n, a0, u) => { const I = u < .2 ? I1 : I2; const o = P.length / 3; P.push(x, y, z); UV.push(u, .8); for (let i = 0; i <= n; i++) { const a = a0 + i / n * 6.2832; P.push(x + Math.sin(a) * r, y, z + Math.cos(a) * r); UV.push(u, .8); if (i) I.push(o, o + i, o + i + 1); } };
-  const quad = (x, y, z, dx, dz, a0, a1, b0, b1, u, v) => { const I = u < .2 ? I1 : u > .45 ? I3 : I2; const o = P.length / 3; for (const [a, b] of [[a0, b0], [a1, b0], [a1, b1], [a0, b1]]) { P.push(x + dx * a - dz * b, y, z + dz * a + dx * b); UV.push(u, v); } I.push(o, o + 2, o + 1, o, o + 3, o + 2); };
+  const stops = W.roads.map(() => []);   // where along each road its markings stop for a junction
   for (const n of nodes) {
-    W.roads.forEach((r, ri) => { let bi = -1, bd = 5; r.p.forEach((q, i) => { const d = Math.hypot(q[0] - n.x, q[2] - n.z); if (d < bd) { bd = d; bi = i; } }); if (bi < 0) return; const L = r.p.length - 1; for (const [ok, e] of [[bi > 0, -1], [bi < L, 1]]) { if (!ok) continue; const q = r.p[clamp(bi + e * 3, 0, L)], dx = q[0] - n.x, dz = q[2] - n.z, l = Math.hypot(dx, dz); if (l < 6) continue; const a = Math.atan2(dx, dz); n.ends.push([ri, bi, e]); if (!n.arms.some(m => Math.abs(Math.atan2(Math.sin(m[2] - a), Math.cos(m[2] - a))) < .3)) n.arms.push([dx / l, dz / l, a]); } });
-    const A = n.arms, y = n.y; if (!A.length) continue;
-    if (A.length === 1) { poly(n.x, y + .055, n.z, 9, 20, 0, .07); poly(n.x, y + .07, n.z, 7, 20, 0, .3); quad(n.x, y + .072, n.z, A[0][0], A[0][1], 0, 10, -4, 4, .3, .8); continue; }
-    if (A.length === 2 && Math.abs(A[0][0] * A[1][0] + A[0][1] * A[1][1]) > .93) continue;
-    if (A.length > 2) { const [ax, az, an] = A[0], x = n.x + (ax - az) * 6.6, z = n.z + (az + ax) * 6.6; roadParts.push(makePart('cyl', M4(x, y, z, .09, 3.3, .09), 0x8f9498, {}, null)); for (const k of [0, 1]) for (const s of [0, 1]) roadSigns.push({ i: 14 + k, m: M4(x + Math.sin(an + k * Math.PI / 2 + s * Math.PI) * .03, y + 3.05 - k * .52, z + Math.cos(an + k * Math.PI / 2 + s * Math.PI) * .03, 1.9, .475, 1, 0, an + k * Math.PI / 2 + s * Math.PI) }); }
-    const [dx, dz] = A[0]; quad(n.x, y + .055, n.z, dx, dz, -6, 6, -6, 6, .07, .8); quad(n.x, y + .07, n.z, dx, dz, -4, 4, -4, 4, .3, .8);
-    for (const [ax, az] of A) { quad(n.x, y + .072, n.z, ax, az, 0, 6.6, -4, 4, .3, .8); if (A.length > 2) for (let k = 0; k < 6; k++) quad(n.x, y + .085, n.z, ax, az, 6.7, 8.7, -3.7 + k * 1.3, -3.1 + k * 1.3, .5, .6); }
+    W.roads.forEach((r, ri) => { let bi = -1, bd = 5; r.p.forEach((q, i) => { const d = Math.hypot(q[0] - n.x, q[2] - n.z); if (d < bd) { bd = d; bi = i; } }); if (bi < 0) return; const L = r.p.length - 1; for (const [ok, e] of [[bi > 0, -1], [bi < L, 1]]) { if (!ok) continue; const q = r.p[clamp(bi + e * 3, 0, L)], dx = q[0] - n.x, dz = q[2] - n.z, l = Math.hypot(dx, dz); if (l < 6) continue; const a = Math.atan2(dx, dz); n.ends.push([ri, bi, e, a]); if (!n.arms.some(m => Math.abs(wrapA(m[2] - a)) < .3)) n.arms.push([dx / l, dz / l, a]); } });
+    const A = n.arms, y = n.y = nearRoad(n.x, n.z)?.h ?? n.y; n.r = 0; if (!A.length) continue; if (A.length === 1) { n.w.push([A[0], null]); n.r = 9.6; stops[n.ends[0][0]].push([n.ends[0][1], n.ends[0][2], 5, 0]); continue; }
+    if (A.length === 2 && Math.abs(wrapA(A[0][2] - A[1][2])) > 2.77) continue; n.r = 15;
+    for (let i = 0; i < A.length; i++) for (let j = 0; j < i; j++) { const d = Math.abs(wrapA(A[i][2] - A[j][2])); if (d < 2.7) n.w.push([A[i], A[j]]); }
+    for (const [ri, bi, e, a] of n.ends) { let st = A.length > 2 ? 6.6 : 5; for (const m of A) { const d = Math.abs(wrapA(m[2] - a)); if (d > .3 && d < 2.7) st = Math.max(st, (6.2 + 4 * Math.cos(d)) / Math.sin(d)); } stops[ri].push([bi, e, Math.min(st, 24), A.length > 2 ? 1 : 0]); }
+    if (A.length > 2) { const [ax, az, an] = A[0]; for (let q = 6.6; q < 15; q += .6) { const x = n.x + (ax - az) * q, z = n.z + (az + ax) * q; if (roadD(x, z) < 5) continue; roadParts.push(makePart('cyl', M4(x, y - .4, z, .09, 3.7, .09), 0x8f9498, {}, null)); for (const k of [0, 1]) for (const s of [0, 1]) roadSigns.push({ i: 14 + k, m: M4(x + Math.sin(an + k * Math.PI / 2 + s * Math.PI) * .03, y + 3.05 - k * .52, z + Math.cos(an + k * Math.PI / 2 + s * Math.PI) * .03, 1.9, .475, 1, 0, an + k * Math.PI / 2 + s * Math.PI) }); break; } }
   }
-  lamps = lamps.filter(l => !nodes.some(n => Math.hypot(n.x - l[0], n.z - l[2]) < 9.5));
-  const g = roadMesh.geometry; g.dispose(); const n = new T.BufferGeometry(); n.setAttribute('position', new T.Float32BufferAttribute(P, 3)); n.setAttribute('uv', new T.Float32BufferAttribute(UV, 2)); const Nn = new Float32Array(P.length); for (let i = 1; i < Nn.length; i += 3) Nn[i] = 1; n.setAttribute('normal', new T.BufferAttribute(Nn, 3)); { let s = 0; const all = []; [I, I1, I2, I3].forEach((q, i) => { n.addGroup(s, q.length, i); s += q.length; for (const v of q) all.push(v); }); n.setIndex(all); } roadMesh.geometry = n; roadMesh.visible = P.length > 0;
-  updateLamps(); updateCars();
+  // a lamp on two corners of every junction, and one at the end of a dead end
+  for (const n of nodes) { if (!n.r) continue; let k = 0; const A = [...n.arms].sort((a, b) => a[2] - b[2]); for (let i = 0; i < A.length && k < 2; i++) { const a = A[i][2], b = A[(i + 1) % A.length][2] + (i === A.length - 1 ? 6.2832 : 0); if (A.length > 1 && b - a < .7) continue; const m = A.length > 1 ? (a + b) / 2 : a + Math.PI; if (A.length > 2 && k === 1 && Math.abs(wrapA(m - n.la)) < 1.6) continue; for (let q = 5; q < 14; q += .4) { const x = n.x + Math.sin(m) * q, z = n.z + Math.cos(m) * q; if (roadD(x, z) < 5.15) continue; lamps.push([x, nearRoad(x, z, 24).h - .05, z, m + Math.PI]); n.la = m; k++; break; } } }
+  const P = [], Q = [], UV = [], J = [], I = [], I1 = [], RP = [], RN = [], RC = [], RI = [], XS = [-RW, -RW, -4, 0, 4, RW, RW];
+  W.roads.forEach((r, ri) => {
+    const p = r.p, S = [], SL = [0]; for (let i = 1; i < p.length; i++) SL.push(SL[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][2] - p[i - 1][2])); const mk = stops[ri].map(([bi, e, st, x]) => [SL[bi], e, st, x]);
+    // a cross-section every two metres
+    for (let i = 0; i < p.length; i++) for (const t of i < p.length - 1 ? [0, .5] : [0]) { const a = p[i], b = p[Math.min(i + 1, p.length - 1)], d0 = dirAt(p, i), d1 = dirAt(p, Math.min(i + 1, p.length - 1)), dx = lerp(d0[0], d1[0], t), dz = lerp(d0[1], d1[1], t), l = Math.hypot(dx, dz) || 1, s = { x: lerp(a[0], b[0], t), z: lerp(a[2], b[2], t), dx: dx / l, dz: dz / l, s: lerp(SL[i], SL[Math.min(i + 1, p.length - 1)], t), i: i + t }; s.y = XS.map(o => nearRoad(s.x - s.dz * o, s.z + s.dx * o, 20)?.h ?? lerp(a[1], b[1], t)); S.push(s); }
+    S.forEach((s, i) => {
+      const o = P.length / 3, A = S[Math.max(0, i - 1)], B = S[Math.min(S.length - 1, i + 1)], ds = (B.s - A.s) || 1; let j = 99, jd = 0; for (const [at, e, st, x] of mk) { const v = Math.abs(s.s - at) - st, side = Math.sign(s.s - at) || e; if (side === e && v < j) { j = v; jd = x ? -e : 0; } else if (Math.abs(s.s - at) < 1 && -st < j) { j = -st; } }
+      XS.forEach((q, k) => { const sk = k === 0 || k === 6, g = (B.y[k] - A.y[k]) / ds, h = (s.y[5] - s.y[1]) / 12, nx = -s.dx * g + s.dz * h, nz = -s.dz * g - s.dx * h, l = Math.hypot(nx, 1, nz); P.push(s.x - s.dz * q, s.y[k] - (sk ? 1.1 : 0), s.z + s.dx * q); Q.push(nx / l, 1 / l, nz / l); UV.push(sk ? q * 1.02 : q, s.s); J.push(j, jd); if (i && k < 6) { const a = o - 7 + k, b = o + k; I.push(a, a + 1, b, a + 1, b + 1, b); } });
+    });
+    // lamps, one side then the other
+    for (let i = 3; i < p.length - 1; i += 7) { const [dx, dz] = dirAt(p, i), e = (i / 7 | 0) % 2 ? 1 : -1, x = p[i][0] - dz * e * 5.2, z = p[i][2] + dx * e * 5.2; if (roadD(x, z) < 5 || nodes.some(n => n.r && Math.hypot(n.x - x, n.z - z) < 9.5)) continue; lamps.push([x, nearRoad(x, z).h - .05, z, Math.atan2(dz * e, -dx * e)]); }
+    // piers under bridges
+    for (let i = 2; i < p.length; i += 5) { const q = p[i], g = hAt(q[0], q[2]), [dx, dz] = dirAt(p, i), ry = Math.atan2(dx, dz); if (g < q[1] - 2.2) { part(q[0], g - 3, q[2], 8.5, q[1] - g + 1.9, 1.5, ry, 0xb8b2a6, 3); part(q[0], q[1] - 1.75, q[2], 12.2, .9, 1.9, ry, 0xc4beb2, 3); } }
+    // barriers: one smooth ribbon that follows the grade, steel on a drop and concrete on a bridge
+    for (const e of [-1, 1]) {
+      const K = S.map(s => { const at = o => [s.x - s.dz * o * e, s.z + s.dx * o * e], y = s.y[e < 0 ? 1 : 5], [ax, az] = at(5.75), D = roadD(ax, az); s.r = [ax, y, az]; s.no = D < 5.45; s.br = y - hAt(ax, az) > 2.2; const [bx, bz] = at(12.5), [cx, cz] = at(16.5); return !s.no && (s.br || y - hAt(bx, bz) > 1.2 && y - hAt(cx, cz) > 2); });
+      let lastOn = -99; for (let i = 0; i < K.length; i++) if (K[i]) { if (i - lastOn < 12) { let ok = true; for (let k = lastOn + 1; k < i; k++) if (S[k].no) ok = false; if (ok) for (let k = lastOn + 1; k < i; k++) K[k] = true; } lastOn = i; }
+      for (let i = 0; i < K.length; i++) { if (!K[i]) continue; let j = i; while (j + 1 < K.length && K[j + 1]) j++; if (j - i >= 4) { const run_ = []; for (let k = Math.max(0, i - 1); k <= Math.min(K.length - 1, j + 1); k++) if (!S[k].no) run_.push({ ...S[k], p: S[k].r }); ribbon(run_, e, run_.filter(q => q.br).length > run_.length * .3); } i = j; }
+    }
+  });
+  // [out, up] outline of each barrier, wound the same way
+  function ribbon(L, e, conc) {
+    if (L.length < 3) return; const F = conc ? [[-.24, -.3], [-.24, .1], [-.13, .34], [-.09, .84], [-.15, .86], [-.15, .99], [.15, .99], [.15, .86], [.09, .84], [.24, -.3]] : [[-.03, .42], [-.085, .47], [-.085, .52], [-.02, .58], [-.02, .62], [-.085, .68], [-.085, .73], [-.03, .78], [.0, .78], [.0, .42]], n = L.length, dy = k => conc ? 0 : -(k < 1 || k > n - 2 ? .85 : k < 2 || k > n - 3 ? .22 : 0), col_ = conc ? [.60, .585, .55] : [.60, .625, .64];
+    const vert = (q, u, v, nx, ny, c, k) => { const ox = -q.dz * e, oz = q.dx * e; RP.push(q.p[0] + ox * u, q.p[1] + v + dy(k), q.p[2] + oz * u); RN.push(ox * nx, ny, oz * nx); RC.push(...c); return RP.length / 3 - 1; };
+    for (let f = 0; f < F.length; f++) { const a = F[f], b = F[(f + 1) % F.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l; L.forEach((q, k) => { const i = vert(q, a[0], a[1], nx, ny, col_, k); vert(q, b[0], b[1], nx, ny, col_, k); if (k) RI.push(i - 2, i - 1, i, i - 1, i + 1, i); }); }
+    const box = (q, u, v0, v1, w, d, c) => { const o = RP.length / 3, ox = -q.dz * e, oz = q.dx * e; for (const [nx, ny, nz, C4_] of [[1, 0, 0, [[1, 0, -1], [1, 0, 1], [1, 1, 1], [1, 1, -1]]], [-1, 0, 0, [[-1, 0, 1], [-1, 0, -1], [-1, 1, -1], [-1, 1, 1]]], [0, 0, 1, [[1, 0, 1], [-1, 0, 1], [-1, 1, 1], [1, 1, 1]]], [0, 0, -1, [[-1, 0, -1], [1, 0, -1], [1, 1, -1], [-1, 1, -1]]], [0, 1, 0, [[-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]]]]) { const i = RP.length / 3; for (const [a, b, g] of C4_) { RP.push(q.p[0] + ox * (u + a * w) + q.dx * g * d, q.p[1] + (b ? v1 : v0), q.p[2] + oz * (u + a * w) + q.dz * g * d); RN.push(ox * nx + q.dx * nz, ny, oz * nx + q.dz * nz); RC.push(...c); } RI.push(i, i + 1, i + 2, i, i + 2, i + 3); } };
+    L.forEach((q, k) => { if (!conc && k > 1 && k < n - 2) { box(q, .1, -.6, .74, .04, .055, [.46, .48, .49]); box(q, .03, .48, .72, .035, .05, [.40, .42, .43]); } if (conc && (k === 0 || k === n - 1)) box(q, 0, -.3, 1.12, .27, .3, [.64, .62, .585]);
+      if (!k) return; const a = L[k - 1], hz = Math.hypot(q.p[0] - a.p[0], q.p[2] - a.p[2]) / 2 + .05, ry = Math.atan2(q.p[0] - a.p[0], q.p[2] - a.p[2]), top = Math.min(a.p[1] + dy(k - 1), q.p[1] + dy(k)) + (conc ? .97 : .76); if (top - Math.min(a.p[1], q.p[1]) > .3) roadParts.push({ solid: { k: 'box', x: (a.p[0] + q.p[0]) / 2, z: (a.p[2] + q.p[2]) / 2, c: Math.cos(ry), s: Math.sin(ry), hx: .14, hz, y0: Math.min(a.p[1], q.p[1]) - .4, y1: top } }); });
+  }
+  // junctions and turning circles: one patch each, cut to the rounded outline by the material
+  for (const n of nodes) { if (!n.r) continue; const NA = 48, st = n.r > 10 ? 1.15 : .96, NR_ = Math.round(n.r / st), o = P.length / 3; for (let a = 0; a <= NR_; a++) for (let b = 0; b < (a ? NA : 1); b++) { const t = b / NA * 6.2832, R = a * st, x = n.x + Math.sin(t) * R, z = n.z + Math.cos(t) * R, h = (u, v) => nearRoad(u, v, 32)?.h ?? n.y, y = h(x, z), gx = h(x + .6, z) - h(x - .6, z), gz = h(x, z + .6) - h(x, z - .6), l = Math.hypot(gx / 1.2, 1, gz / 1.2), D = roadD(x, z); P.push(x, y - .012 - .7 * smooth(5.6, 7.4, D), z); Q.push(-gx / 1.2 / l, 1 / l, -gz / 1.2 / l); UV.push(0, 0); J.push(-9, 0); if (!a) continue; const at = (i, k) => i ? o + 1 + (i - 1) * NA + k % NA : o; if (a === 1) I1.push(o, at(1, b), at(1, b + 1)); else I1.push(at(a - 1, b), at(a, b), at(a, b + 1), at(a - 1, b), at(a, b + 1), at(a - 1, b + 1)); } }
+  const geo = (m, A, idx, gr) => { m.geometry.dispose(); const g = new T.BufferGeometry(); for (const [k, v, n] of A) g.setAttribute(k, new T.Float32BufferAttribute(v, n)); g.setIndex(idx); if (gr) for (const q of gr) g.addGroup(...q); m.geometry = g; m.visible = idx.length > 0; };
+  geo(roadMesh, [['position', P, 3], ['normal', Q, 3], ['uv', UV, 2], ['aJ', J, 2]], I.concat(I1), [[0, I.length, 0], [I.length, I1.length, 1]]); geo(railMesh, [['position', RP, 3], ['normal', RN, 3], ['color', RC, 3]], RI);
+  lampsAll = lamps; trimLamps(); PCX.roadMap?.(); updateCars();
 }
-// street lamps with a pool of light at night
-const LMAX = 700, lampMesh = new T.InstancedMesh(merge([{ g: new T.CylinderGeometry(.06, .1, 5.4, 6), c: 0x3c4349, m: M4(0, 2.7, 0) }, { g: new T.BoxGeometry(.1, .1, 1.7), c: 0x3c4349, m: M4(0, 5.35, .75) }, { g: new T.BoxGeometry(.3, .12, .6), c: 0x2d3338, m: M4(0, 5.32, 1.5) }]), new T.MeshLambertMaterial({ vertexColors: true }), LMAX);
-const glowMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { night: U.night }, vertexShader: `varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);}`, fragmentShader: `varying vec2 v;uniform float night;void main(){float d=length(v);float a=pow(max(1.-d,0.),2.);gl_FragColor=vec4(vec3(1.,.66,.32)*a*night*1.5,1.);}` });
-const pg = new T.PlaneGeometry(24, 24); pg.rotateX(-Math.PI / 2); const glowMesh = new T.InstancedMesh(pg, glowMat, LMAX);
-const bulbMesh = new T.InstancedMesh(new T.BoxGeometry(.24, .06, .5), new T.MeshBasicMaterial({ color: 0xffd9a0 }), LMAX);
-for (const m of [lampMesh, glowMesh, bulbMesh]) { m.frustumCulled = false; m.count = 0; } lampMesh.castShadow = true; glowMesh.renderOrder = 3;
-function updateLamps() { const n = Math.min(LMAX, lamps.length); for (let i = 0; i < n; i++) { const [x, y, z, r] = lamps[i], fx = x + Math.sin(r) * 1.5, fz = z + Math.cos(r) * 1.5; lampMesh.setMatrixAt(i, M4(x, y, z, 1, 1, 1, 0, r)); glowMesh.setMatrixAt(i, M4(fx, y + .16, fz)); bulbMesh.setMatrixAt(i, M4(fx, y + 5.24, fz, 1, 1, 1, 0, r)); } for (const m of [lampMesh, glowMesh, bulbMesh]) { m.count = n; m.instanceMatrix.needsUpdate = true; } }
+// street lamps: a tapered pole on a base, a curved arm and a lit head. The light itself comes from the light map
+const LMAX = 700, lampMesh = new T.InstancedMesh(merge([{ g: new T.CylinderGeometry(.13, .19, .5, 12), c: 0x33393e, m: M4(0, .25, 0) }, { g: new T.CylinderGeometry(.055, .1, 5, 10), c: 0x3c4349, m: M4(0, 2.9, 0) }, { g: new T.TubeGeometry(new T.QuadraticBezierCurve3(new T.Vector3(0, 5.3, 0), new T.Vector3(0, 5.95, .25), new T.Vector3(0, 5.92, 1.35)), 10, .045, 8), c: 0x3c4349 }, { g: new T.CylinderGeometry(.1, .16, .9, 4).rotateY(.785).rotateX(1.5708).scale(1.35, .62, 1), c: 0x2d3338, m: M4(0, 5.9, 1.6) }]), new T.MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: .5 }), LMAX);
+const bulbMesh = new T.InstancedMesh(new T.BoxGeometry(.24, .05, .62), new T.MeshBasicMaterial({ color: 0xffd9a0 }), LMAX);
+for (const m of [lampMesh, bulbMesh]) { m.frustumCulled = false; m.count = 0; } lampMesh.castShadow = true;
+function updateLamps() { const n = Math.min(LMAX, lamps.length); for (let i = 0; i < n; i++) { const [x, y, z, r] = lamps[i], fx = x + Math.sin(r) * 1.62, fz = z + Math.cos(r) * 1.62; lampMesh.setMatrixAt(i, M4(x, y, z, 1, 1, 1, 0, r)); bulbMesh.setMatrixAt(i, M4(fx, y + 5.82, fz, 1, 1, 1, 0, r)); } for (const m of [lampMesh, bulbMesh]) { m.count = n; m.instanceMatrix.needsUpdate = true; } PCX.litMap?.(); }
 // traffic
 const prof = (pts, w, c, bv = .05) => { const s = new T.Shape(); pts.forEach(([a, b], i) => i ? s.lineTo(a, b) : s.moveTo(a, b)); const g = new T.ExtrudeGeometry(s, { depth: Math.max(.001, w - bv * 2), bevelEnabled: true, bevelSize: bv, bevelThickness: bv, bevelSegments: 2, curveSegments: 6 }); g.translate(0, 0, -(w - bv * 2) / 2); g.rotateY(-Math.PI / 2); return { g, c }; };
 const carGeo = new T.BoxGeometry(1.8, 1.4, 4.4);
@@ -460,10 +477,10 @@ function putCar(c, ri, s, dir) { Object.assign(c, { ri, s, dir, off: 2, wait: 0,
 function updateCars() {
   const R = rng(7), c = new T.Color(); cars = []; roadN = W.roads.map(() => []); for (const n of nodes) { n.busy = null; n.bt = 0; for (const [ri, bi] of n.ends) if (!roadN[ri].some(q => q[0] === bi)) roadN[ri].push([bi, n]); }
   W.roads.forEach((r, ri) => { const L = r.p.length - 1; if (L < 8) return; const m = Math.ceil(L / 24); for (let k = 0; k < m && cars.length < CMAX; k++) { const t_ = R(), q = { top: 7 + R() * 4, hp: 8, st: 0, sw: 0, ty: t_ < .14 ? 0 : t_ < .40 ? 1 : t_ < .62 ? 2 : t_ < .76 ? 3 : t_ < .84 ? 4 : t_ < .93 ? 5 : 6 }; putCar(q, ri, (k + .2 + R() * .6) / m * L, R() < .5 ? 1 : -1); cars.push(q); } });
-  cars.forEach((k, i) => { k.c = CARC[R() * CARC.length | 0]; carMesh.setColorAt(i, c.setHex(k.c)); }); for (const m of [carMesh, headMesh, tailMesh]) m.count = cars.length; if (carMesh.instanceColor) carMesh.instanceColor.needsUpdate = true;
+  cars.forEach((k, i) => { k.c = CARC[R() * CARC.length | 0]; carMesh.setColorAt(i, c.setHex(k.c)); }); for (const m of [carMesh, headMesh, tailMesh]) m.count = cars.length; busFleet(); if (carMesh.instanceColor) carMesh.instanceColor.needsUpdate = true;
 }
 // start again somewhere else, out of the way and out of sight
-function moveOn(c) { const L = W.roads.map((r, i) => i).filter(i => W.roads[i].p.length > 8); if (!L.length) return; for (let t = 0; t < 24; t++) { const ri = L[Math.random() * L.length | 0], s = 1 + Math.random() * (W.roads[ri].p.length - 3); c.dir = Math.random() < .5 ? 1 : -1; c.ri = ri; c.off = 2; const q = laneAt(c, s); if (t < 20 && (walking && Math.hypot(q[0] - me.x, q[1] - me.z) < 55 || cars.some(o => o !== c && !(o.dead > 0) && Math.hypot(o.x - q[0], o.z - q[1]) < 14))) continue; return putCar(c, ri, s, c.dir); } }
+function moveOn(c) { if (me.bus && cars[me.bus.i] === c) { c.jam = c.lost = 0; return; } const L = W.roads.map((r, i) => i).filter(i => W.roads[i].p.length > 8); if (!L.length) return; for (let t = 0; t < 24; t++) { const ri = L[Math.random() * L.length | 0], s = 1 + Math.random() * (W.roads[ri].p.length - 3); c.dir = Math.random() < .5 ? 1 : -1; c.ri = ri; c.off = 2; const q = laneAt(c, s); if (t < 20 && (walking && Math.hypot(q[0] - me.x, q[1] - me.z) < 55 || cars.some(o => o !== c && !(o.dead > 0) && Math.hypot(o.x - q[0], o.z - q[1]) < 14))) continue; return putCar(c, ri, s, c.dir); } }
 function turnAt(c, n) { const O = n ? n.ends.filter(q => !(q[0] === c.ri && q[2] === -c.dir) && W.roads[q[0]]) : []; if (!O.length) { c.dir = -c.dir; c.s = clamp(c.s, .5, W.roads[c.ri].p.length - 1.5); return; } const [ri, bi, e] = O[Math.random() * O.length | 0]; c.ri = ri; c.dir = e; c.s = clamp(bi + e * 1.4, .1, W.roads[ri].p.length - 1.1); }
 function moveCars(dt) {
   carsBegin(); if (window.NET?.guest) return NET.moveCars(dt);
@@ -475,7 +492,7 @@ function moveCars(dt) {
       const L = W.roads[c.ri].p.length - 1, a = c.s, b = a + c.dir * .22; c.s = b; const N_ = roadN[c.ri], n = N_ && N_.find(([bi]) => (bi - a) * (bi - b) <= 0 && bi !== a); if (b < .1 || b > L - .1) turnAt(c, n ? n[1] : nodes.find(m => { const e = W.roads[c.ri].p[b < 1 ? 0 : L]; return Math.hypot(m.x - e[0], m.z - e[2]) < 7; })); else if (n && n[1].arms.length > 2) turnAt(c, n[1]); q = laneAt(c, c.s); }
     c.side -= dt; c.off = lerp(c.off, c.side > 0 ? -1.9 : 2, 1 - Math.exp(-dt * 1.6)); const S_ = Math.sin(c.yaw), C_ = Math.cos(c.yaw); let da = Math.atan2(q[0] - c.x, q[1] - c.z) - c.yaw; da = Math.atan2(Math.sin(da), Math.cos(da)); let want = Math.abs(da) > 1.4 ? 3 : Math.abs(da) > .45 ? 4.6 : c.top, gap = 99, by = null;
     // what is in front
-    for (let j = 0; j < cars.length; j++) { const o = cars[j]; if (o === c || o.dead > 0) continue; const x = o.x - c.x, z = o.z - c.z; if (x > 22 || x < -22 || z > 22 || z < -22 || Math.abs(o.y - c.y) > 3) continue; const a = x * S_ + z * C_, b = Math.abs(x * C_ - z * S_); if (a < .5 || a > 22 || b > 2) continue; const hd = Math.cos(o.yaw - c.yaw); if (hd < -.4 && b > .9 || o.by === c && j > i) continue; const g = a - (Math.abs(hd) > .7 ? 4.9 : 3.9); if (g < gap) { gap = g; by = o; } }
+    for (let j = 0; j < cars.length; j++) { const o = cars[j]; if (o === c || o.dead > 0) continue; const x = o.x - c.x, z = o.z - c.z; if (x > 22 || x < -22 || z > 22 || z < -22 || Math.abs(o.y - c.y) > 3) continue; const a = x * S_ + z * C_, b = Math.abs(x * C_ - z * S_); if (a < .5 || a > 22 || b > 2) continue; const hd = Math.cos(o.yaw - c.yaw); if (hd < -.4 && b > .9 || o.by === c && j > i) continue; const g = a - (Math.abs(hd) > .7 ? 4.9 : 3.9) - (c.bus ? 3.2 : 0) - (o.bus && Math.abs(hd) > .7 ? 3.2 : 0); if (g < gap) { gap = g; by = o; } }
     if (foot && Math.abs(me.y - c.y) < 2.4) { const x = me.x - c.x, z = me.z - c.z, a = x * S_ + z * C_, b = Math.abs(x * C_ - z * S_); if (a > 0 && a < 16 && b < 1.5 && a - 3.6 < gap) { gap = a - 3.6; by = me; } }
     for (const w of more_) { if (Math.abs(w.y - c.y) > 2.4) continue; const x = w.x - c.x, z = w.z - c.z, a = x * S_ + z * C_, b = Math.abs(x * C_ - z * S_); if (a > 0 && a < 16 && b < 1.5 && a - 3.6 < gap) { gap = a - 3.6; by = w; } }
     for (const o of B) { const x = o.x - c.x, z = o.z - c.z; if (x * x + z * z > 400 || Math.abs(o.y - c.y) > 2.4) continue; const a = x * S_ + z * C_, b = Math.abs(x * C_ - z * S_), R = RIDE[o.k], hd = Math.abs(Math.cos(o.yaw - c.yaw)), l = lerp(R.w, R.d, hd) / 2, w = lerp(R.d, R.w, hd) / 2; if (a > 0 && a < 20 && b < w + 1 && a - l - 2.6 < gap) { gap = a - l - 2.6; by = o; } }
@@ -483,7 +500,7 @@ function moveCars(dt) {
     // one car at a time through a junction
     if (c.nd) { const x = c.nd.x - c.x, z = c.nd.z - c.z; if (c.nd.busy !== c) c.nd = null; else if (x * S_ + z * C_ < 0 && x * x + z * z > 90 || x * x + z * z > 400) { c.nd.busy = null; c.nd = null; } }
     else for (const [bi, n] of roadN[c.ri]) { if (n.arms.length < 3) continue; const x = n.x - c.x, z = n.z - c.z, d = Math.hypot(x, z); if (d > 19 || d < 7 || x * S_ + z * C_ < d * .6) continue; if (n.busy && n.busy !== c && !(n.busy.dead > 0)) { if (d - 9.5 < gap) { gap = d - 9.5; c.by = n.busy; } } else if (gap > 1.5) { n.busy = c; n.bt = 6; c.nd = n; } }
-    want = Math.min(want, gap < .6 ? 0 : Math.sqrt(7 * (gap - .5))); c.v = c.v < want ? Math.min(want, c.v + 3.6 * dt) : Math.max(want, c.v - 15 * dt);
+    if (c.bus) { gap -= gap < 98 && c.by !== c.nd?.busy && (!c.by || !c.by.top) ? 3 : 0; const g = busStop(c, dt); if (g < 99) want = g ? Math.min(want, Math.sqrt(5 * g)) : 0; } want = Math.min(want, gap < .6 ? 0 : Math.sqrt(7 * (gap - .5))); c.v = c.v < want ? Math.min(want, c.v + 3.6 * dt) : Math.max(want, c.v - 15 * dt);
     if (c.v < .4) { if (block) c.wait += dt; else c.jam += dt; } else { c.wait = Math.max(0, c.wait - dt); c.jam = Math.max(0, c.jam - dt * 3); }
     if (block && c.wait > 1.3 && c.side < 0) { c.side = 4.2; if (by === me && Math.random() < .6) honk(c); } if (block && c.side > 0 && c.v < 2.2 && gap > -1.5) { c.v = 2.2; } if (c.wait > 5) { c.wait = 0; c.side = 0; c.dir = -c.dir; } const near_ = walking && Math.hypot(c.x - me.x, c.z - me.z) < 45; if (c.jam > (near_ ? 14 : 6)) moveOn(c);
     c.yaw += clamp(da, -1, 1) * Math.min(1, dt * 6) * clamp(c.v / 2.5, 0, 1.4) * .8; const S2 = Math.sin(c.yaw), C2 = Math.cos(c.yaw); if (!(block && by === me && gap < .2)) { c.x += S2 * c.v * dt; c.z += C2 * c.v * dt; }

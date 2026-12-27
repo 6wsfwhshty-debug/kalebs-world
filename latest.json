@@ -1,9 +1,10 @@
 {
- "version": "1.3.0",
+ "version": "1.4.0",
  "runtime": 1,
  "notes": [
-  "Kaleb's World is now its own Windows program. No account needed.",
-  "Multiplayer runs over your home network."
+  "New characters, trains and buses, an eraser, ray tracing in Settings, and rebuilt cars.",
+  "Day turns to night, with lit streets. There is a tank in Build, Vehicles, and new sounds for everything.",
+  "Rain falls again, and driving downhill no longer hurts you."
  ],
  "files": [
   {
@@ -23,13 +24,13 @@
   },
   {
    "p": "game/index.html",
-   "s": 34665,
-   "h": "bfd3b25c7c406c8bdc5ae9cd0dc1ef47a68c3e7b25163bfb1c01a0b138df2e62"
+   "s": 35774,
+   "h": "1f34cabcfa82139c0b790075de37be4f5f466facfd2155883eb013081b057bcf"
   },
   {
    "p": "game/js/ai.js",
-   "s": 24917,
-   "h": "0f1bda6874817d69ac17c2114c99cc9fec6350d0567a1f5a2ac1b7053b0f5fb8"
+   "s": 24800,
+   "h": "c67537c25c74be7638a21204f87ac495405f47cf968e676fb59674828e97f8b5"
   },
   {
    "p": "game/js/app.js",
@@ -38,33 +39,33 @@
   },
   {
    "p": "game/js/boss.js",
-   "s": 11567,
-   "h": "368ae736fcb2f8b448d539c626e3746ce5c1a399d569143b00e8b264edce9dd5"
+   "s": 11382,
+   "h": "79fbf9afbb28aadd719c4dc578557a7897709f5b33c9359b1d3d52ef3af063ee"
   },
   {
    "p": "game/js/cars.js",
-   "s": 32409,
-   "h": "d63b0c6c3a55f6a83b95ddb8da4dfa95ea52225d2b5dc0078f867312e2f28003"
+   "s": 34789,
+   "h": "f8eb4dd7640a945c93c2813114768295f66e4f3cfcb3d5f886d8f8697a65491c"
   },
   {
    "p": "game/js/combat.js",
-   "s": 64350,
-   "h": "85bbf8c3beabd7df7d27a1ac6c4a6d5054d5f414cd1a22412bc67f8e8d90673c"
+   "s": 64272,
+   "h": "5161b1840e4675d8457037fceb96778e1b1a2089b21ceba6e3e84c2d2bd65b7f"
   },
   {
    "p": "game/js/core.js",
-   "s": 21423,
-   "h": "c5ad656f14b2af3cfa05a93976b97d2290e99539aee37659231de30e8d8bb2b4"
+   "s": 34315,
+   "h": "ca026d6ed9daa9c8e23062a9f868f622bc2e08e8aa5b1bac8fb15182499b8d85"
   },
   {
    "p": "game/js/figures.js",
-   "s": 40464,
-   "h": "cd8673070a6701557b0929383d7cfadd6b4287c301092a1df5ac74a09ba9a14d"
+   "s": 21391,
+   "h": "fee8addf9e3d764bbd1d277270f0272824d5eaccf179af9152a98eb9a5cb3b5c"
   },
   {
    "p": "game/js/game.js",
-   "s": 89528,
-   "h": "02014e614e24b81632c8e7fd871aaea49ed44b4478a9bf7cae8e96e34ea5731c"
+   "s": 98295,
+   "h": "c0956a4e998e10e5558e0ff97fecff4cea1e396f206c46b2d6b715a11c130695"
   },
   {
    "p": "game/js/match.js",
@@ -73,43 +74,153 @@
   },
   {
    "p": "game/js/more.js",
-   "s": 33543,
-   "h": "70f47b0c46539eba79166064d71e3f6f8d1bafc4745d0555f9289a3ffff11e49"
+   "s": 33716,
+   "h": "ff8245d85c6924936dc311e13dc169b88f2389306d2578f68542de088ae18976"
   },
   {
    "p": "game/js/net.js",
-   "s": 37173,
-   "h": "b679b549bc496e8316e41d15d7e891d79d615b485e9136c4c8d8a72be5f606bf"
+   "s": 37710,
+   "h": "76678fe270bf30e8b3bd278dae34c3408698d7c8d76cf9de61766252d103cd6e"
   },
   {
    "p": "game/js/pcgfx.js",
-   "s": 42320,
-   "h": "b0160ba97b7257a3fbd8f1bad2800cf22ecbce23eded963b141e38c3bd6c6e1e"
+   "s": 64324,
+   "h": "c8aafcef0eb19deda627f0f14017edd28e25d498a3260f13af60159dc8f45803"
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 19539,
-   "h": "53f1d5ef4c8413b6b1ba0c6aa5479a80fcceb13e4130290446242df7d5ab29d1"
+   "s": 21514,
+   "h": "ef6381dd13eedc59c09fc1febe37c460b4c9bd2296321b4c0dec3d83f88cfb82"
+  },
+  {
+   "p": "game/js/pcrt.js",
+   "s": 17468,
+   "h": "95660c26c0bab75584cbf8801697e6a94c59b94e8f93dce65eaf9ab30f24e934"
+  },
+  {
+   "p": "game/js/people.js",
+   "s": 7905,
+   "h": "9952be29f178b30350490fa2138a7965a1a760aab7b7284342dbaafb5a304cb2"
+  },
+  {
+   "p": "game/js/people/c0.js",
+   "s": 547018,
+   "h": "140f415bebcb8becc473750a7cdd05c38338102de8d4c33cdcfc6a8dfc3295f6"
+  },
+  {
+   "p": "game/js/people/c1.js",
+   "s": 684554,
+   "h": "4844eddf2fc01f1332e314bb5e10a5c66cf3b3bd49c09020f0399b438c86d491"
+  },
+  {
+   "p": "game/js/people/c10.js",
+   "s": 451991,
+   "h": "785a654aa3f0d45addfdcdb9bba2956bd185d6b469db3b189f9d794367b8ef82"
+  },
+  {
+   "p": "game/js/people/c11.js",
+   "s": 720927,
+   "h": "d3c3b5df21451dbea9cb090362e82a5977f371bb0a559c476c63b90ef7f7173a"
+  },
+  {
+   "p": "game/js/people/c2.js",
+   "s": 657530,
+   "h": "0b79bfff0440de30954e1f3cd1cfddb9629111c4056c2dfe82d22695e06b7fc2"
+  },
+  {
+   "p": "game/js/people/c3.js",
+   "s": 484606,
+   "h": "bc3833e798f0e4928d2f44b5169888876dcb88a24688971281e6357b04531998"
+  },
+  {
+   "p": "game/js/people/c4.js",
+   "s": 647678,
+   "h": "21e3891adf7541a19e04da91ddf42c9d9512b3447b7b60472e7566e5a82ac432"
+  },
+  {
+   "p": "game/js/people/c5.js",
+   "s": 559066,
+   "h": "13911ccf5aacf84248ec85feedf662eeb09709a486d9dbe11f4a349a59e787dd"
+  },
+  {
+   "p": "game/js/people/c6.js",
+   "s": 537034,
+   "h": "79cf2917886f2ae3a97b60ead69115764083430a4a42438f3bd3983d5f765020"
+  },
+  {
+   "p": "game/js/people/c7.js",
+   "s": 576974,
+   "h": "2c7f9215027be18a7794fddfc592c8265061eb0e6b8cfdb407a101661ef2e54d"
+  },
+  {
+   "p": "game/js/people/c8.js",
+   "s": 667750,
+   "h": "ef58fea4d674fa528bbb5e66ce16ec632e04ea7977811639c9b98f1af4d0531d"
+  },
+  {
+   "p": "game/js/people/c9.js",
+   "s": 491370,
+   "h": "c3326e2b835b46ef3e319e47b31f03118a8217d28d89fccd76dda0cc648b8d09"
+  },
+  {
+   "p": "game/js/people/e0.js",
+   "s": 925228,
+   "h": "bb595b09023ff42a223a910aed39118fedbc7ec7b75d0c56ee2079566c81363a"
+  },
+  {
+   "p": "game/js/people/e1.js",
+   "s": 616126,
+   "h": "92c7aca00068a9d969a2f70cf3733810954e94c0027463302313a2eb2c1c63f6"
+  },
+  {
+   "p": "game/js/people/e2.js",
+   "s": 852476,
+   "h": "b53e6e61d2bd8d915a35aad3443c7266637b0f5b77b8c499853eb58c982013da"
+  },
+  {
+   "p": "game/js/people/e3.js",
+   "s": 664594,
+   "h": "83a741382319c9b9484dcc63c76f7603eae9308423111e5ffd61df72e384dc44"
+  },
+  {
+   "p": "game/js/people/me.js",
+   "s": 1375776,
+   "h": "2ea4ff6e0afc1e4c5e69ce892adba1ac90d4ed9ec23e546597b2c75b4bfdb497"
   },
   {
    "p": "game/js/pieces.js",
-   "s": 92165,
-   "h": "59b04f35502e7dcbc9a6a0003c3d5407d3c42f88591e4dcc67066db0c454413b"
+   "s": 98291,
+   "h": "b3fdcc8efad1a1104f2eddcc057ab78b9c5a9d3dfdcaf83349b90f5129563ebf"
   },
   {
    "p": "game/js/play.js",
-   "s": 13112,
-   "h": "15f7e81f2942c76bcd21d418f084acebadb583c4bd31d3002fb3efef03bdf294"
+   "s": 13852,
+   "h": "97d8fd99198292f76d0af1942bfb5b88a8a3827ec4b18c965310f6815fa832fb"
   },
   {
    "p": "game/js/rides.js",
-   "s": 26638,
-   "h": "3adc78e08f56540795427a61f42a7b84c6b10288604deba41c4b5e9e9f8711a9"
+   "s": 27678,
+   "h": "501ffe09672fc1c96a81711ba7a86198a88d64aa522759b21647ee98589ccae3"
+  },
+  {
+   "p": "game/js/sound.js",
+   "s": 23643,
+   "h": "014af8ec9c5bf7408978153466b17599aac1078e5bee9d66ca61648557df3a7d"
+  },
+  {
+   "p": "game/js/tank.js",
+   "s": 13325,
+   "h": "1aa72d3cab29cb6bfddde1acb603b6a627e702c028028a2f539f9959e34f5922"
   },
   {
    "p": "game/js/three.min.js",
    "s": 669884,
    "h": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+  },
+  {
+   "p": "game/js/transit.js",
+   "s": 38025,
+   "h": "6bc34ad0af5426b3cad1b6f542bd198f3701c345acbeab85bedd5f00db0a92f9"
   },
   {
    "p": "lan.js",
