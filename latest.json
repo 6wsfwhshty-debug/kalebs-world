@@ -1,7 +1,9 @@
 {
- "version": "1.14.0",
+ "version": "1.15.0",
  "runtime": 1,
  "notes": [
+  "New: wanted levels. Hurt people, steal cars or blow things up and the police come after you, from two officers at one star to tanks at five. Get out of sight until the stars stop blinking to lose them. You can turn this off in Settings.",
+  "New enemies: police officers and police cars, tanks, and rocket troopers who fly. Take down a rocket trooper and grab the jetpack to fly for 20 seconds.",
   "New: a suggestion box. Pause the game or open Settings, then choose Suggestion box to send an idea with a title, a description and a photo.",
   "Fighter jets can't stop in mid-air any more. Press Space for a rocket start, keep flying, and touch down slowly to land. There's a Runway in Build, under City.",
   "New: fighter jets. Find Fighter jet in Build, under Vehicles. Press Space to take off, W for speed, Shift for the afterburner, and steer with the mouse. Left click fires the cannon and right click launches a missile that chases what you lock on to.",
@@ -350,13 +352,13 @@
   },
   {
    "p": "game/index.html",
-   "s": 42882,
-   "h": "cf90cbe912a2111f8753425c365ac1001d4b32044df9ede71c9854029c78ec67"
+   "s": 42985,
+   "h": "27f18d864322118662e9c3204748ba829bcae0e03246b0275438f949dcdb6e8d"
   },
   {
    "p": "game/js/ai.js",
-   "s": 24836,
-   "h": "fe9a34c3378be6404a91a20c93e7a13bbc63596192b8c2d183f56a3f8885beb2"
+   "s": 25286,
+   "h": "925ac22702c6683f16bd7b565cb9705290334e2e3d26796eeac68e7ce5d70410"
   },
   {
    "p": "game/js/app.js",
@@ -380,8 +382,8 @@
   },
   {
    "p": "game/js/cash.js",
-   "s": 1854,
-   "h": "564462a3cde015bb042d0e175e600faf413a5470746125c7c985cfe9b2a57f20"
+   "s": 1906,
+   "h": "b56ade409fe518d6a4165687816a39889d9f68fc12c60330ff3b87890477b303"
   },
   {
    "p": "game/js/casino.js",
@@ -395,8 +397,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 69726,
-   "h": "f1e94f7938ef9562050217809b73ccf6bf051e6ea4ceff79d9edb5efba3f3459"
+   "s": 69949,
+   "h": "b506659d130f9a8e4255195954ce792a6885faa64a90617de6930e1b400c735a"
   },
   {
    "p": "game/js/core.js",
@@ -410,8 +412,8 @@
   },
   {
    "p": "game/js/game.js",
-   "s": 99797,
-   "h": "f422e642697bcb77191076a4f63da52210cfa60b82c33086fddd693afc65a36c"
+   "s": 99816,
+   "h": "6d63571d74da412363447cc37c49bf0a94a6720d26dac9ec5576428a6e90426c"
   },
   {
    "p": "game/js/hunger.js",
@@ -425,18 +427,18 @@
   },
   {
    "p": "game/js/match.js",
-   "s": 19018,
-   "h": "a58af128552a77c2fedeb58d0ea3d5cf584f3dd2670ac4c828612bdd88288aac"
+   "s": 19378,
+   "h": "ee42f61189b578f8d869b0b5d0a3a10f5bc6e69ba57ff88ee718fd5c855e57fa"
   },
   {
    "p": "game/js/more.js",
-   "s": 34031,
-   "h": "5ddb53bf1d3dc310229e0b8a017a9f3e210f905bd864685d671bf5b996a41b6a"
+   "s": 34129,
+   "h": "fe1861d57ba090e31a3991b1f5bf57b3965270ba437949efd016e351329127be"
   },
   {
    "p": "game/js/net.js",
-   "s": 41520,
-   "h": "63321b3c6b9d867e4c86213e5de5f0786ae823365546694baaa1145ae94bb433"
+   "s": 42152,
+   "h": "3594658b4e13b036e7644f6b4dd7cf83b9c2702fd9522f022d0ff5950ff1fe14"
   },
   {
    "p": "game/js/pad.js",
@@ -450,8 +452,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 46823,
-   "h": "0cb302a961ee883c78ddf2e04609b0290bc8155f770acb75eaa26e6c8d4e06bb"
+   "s": 47318,
+   "h": "760cff7d8da1a0249d6d007712f4e3283d1d37fac06c707a290796cf5a21160a"
   },
   {
    "p": "game/js/pcrt.js",
@@ -555,8 +557,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 14663,
-   "h": "4bc06fef01f5982860c722a02d86871741e3b6c2901343d44565d66e82e3d3c9"
+   "s": 15082,
+   "h": "07716b308bd1b302b5edbfdf66b5eb43b175cc7571ab12004679cb7826646109"
   },
   {
    "p": "game/js/poker.js",
@@ -570,8 +572,8 @@
   },
   {
    "p": "game/js/rides.js",
-   "s": 29161,
-   "h": "1f784e7db75492b9abf09d2bbe890338a99ead6916a402fceec4018093f15de0"
+   "s": 29298,
+   "h": "2363fe5eb155da42b6a0412c24b13b36ee94ee819a9f4cfabac5f312432b901b"
   },
   {
    "p": "game/js/sound.js",
@@ -602,6 +604,11 @@
    "p": "game/js/transit.js",
    "s": 48088,
    "h": "cadf4eafdbd4d7a96e2410a7395679936bddf16607a42ba7df5ca5d05bab1dca"
+  },
+  {
+   "p": "game/js/wanted.js",
+   "s": 21739,
+   "h": "549ddc620e34ca326fa20bfb85dd5fbbed80de8136b6ff99b43e4bc58c23947c"
   },
   {
    "p": "lan.js",
