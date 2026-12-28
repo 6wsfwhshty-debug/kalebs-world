@@ -1,5 +1,5 @@
 {
- "version": "1.5.2",
+ "version": "1.5.3",
  "runtime": 1,
  "notes": [
   "Play online: host a world and give friends the game code.",
@@ -49,8 +49,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 64431,
-   "h": "d05f889f4bd1b4e4450945c4c1635571df832f1583f253171e3aa2834884b202"
+   "s": 64485,
+   "h": "4518feae395d7618fef9e551931b3c9b80ca0e995b3cef2031e9c66be1e41ebc"
   },
   {
    "p": "game/js/core.js",
@@ -74,8 +74,8 @@
   },
   {
    "p": "game/js/more.js",
-   "s": 33716,
-   "h": "ff8245d85c6924936dc311e13dc169b88f2389306d2578f68542de088ae18976"
+   "s": 33714,
+   "h": "d65b7bf0b24d42685284a42bfa781f78e5ab268a7870fd58e2ece2c0ff654f27"
   },
   {
    "p": "game/js/net.js",
@@ -89,8 +89,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 25530,
-   "h": "6521ebc380a302959b2b59186a33407d7bc8b4dc6c49676b74a33b858d892347"
+   "s": 25907,
+   "h": "afbe235228967b2e128da1219f9d4766b2ef254b9ccdf0dcddc07bc5d1e407bd"
   },
   {
    "p": "game/js/pcrt.js",
@@ -194,8 +194,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 13852,
-   "h": "97d8fd99198292f76d0af1942bfb5b88a8a3827ec4b18c965310f6815fa832fb"
+   "s": 13883,
+   "h": "74bad9597d3a74058eb0e85a7d0bc9db3937e9bbca089306f216b101b4d843ee"
   },
   {
    "p": "game/js/rides.js",
