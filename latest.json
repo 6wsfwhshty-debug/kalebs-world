@@ -1,5 +1,5 @@
 {
- "version": "1.8.0",
+ "version": "1.8.1",
  "runtime": 1,
  "notes": [
   "Taking down another player now pays a flat $50. Everyone starts over at $0 with this update.",
@@ -353,8 +353,8 @@
   },
   {
    "p": "game/js/battle.js",
-   "s": 15233,
-   "h": "3c04b55339f4b4db9733b6c8431abbd4f69b07c442b800baaf52af1518a4c88d"
+   "s": 15463,
+   "h": "edcc88205e0d789efb78c32d2f92f27d50bab1f5ad1000462ae9b20bc56160b7"
   },
   {
    "p": "game/js/boss.js",
@@ -398,8 +398,8 @@
   },
   {
    "p": "game/js/hunger.js",
-   "s": 10298,
-   "h": "43ef222493764c15b0a69c407c21c292a4fe2d7886aad90ab126441424b7ef12"
+   "s": 12095,
+   "h": "963c5904d615f2f8d8020311773a34e4cf259de5edcda19e455e7661db0fe39d"
   },
   {
    "p": "game/js/match.js",
@@ -408,13 +408,13 @@
   },
   {
    "p": "game/js/more.js",
-   "s": 34031,
-   "h": "7cfdf7ca3505f67a148705c536c697509c54fb4532f227bfb15e375bd329a140"
+   "s": 34049,
+   "h": "172461e35fc1c1b15781f01f16ca9f16cb77c131f3bf7949ebcc8d054e52eedf"
   },
   {
    "p": "game/js/net.js",
-   "s": 40915,
-   "h": "6247891adf9be3b559b675fe230ea38b9edfa1a56016676d67102aa76560b8c4"
+   "s": 40975,
+   "h": "8b6960097cfa97a989450e04c11ac22e3e6b5f729e2bd11a1b5271f33e80208e"
   },
   {
    "p": "game/js/pad.js",
@@ -428,8 +428,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 39157,
-   "h": "92543cb576b5327f5271442bed28d78582eb094cc44e156862483787504dc73b"
+   "s": 40605,
+   "h": "b9e72f22797f8feaa2a8899f0681ab0a3b685750b9996ce96992e298fd9b1c96"
   },
   {
    "p": "game/js/pcrt.js",
