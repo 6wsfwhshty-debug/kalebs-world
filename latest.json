@@ -1,7 +1,8 @@
 {
- "version": "1.19.0",
+ "version": "1.20.0",
  "runtime": 1,
  "notes": [
+  "Rocket riding: the countdown bar is gone. Watch for the rocket, its flame and its light flashing red, and listen for the beeps, over the last three seconds.",
   "Rocket riding: you now stand up and surf the rocket, and the rocket is about half the size. While you aim and hold R, the launcher's sight lights up with Rocket Ride Ready, then you take off.",
   "New: ride your own rocket. Take out a loaded rocket launcher, aim, and hold R. Steer with the mouse, W is faster and S is slower. It blows up after 10 seconds and flashes red for the last three, faster each second, so press E or Space to jump off in time. It keeps flying after you jump.",
   "New: the Bomber Fighter Jet. Two heavy cannons take turns firing three shells a second, and right click drops a bomb on the ring you see on the ground. It carries six bombs. The first jet is now called the Gunner Fighter Jet. Both are under Build, then Vehicles.",
@@ -462,8 +463,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 48765,
-   "h": "7066b648d3f036818997bb43874b7ed355bbccc5c0669bed894093ebdde65b2a"
+   "s": 48925,
+   "h": "b15e2144cc6254ad88c06d9a0378eae429f4dd763e5af6220581d030f3c55e6e"
   },
   {
    "p": "game/js/pcrt.js",
@@ -587,8 +588,8 @@
   },
   {
    "p": "game/js/rocketride.js",
-   "s": 8895,
-   "h": "bd3f9beeada650766c14701b826ac1cddb12b675a7fa39a921b3521be24faba3"
+   "s": 8727,
+   "h": "1591107692e2c348b0a4fae1472413900b405bc6eab91b3403883dfbef3cdf01"
   },
   {
    "p": "game/js/sound.js",

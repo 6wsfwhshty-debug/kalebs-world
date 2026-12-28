@@ -8,7 +8,7 @@ RIDE.rk = { n: 'Rocket', verb: 'Ride', geo: merge([
 { const m = rideM.rk = new T.InstancedMesh(RIDE.rk.geo, new T.MeshLambertMaterial({ vertexColors: true }), RMAX); m.castShadow = true; m.frustumCulled = false; m.count = 0; m.setColorAt(0, new T.Color(1, 1, 1)); }
 // red flashes for the last three seconds: two in the first, four in the next, eight in the last
 const rkRate = t => t > 2 ? 2 : t > 1 ? 4 : 8, rkRed = t => t <= 3 && t * rkRate(t) % 1 > .5, rkCol = t => rkRed(t) ? 0xff1206 : 0xffffff;
-function rkBeep(o, t, p) { const r = rkRed(t); if (r && !o.red) { if (p) { const d = p.distanceTo(cam.position); if (d < 60) blip(1150 + (3 - t) * 260, .05, .07 * (1 - d / 60)); } else blip(1150 + (3 - t) * 260, .05, .08); } o.red = r; }
+function rkBeep(o, t, p) { const r = rkRed(t); if (r && !o.red) { if (p) { const d = p.distanceTo(cam.position); if (d < 60) blip(1150 + (3 - t) * 260, .05, .07 * (1 - d / 60)); } else { blip(1150 + (3 - t) * 260, .07, .15); buzz(.25, .4, 50); } } o.red = r; }
 const rkReady = () => walking && gun === 'rocket' && adsOn && ammo.rocket > 0 && reT <= 0 && cool <= 0 && !drv && !fly && !me.ch && !me.dead && !me.ej && !me.sw && !me.pan && !TB.hold;
 function rkGo() {
   const D = new T.Vector3(); cam.getWorldDirection(D); const O = cam.position.clone(), h = trail(O, D, 4.5); if (h.k && h.t < 4.5) { toast('You need more room in front of you to ride a rocket.'); return; }
@@ -21,7 +21,7 @@ function rkFly(c, gas, dt) {
   c.ay -= c.st * 1.9 * dt; const e = wrapA(c.ay - c.yaw), k = 1 - Math.exp(-dt * 5); c.yaw += clamp(e * k, -2.6 * dt, 2.6 * dt); c.pitch += clamp((c.ap - c.pitch) * k, -2.4 * dt, 2.4 * dt); c.roll = lerp(c.roll, clamp(-e * .9, -.8, .8), 1 - Math.exp(-dt * 6)); if (c.y > 330) c.ap = Math.max(c.ap, .05);
   c.v += clamp((gas > .1 ? 50 : gas < -.1 ? 22 : 36) - c.v, -24 * dt, 34 * dt); c.th = .35 + c.v / 80; c.ab = gas > .1 ? 1 : 0;
   const D = jetDir(c.yaw, c.pitch), P = new T.Vector3(c.x, c.y, c.z), l = c.v * dt, h = trail(P, D, l + .9); h.glass.forEach(g => shatter(g, P, D)); if (h.k) return rkBoom(c, h.p.clone(), h); P.addScaledVector(D, l); c.x = clamp(P.x, -HF + 6, HF - 6); c.y = P.y; c.z = clamp(P.z, -HF + 6, HF - 6);
-  const B = P.addScaledVector(D, -.72); puff(B, 1, 0xb9b4ac, .5, .3, 1.4, .8); if (Math.random() < .85) puff(B, 1, 0xffa040, .4, .28, .5, .13, 1); shake = Math.max(shake, .035);
+  const B = P.addScaledVector(D, -.72); puff(B, 1, 0xb9b4ac, .5, .3, 1.4, .8); if (Math.random() < .85) puff(B, 1, rkRed(c.t) ? 0xff1a08 : 0xffa040, .4, .28, rkRed(c.t) ? .9 : .5, .13, 1); if (rkRed(c.t)) { boomL.position.set(c.x, c.y + .5, c.z).addScaledVector(D, -1.2); boomL.color.setHex(0xff2010); boomL.intensity = Math.max(boomL.intensity, 34); } shake = Math.max(shake, .035);
 }
 // it goes off with you on it
 function rkBoom(c, p, h) {
@@ -45,7 +45,7 @@ function rkSight() {
 }
 function stepRk(dt) {
   for (const s of shots) if (s.rk) rkBeep(s.rk, s.t, s.p);
-  const e = RK.el ??= (() => { const c = document.createElement('style'); c.textContent = '#ctx.rk{opacity:0;pointer-events:none}#rk.on b span{font-size:34px;line-height:1}#rk{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:270px;text-align:center;color:#fff;font-weight:800;font-size:18px;text-shadow:0 1px 3px #000;z-index:2;pointer-events:none}#rk.on{bottom:auto;top:74px}#rk[hidden]{display:none}#rk div{height:12px;margin-top:4px;border-radius:7px;background:#0a1626aa;border:2px solid #fff;overflow:hidden}#rk i{display:block;height:100%;background:#ffd21f}#rk.red i{background:#ff2a1a}#rk.red b{color:#ff6a58}'; document.head.append(c); const d = document.createElement('div'); d.id = 'rk'; d.hidden = true; d.innerHTML = '<b></b><div><i></i></div>'; document.body.append(d); return d; })();
-  const on = drv?.k === 'rk' && walking, ok = rkReady(), h = keys.r || RK.pad; if (!h) RK.lk = 0; RK.t = ok && h && !RK.lk ? RK.t + dt : 0; if (RK.t >= RK.hold) { RK.t = 0; RK.lk = 1; rkGo(); }
-  e.hidden = !on && (!ok || RK.t > 0); if (e.hidden) return; e.className = (on ? 'on' : '') + (on && rkRed(drv?.t ?? 9) ? ' red' : ''); const w = on ? `<span>${Math.max(0, Math.ceil(drv?.t ?? 0))}</span><br>${PAD.on ? PAD.ps ? 'Triangle' : 'Y' : 'E or Space'} to jump off` : PAD.on ? `Hold ${PAD.ps ? 'Square' : 'X'} to ride the rocket` : 'Hold R to ride the rocket'; if (RK.w !== w) e.firstChild.innerHTML = RK.w = w; e.querySelector('i').style.width = clamp(on ? (drv?.t ?? 0) / RKT : RK.t / RK.hold, 0, 1) * 100 + '%';
+  const e = RK.el ??= (() => { const c = document.createElement('style'); c.textContent = '#ctx.rk{opacity:0;pointer-events:none}#rk{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:270px;text-align:center;color:#fff;font-weight:800;font-size:18px;text-shadow:0 1px 3px #000;z-index:2;pointer-events:none}#rk[hidden]{display:none}#rk div{height:12px;margin-top:4px;border-radius:7px;background:#0a1626aa;border:2px solid #fff;overflow:hidden}#rk i{display:block;height:100%;background:#ffd21f}'; document.head.append(c); const d = document.createElement('div'); d.id = 'rk'; d.hidden = true; d.innerHTML = '<b></b><div><i></i></div>'; document.body.append(d); return d; })();
+  const ok = rkReady(), h = keys.r || RK.pad; if (!h) RK.lk = 0; RK.t = ok && h && !RK.lk ? RK.t + dt : 0; if (RK.t >= RK.hold) { RK.t = 0; RK.lk = 1; rkGo(); }
+  e.hidden = !ok || RK.t > 0; if (e.hidden) return; const w = PAD.on ? `Hold ${PAD.ps ? 'Square' : 'X'} to ride the rocket` : 'Hold R to ride the rocket'; if (RK.w !== w) e.firstChild.innerHTML = RK.w = w; e.querySelector('i').style.width = clamp(RK.t / RK.hold, 0, 1) * 100 + '%';
 }
