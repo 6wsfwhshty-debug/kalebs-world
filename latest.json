@@ -1,7 +1,9 @@
 {
- "version": "1.16.0",
+ "version": "1.17.0",
  "runtime": 1,
  "notes": [
+  "New: the Bomber Fighter Jet. Two heavy cannons take turns firing three shells a second, and right click drops a bomb on the ring you see on the ground. It carries six bombs. The first jet is now called the Gunner Fighter Jet. Both are under Build, then Vehicles.",
+  "New: rearrange your inventory. Press I, or pause and choose Inventory, then drag an item to a new spot. The number keys, mouse wheel and controller follow your order.",
   "Bigger maps: every world is twice as wide and twice as long. Worlds you already made stay exactly where they were, with new land and sea around them to build on. A new Kaleb City also has more towns, a workshop district and an airfield with jets.",
   "New: wanted levels. Hurt people, steal cars or blow things up and the police come after you, from two officers at one star to tanks at five. Get out of sight until the stars stop blinking to lose them. You can turn this off in Settings.",
   "New enemies: police officers and police cars, tanks, and rocket troopers who fly. Take down a rocket trooper and grab the jetpack to fly for 20 seconds.",
@@ -353,8 +355,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 42985,
-   "h": "27f18d864322118662e9c3204748ba829bcae0e03246b0275438f949dcdb6e8d"
+   "s": 43152,
+   "h": "333f7d73879ce6353664a94fac7a3ff8a7d7e1d3b395e3c81ff30264fb35da46"
   },
   {
    "p": "game/js/ai.js",
@@ -398,13 +400,13 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 69949,
-   "h": "b506659d130f9a8e4255195954ce792a6885faa64a90617de6930e1b400c735a"
+   "s": 70256,
+   "h": "74fb3406db4db74c2c5329fb73d5c6d3bf5c44a9ee1076b178be7ca2fa0700ed"
   },
   {
    "p": "game/js/core.js",
-   "s": 34574,
-   "h": "f5e4f1801e156b95eff03ef1a3056a3e03d9c0939b65b6d913852eac31b2f411"
+   "s": 34611,
+   "h": "81e05f4acdcf3e9aa79a5833f4d47800cdf31025d49aa608941aa831ca5bf6f9"
   },
   {
    "p": "game/js/figures.js",
@@ -413,8 +415,8 @@
   },
   {
    "p": "game/js/game.js",
-   "s": 104417,
-   "h": "1a42b107da032e10bc8b43bc4722ad6d97e190a86faba6a3cb168d238545221c"
+   "s": 104452,
+   "h": "a3e9adb9bab7b1b9c25e4bafc275b1120fd76d098dd9cda200c153cd2f787c75"
   },
   {
    "p": "game/js/hunger.js",
@@ -422,9 +424,14 @@
    "h": "fa96f2e00fa23fb013688bcfba38279da251a7fa2ee9f388e8b525f8687d6572"
   },
   {
+   "p": "game/js/inventory.js",
+   "s": 6996,
+   "h": "e4cb21e8ae7aded0590476a0bb69dd7507a8dfbe5cfceb7a9bb5ee481a27e054"
+  },
+  {
    "p": "game/js/jets.js",
-   "s": 19307,
-   "h": "8605353fa3c1c618bc86d73f121349eb8f8cb60125b4392e0a928a0840d22a8b"
+   "s": 27923,
+   "h": "9120187b55d0f6f9de65b92fad6f311707aff9c365d3b41daeac64c2e13cb8be"
   },
   {
    "p": "game/js/match.js",
@@ -438,13 +445,13 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 41922,
-   "h": "2c1af03392569165f1e38e550752d20b65af789cb11620c6c3ef1a7b8af2d168"
+   "s": 41960,
+   "h": "16074696e76e31ff3a5481af15b0cc3ee920262dff78ec842525e79c10ebc57a"
   },
   {
    "p": "game/js/pad.js",
-   "s": 12189,
-   "h": "a1e751bb503039ad967f04c87cd6d5b07ee1d54c017fca382872c30359a1b87d"
+   "s": 12185,
+   "h": "4bd3b1e40f12dcf4861ae93b13d7a00130e4302425f32581d5042deb1f3a0442"
   },
   {
    "p": "game/js/pcgfx.js",
@@ -453,8 +460,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 47568,
-   "h": "7518eeb14b93966cd1452a9983340391e7da80f08046de7be8f4379812c43af0"
+   "s": 48279,
+   "h": "4060e7d2b0bb85b26d0d863ca04c6cd0d8910f157121ee7c928bee4db1fbe061"
   },
   {
    "p": "game/js/pcrt.js",
@@ -558,8 +565,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 15082,
-   "h": "07716b308bd1b302b5edbfdf66b5eb43b175cc7571ab12004679cb7826646109"
+   "s": 15078,
+   "h": "9ce7b7e71e838b197aa015ef0b6ea24a0c9f41dddf447dc89bb26f00a5f456cb"
   },
   {
    "p": "game/js/poker.js",
@@ -573,13 +580,13 @@
   },
   {
    "p": "game/js/rides.js",
-   "s": 29298,
-   "h": "2363fe5eb155da42b6a0412c24b13b36ee94ee819a9f4cfabac5f312432b901b"
+   "s": 29538,
+   "h": "736ab89fea31ad216d23a2d735f3cfb7ad570c5625b29c2f8765e3c0ecdbeb6d"
   },
   {
    "p": "game/js/sound.js",
-   "s": 30029,
-   "h": "f42b3c237ce8fb471166c4ef02f74c1d8f901fcd6fbdcd899118b38f864e7a86"
+   "s": 30031,
+   "h": "1998863267f69e11ca97ca9d6d0d225a7f89f9e90352f25b055dbb41b70dde2c"
   },
   {
    "p": "game/js/style.js",
