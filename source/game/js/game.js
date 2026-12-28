@@ -67,9 +67,9 @@ function protect(objOnly) {           // 1 = free, 0 = under a building or road
 let stroke = null;
 // ---------- the eraser: rubs out stretches of road, buildings or trees under it, all in one undo
 const ERASE = [['all', 'Everything', 'Drag over anything you want gone. Undo brings it back.'], ['road', 'Roads', 'Drag along a road to cut that stretch out. The rest stays.'], ['bld', 'Buildings', 'Drag over buildings, structures and vehicles.'], ['tree', 'Trees', 'Drag over trees.']], eraser = { k: 'all', r: 9 }; let erT = 0;
-const banAuto = o => { if (o && (o.t === 'sta' || o.t === 'stop')) W.noT = [...(W.noT || []), [Math.round(o.x), Math.round(o.z)]]; };
+const banAuto = o => { if (o && !o.u && (o.t === 'sta' || o.t === 'stop')) W.noT = [...(W.noT || []), [Math.round(o.x), Math.round(o.z)]]; };
 const objGap = (o, x, z) => { const [a, b] = toLocal(o, x, z); return Math.hypot(Math.max(0, Math.abs(a) - o.w / 2), Math.max(0, Math.abs(b) - o.d / 2)); };
-function underEraser(x, z, over) { const r = eraser.r, O = [], k = eraser.k; if (k === 'all' || k === 'bld') for (const o of W.objs) if (o.t !== 'track' && (over ? over === o.id : objGap(o, x, z) < r * .55)) O.push(o); return O; }
+function underEraser(x, z, over) { const r = eraser.r, O = [], k = eraser.k; if (k === 'all' || k === 'bld') for (const o of W.objs) if (o.t !== 'track' && (over ? over === o.id : objGap(o, x, z) < r * .55)) O.push(o); if (k !== 'tree' && !over) for (const u of drawnIds()) if (linePts(lineObjs(u)).some(p => Math.hypot(p.x - x, p.z - z) < r * .55 + 1.5)) for (const o of W.objs) if (o.u === u && !O.includes(o)) O.push(o); return O; }
 const roadUnder = (p, x, z) => Math.hypot(p[0] - x, p[2] - z) < eraser.r + 3;
 function eraseAt(x, z, over) {
   const e = act; let n = 0, k = eraser.k; const O = underEraser(x, z, over); if (O.length) { const S2 = new Set(O); for (const o of O) banAuto(o); W.objs = W.objs.filter(o => !S2.has(o) && !(o.t === 'link' && O.some(b => b.t !== 'link' && [-1, 1].some(s => inObj(b, o.x + Math.sin(o.r) * s * o.d / 2, o.z + Math.cos(o.r) * s * o.d / 2, 1.5))))); n += O.length; e.objs = 1; }
@@ -134,7 +134,7 @@ const swap = (id, ch) => { const i = W.objs.findIndex(o => o.id === id); if (i <
 function pop() { }
 
 // ---------- roads and cities
-const STYLES = [['suburb', 'Suburb', 'Drag a road and homes line it. Tap once for a whole block.'], ['town', 'Small town', 'Drag a main street. Tap once for a whole block.'], ['down', 'Downtown', 'Drag an avenue and towers rise. Tap once for a whole block.'], ['ind', 'Industrial', 'Drag a road lined with warehouses.'], ['road', 'Road only', 'Drag a plain road. It bridges any water.']];
+const STYLES = [['suburb', 'Suburb', 'Drag a road and homes line it. Tap once for a whole block.'], ['town', 'Small town', 'Drag a main street. Tap once for a whole block.'], ['down', 'Downtown', 'Drag an avenue and towers rise. Tap once for a whole block.'], ['ind', 'Industrial', 'Drag a road lined with warehouses.'], ['road', 'Road only', 'Drag a plain road. It bridges any water.'], ['rail', 'Train track', 'Drag to lay a track. It comes with stations and a train. Start at the end of a track to make it longer.'], ['stat', 'Train station', 'Tap a track you drew to add a station.']];
 let city = 'suburb';
 function cleanPath(pts, snapEnds = true) {
   let a = pts[0].slice(), b = pts[pts.length - 1].slice(); const L = Math.hypot(b[0] - a[0], b[1] - a[1]); let dev = 0;
@@ -172,7 +172,7 @@ function addRoad(pts, snapEnds) {
   W.roads.push(road); rehashRoads();
   W.objs = W.objs.filter(o => o.l || !road.p.some(p => inObj(o, p[0], p[2], 5))); dropTrees((a, b) => { const n = nearRoad(a, b, 8.5); return !!n; }); return road;
 }
-function clash(o, m) { const near_ = W.objs.filter(q => q.t !== 'link' && !isAuto(q)); const R1 = Math.hypot(o.w, o.d) / 2, ax = (a, b) => { const v = [[Math.cos(a.r), -Math.sin(a.r)], [Math.sin(a.r), Math.cos(a.r)]]; for (const [x, z] of v) { const ex = q => Math.abs((Math.cos(q.r) * x - Math.sin(q.r) * z) * q.w / 2) + Math.abs((Math.sin(q.r) * x + Math.cos(q.r) * z) * q.d / 2); if (Math.abs((b.x - a.x) * x + (b.z - a.z) * z) > ex(a) + ex(b) + m) return true; } return false; }; for (const b of near_) { if (Math.hypot(b.x - o.x, b.z - o.z) > R1 + Math.hypot(b.w, b.d) / 2 + m) continue; if (!ax(o, b) && !ax(b, o)) return true; } return false; }
+function clash(o, m) { if (drawnPts().some(p => inObj(o, p.x, p.z, 3.2))) return true; const near_ = W.objs.filter(q => q.t !== 'link' && !isAuto(q)); const R1 = Math.hypot(o.w, o.d) / 2, ax = (a, b) => { const v = [[Math.cos(a.r), -Math.sin(a.r)], [Math.sin(a.r), Math.cos(a.r)]]; for (const [x, z] of v) { const ex = q => Math.abs((Math.cos(q.r) * x - Math.sin(q.r) * z) * q.w / 2) + Math.abs((Math.sin(q.r) * x + Math.cos(q.r) * z) * q.d / 2); if (Math.abs((b.x - a.x) * x + (b.z - a.z) * z) > ex(a) + ex(b) + m) return true; } return false; }; for (const b of near_) { if (Math.hypot(b.x - o.x, b.z - o.z) > R1 + Math.hypot(b.w, b.d) / 2 + m) continue; if (!ax(o, b) && !ax(b, o)) return true; } return false; }
 const pick = (R, a) => a[R() * a.length | 0];
 function lot(style, R, c) {          // what stands on a lot; c is 0 at the road's ends, 1 in the middle
   const e = { s: R() * 1000 | 0 };
@@ -180,6 +180,7 @@ function lot(style, R, c) {          // what stands on a lot; c is 0 at the road
   else if (style === 'town') { const q = R(); if (q < .72) Object.assign(e, { t: 'shop', w: 8 + R() * 4, d: 11, f: 1 + (R() * 3 | 0), c: pick(R, [0xb8553f, 0xd9c3a0, 0xf2ead9, 0x9fb5bd, 0xe3b04f, 0x7f9a80]), m: pick(R, [1, 1, 0, 2]), set: 1.1, gap: .5 }); else if (q < .92) Object.assign(e, { t: 'flats', w: 13 + R() * 4, d: 12, f: 3 + (R() * 2 | 0), c: pick(R, [0xb8553f, 0xd9c3a0, 0xcfc8bb]), set: 2, gap: 2 }); else Object.assign(e, { t: 'gas', set: 1.5, gap: 3 }); }
   else if (style === 'ind') Object.assign(e, { t: 'works', w: 20 + R() * 14, d: 14 + R() * 6, c: pick(R, [0x9fb5bd, 0xd9c3a0, 0xcfc8bb, 0x7f9a80]), rc: pick(R, [0x5d6b78, 0x9a5a3c]), set: 6, gap: 6 });
   else { const q = R() * .75 + c * .4; if (q > .93) Object.assign(e, { t: 'sky', w: 22 + R() * 5, d: 22 + R() * 4, f: 36 + R() * 18 | 0 }); else if (q > .6) Object.assign(e, { t: 'tower', w: 17 + R() * 6, d: 17 + R() * 5, f: 14 + R() * 18 | 0, ws: R() < .7 ? 2 : 3 }); else if (q > .3) Object.assign(e, { t: 'office', w: 16 + R() * 7, d: 15 + R() * 4, f: 7 + R() * 9 | 0, ws: pick(R, [1, 3, 2]) }); else Object.assign(e, { t: 'flats', w: 14 + R() * 5, d: 13 + R() * 3, f: 5 + R() * 6 | 0, c: pick(R, [0xb8553f, 0xd9c3a0, 0x9c7f6a]) }); e.set = 2; e.gap = 3; if (e.ws === 2) e.c = pick(R, [0x6f93a8, 0x7f8d96, 0x5f8a8c, 0x8a8f9c, 0x4f6f94]); else if (e.t !== 'flats') e.c = pick(R, [0xcfc8bb, 0xb9a88f, 0xe4ddd0, 0xa3a9aa]); }
+  if (style === 'down' && e.s % 23 === 0) { for (const k in e) if (k !== 's') delete e[k]; Object.assign(e, { t: 'casino', set: 3, gap: 3 }); }
   const D = DEF[e.t]; e.w ??= D.w; e.d ??= D.d; e.w = Math.round(e.w * 2) / 2; e.d = Math.round(e.d * 2) / 2; for (const k in e) if (e[k] === undefined) delete e[k]; return e;
 }
 function fillRoad(road, style, seed) {
@@ -320,7 +321,7 @@ cv.addEventListener('pointerdown', e => { audio(); touchy = e.pointerType !== 'm
   if (mode === 'land' && land === 'trail' && g) { act = { k: 'trail', a: [g.x, g.z], b: null }; return; }
   if (mode === 'land' && g) { landStart(g.x, g.z); act = { k: 'land', t: p.t, g }; drawRing(g.x, g.z, land === 'river' ? brush.r * .62 : brush.r); landAt(g.x, g.z, .02); return; }
   if (mode === 'erase' && g) { const h = hitObj(r), over = h && h.t < g.distanceTo(cam.position) + .01 ? h.o.id : 0; begin(); act = { k: 'erase', g, sx: p.x, sy: p.y }; eraseAt(g.x, g.z, over); eraseDraw(true); drawRing(g.x, g.z, eraser.r); return; }
-  if (mode === 'city' && g) { act = { k: 'road', pts: [[g.x, g.z]] }; return; }
+  if (mode === 'city' && g) { act = { k: 'road', pts: [[g.x, g.z]], rail: city === 'rail' || city === 'stat' }; return; }
   if (selId) { const h = hitObj(r); if (h && h.o.id === selId && !isAuto(h.o)) { act = { k: 'move', o: h.o, g0: planeHit(r, h.o.y + h.l[1]), on: false }; return; } }
   act = { k: 'pan' };
 });
@@ -336,7 +337,7 @@ addEventListener('pointermove', e => {
   else if (act.k === 'erase') { const g = hitGround(rayFrom(p.x, p.y)); if (g) { const a = act.g, d = Math.hypot(g.x - a.x, g.z - a.z), n = Math.min(24, Math.ceil(d / Math.max(3, eraser.r * .6))); for (let i = 1; i <= n; i++) eraseAt(lerp(a.x, g.x, i / n), lerp(a.z, g.z, i / n), 0); act.g = g; drawRing(g.x, g.z, eraser.r); eraseDraw(); } }
   else if (act.k === 'orbit') orbit(dx, dy);
   else if (act.k === 'trail') { const g = hitGround(rayFrom(p.x, p.y)); if (g) { act.b = [g.x, g.z]; const a = act.a, n = Math.max(2, Math.ceil(Math.hypot(g.x - a[0], g.z - a[1]) / 6)); drawLine(Array.from({ length: n + 1 }, (_, i) => [lerp(a[0], g.x, i / n), lerp(a[1], g.z, i / n)])); } }
-  else if (act.k === 'road') { const g = hitGround(rayFrom(p.x, p.y)); if (g) { const l = act.pts[act.pts.length - 1]; if (Math.hypot(g.x - l[0], g.z - l[1]) > 3) { act.pts.push([g.x, g.z]); if (Math.hypot(p.x - p.sx, p.y - p.sy) > 12) { act.on = 1; const q = cleanPath(act.pts); if (q.length > 1) drawLine(q); } } } }
+  else if (act.k === 'road') { const g = hitGround(rayFrom(p.x, p.y)); if (g) { const l = act.pts[act.pts.length - 1]; if (Math.hypot(g.x - l[0], g.z - l[1]) > 3) { act.pts.push([g.x, g.z]); if (Math.hypot(p.x - p.sx, p.y - p.sy) > 12) { act.on = 1; const q = cleanPath(act.pts, !act.rail); if (q.length > 1) drawLine(q); } } } }
   else if (act.k === 'move' && act.g0) { if (!act.on && Math.hypot(p.x - p.sx, p.y - p.sy) < 8) return; const q = planeHit(rayFrom(p.x, p.y), act.g0[2]); if (!q) return; if (!act.on) { act.on = 1; begin(); } let x = act.o.x + q[0] - act.g0[0], z = act.o.z + q[1] - act.g0[1]; if (!inWorld(x, z, 10)) return; if (DEF[act.o.t].blk && !DEF[act.o.t].ride) { x = Math.round(x * 2) / 2; z = Math.round(z * 2) / 2; } const o = swap(selId, { x, z }); if (o && !o.l) swap(selId, { y: groundFor(o) }); refreshObjs(); }
 });
 function up(e) {
@@ -346,6 +347,7 @@ function up(e) {
   const still = Math.hypot(p.x - p.sx, p.y - p.sy) < 9;
   if (a.k === 'erase') eraseEnd(a); else if (a.k === 'land') landEnd();
   else if (a.k === 'trail') { if (!a.b || still || Math.hypot(a.b[0] - a.a[0], a.b[1] - a.a[1]) < 25) return toast('Drag from the bottom of a mountain to the top.'); begin(); const r = makeTrail(a.a[0], a.a[1], a.b[0], a.b[1]); if (!r) { undo(); future.pop(); btns(); return toast('No way through there. Start on dry land, clear of buildings.'); } updateTerrain(); updateTrees(); refreshObjs(); saveSoon(); toast(`Trail done, with ${r} ${r === 1 ? 'landing' : 'landings'}. Walk up it to try the view.`); }
+  else if (a.k === 'road' && a.rail) { if (city === 'stat') addStation(p.x, p.y); else if (a.on && !still) drawTrack(a.pts); else toast('Drag to lay a track.'); }
   else if (a.k === 'road') { if (a.on && !still) { const q = cleanPath(a.pts); if (q.length < 5) return toast('Drag a little further for a road.'); begin(); const r = addRoad(a.pts); if (!r) { undo(); future.pop(); btns(); return; } autoConnect(r); const n = fillRoad(r, city, Math.random() * 1e6 | 0); afterCity(); if (city !== 'road' && !n) toast('No room for buildings there. The road is in.'); } else tapCity(p); }
   else if (a.k === 'move') { if (a.on) endMove(); else tap(p); } else if (a.k === 'pan' && !a.on) tap(p);
 }
@@ -446,6 +448,7 @@ function makeThumbs() {
   R3.setPixelRatio(1); R3.setSize(w, h, false); cam.aspect = w / h; const sh = R3.shadowMap.enabled; R3.shadowMap.enabled = false;
   const shot = (k, s, cm) => { R3.render(s, cm); g.drawImage(cv, 0, 0, w, h); thumbs[k] = a.toDataURL('image/jpeg', .82); };
   for (const k in DEF) { const D = DEF[k], o = newObj(k, 0, 0, 0, 0, { s: 1, l: 1 }), P = partsOf(o).filter(p => p.m[13] > -3.5); set.fill(P); if (D.ride) { if (set.v) sc.remove(set.v); set.v = new T.Group(); const mk = (g, y, z, x = 0, c = D.c) => { const m = new T.InstancedMesh(g, shinyMat, 1); m.setMatrixAt(0, M4(x, y, z)); m.setColorAt(0, new T.Color(c)); set.v.add(m); }; mk(RIDE[D.ride].geo, 0, 0); if (D.ride === 'heli') { mk(rotorGeo, 3.2, -.2, 0, 0xffffff); mk(tailGeo, 2.45, -5.55, .16, 0xffffff); } sc.add(set.v); } else if (set.v) { sc.remove(set.v); set.v = null; } const top = P.top || partsOf(o).top, r = Math.max(Math.hypot(D.w, D.d) * .5, top * .55), dist = r / Math.tan(.262) * 1.12; c.position.set(dist * .58, top * .45 + dist * .34, dist * .74); c.lookAt(0, top * .46, 0); shot(k, sc, c); }
+  { const pt = []; for (let i = 0; i < 9; i++) pt.push(Math.sin(i * .5) * 3, 6, (i - 4) * 4, i % 4 === 2 ? 1 : 0, 6); set.fill(partsOf(newObj('track', 0, 0, 0, 0, { s: 1, l: 1, pt }))); c.position.set(24, 17, 22); c.lookAt(0, 4, 0); shot('rail', sc, c); thumbs.stat = thumbs.sta; }
   // land and city pictures come from tiny worlds
   const keep = snap(), v0 = { ...view }; R3.shadowMap.enabled = sh; R3.shadowMap.needsUpdate = true;
   const look = (k, x, z, d, yaw, pitch) => { Object.assign(view, { x, z, y: Math.max(hAt(x, z), 0), dist: d, yaw, pitch }); refreshAll(); const p = camPose(); cam.position.copy(p.p); cam.lookAt(p.l); cam.near = 1; cam.updateProjectionMatrix(); sortTrees(x, z, 60, 420); aimSun(x, view.y, z, Math.min(300, d)); R3.shadowMap.needsUpdate = true; sky.position.copy(cam.position); shot(k, scene, cam); };
@@ -459,7 +462,7 @@ function makeThumbs() {
   paint('lower', 14, [[0, 0]], 38, 7); look('lower', 0, 0, 120, .5, .6); paint('snow', 4, [[0, 0], [20, 5]], 44, 2, () => { for (let k = 0; k < W.H.length; k++) W.H[k] = 4 + 14 * fbm((k % NV) * .07, (k / NV | 0) * .07, 4, 3); }); look('snow', 0, 0, 120, .5, .5);
   paint('desert', 4, [[0, 0], [20, 5]], 44, 2, () => { for (let k = 0; k < W.H.length; k++) W.H[k] = 6 + 14 * fbm((k % NV) * .07, (k / NV | 0) * .07, 4, 3); }); look('desert', 0, 0, 120, .5, .5); flat(4); look('grass', 0, 0, 60, .5, .5);
   flat(4); stroke = null; W.trees = Array.from({ length: 40 }, (_, i) => [hash2(i, 1, 1) * 90 - 45, hash2(i, 2, 1) * 60 - 60, .8, i % 2, i]); for (let i = 0; i < 9; i++) W.trees.push([hash2(i, 5, 1) * 60 - 30, 20 + hash2(i, 6, 1) * 22, .8, i % 2, i]); look('clear', 0, 0, 90, .1, .55);
-  for (const [k] of STYLES) { flat(4); const r = addRoad([[-90, 0], [90, 0]], false); fillRoad(r, k, 11); look(k, 0, 0, { suburb: 74, town: 66, down: 190, ind: 110, road: 60 }[k], .55, .42); }
+  for (const [k] of STYLES) { if (k === 'rail' || k === 'stat') continue; flat(4); const r = addRoad([[-90, 0], [90, 0]], false); fillRoad(r, k, 11); look(k, 0, 0, { suburb: 74, town: 66, down: 190, ind: 110, road: 60 }[k], .55, .42); }
   thumbs.e_all = thumbs.clear; thumbs.e_road = thumbs.road; thumbs.e_bld = thumbs.town; thumbs.e_tree = thumbs.forest; brush.r = br; land = l0; stroke = null; Object.assign(W, keep); Object.assign(view, v0); STARTS.forEach(([k], i) => $('starts').querySelectorAll('img')[i].src = thumbs['s_' + k]);
   for (const k in set.m) { set.m[k].geometry.dispose(); set.m[k].dispose(); }
 }

@@ -38,7 +38,7 @@ function draw(dt) {
 }
 
 // ---------- the world: compare with what everyone last agreed on, and send the difference
-const KEYS = ['id', 't', 'x', 'y', 'z', 'r', 'w', 'd', 'f', 'c', 'rc', 'rt', 'ws', 'm', 's', 'l', 'hit', 'dh', 'pat', 'led', 'scf', 'ty', 'nm'], base = { objs: new Map(), H: null, B: null, trees: null, roads: null };
+const KEYS = ['id', 't', 'x', 'y', 'z', 'r', 'w', 'd', 'f', 'c', 'rc', 'rt', 'ws', 'm', 's', 'l', 'hit', 'dh', 'pat', 'led', 'scf', 'ty', 'nm', 'u'], base = { objs: new Map(), H: null, B: null, trees: null, roads: null };
 const cleanObj = o => { if (!o || typeof o !== 'object' || !DEF[o.t]) return null; const q = { t: o.t }; for (const k of KEYS) { if (k === 't' || o[k] === undefined || o[k] === null) continue; if (k === 'rt') { if (['gable', 'hip', 'steep', 'flat'].includes(o.rt)) q.rt = o.rt; } else if (typeof o[k] === 'number' && isFinite(o[k])) q[k] = clamp(o[k], -1e12, 1e12); } if (typeof q.id !== 'number') return null; for (const k of ['x', 'z', 'w', 'd', 'f']) if (q[k] === undefined) return null; q.y ??= 0; q.r ??= 0; q.w = clamp(q.w, .1, 170); q.d = clamp(q.d, .1, 170); q.f = clamp(q.f, .1, 170); if (o.t === 'track' && Array.isArray(o.pt)) q.pt = o.pt.slice(0, 60).map(v => num(v, -300, 300)); if (Array.isArray(o.dm)) q.dm = o.dm.slice(-110).filter(e => Array.isArray(e) && e.length === 4 && e.every(n => typeof n === 'number' && isFinite(n))); return q; };
 const roadKey = () => JSON.stringify(W.roads.map(r => r.p)); const treeKey = t => t[0] + ',' + t[1], agree = () => { base.objs = new Map(W.objs.map(o => [o.id, o])); base.H = Float32Array.from(W.H); base.B = Uint8Array.from(W.B); base.trees = W.trees; base.roads = W.roads; base.rk = roadKey(); };
 function diff() {

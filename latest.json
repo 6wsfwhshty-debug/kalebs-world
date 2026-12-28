@@ -1,10 +1,10 @@
 {
- "version": "1.9.0",
+ "version": "1.10.0",
  "runtime": 1,
  "notes": [
-  "New: buildings and land rebuild themselves. Craters fill in, buildings stand back up and trees regrow 3 minutes after the last hit. Change the time or turn it off in Settings.",
-  "Applesauce! Buy one at any Kaleb Mart or gas station for $50. It goes in your inventory next to your weapons. Press Q to eat it.",
-  "Taking down another player pays a flat $50."
+  "New: lay your own train tracks. In City, pick Train track and drag. Stations and a train come with it. Start at the end of a track to make it longer, or tap it with Train station to add a stop.",
+  "New: casinos, with slot machines and blackjack. Find Casino in Build, under City. It only uses the money you earn in the game.",
+  "Buildings and land rebuild themselves 3 minutes after the last hit. Change the time or turn it off in Settings."
  ],
  "files": [
   {
@@ -339,8 +339,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 42549,
-   "h": "52b052195b08a54f07b05c5d61056630c7206eb42ab71928315713e696cd6eeb"
+   "s": 42585,
+   "h": "1bca1ccbbcad01907c9321968556d23856228a1e4b686eb7e80c5b1896c79989"
   },
   {
    "p": "game/js/ai.js",
@@ -373,6 +373,11 @@
    "h": "564462a3cde015bb042d0e175e600faf413a5470746125c7c985cfe9b2a57f20"
   },
   {
+   "p": "game/js/casino.js",
+   "s": 17843,
+   "h": "20055c1a0cdc2ac713a5ed2806f69ea8003baa1927f00f6b9a8435d20128f51e"
+  },
+  {
    "p": "game/js/cats.js",
    "s": 14152,
    "h": "9d3ea3ccefedf93886a406ac8d7553b1bc6762d36f07da9dd63ab20f0734a96e"
@@ -394,8 +399,8 @@
   },
   {
    "p": "game/js/game.js",
-   "s": 98355,
-   "h": "a554385090cda75fb54157427f6507b69e11e0412d54ee168d04c7b2b96e3aa8"
+   "s": 99519,
+   "h": "7a0dbcc73685ff8b7dbdd8840649ab0ab6a1d0e0d7e522a5ce17c05378c2f68f"
   },
   {
    "p": "game/js/hunger.js",
@@ -414,8 +419,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 41293,
-   "h": "6a66bab6afa542d6d6c23b81b0d7f199ea71c0e2c3adf0f8893e37f72f4f3905"
+   "s": 41298,
+   "h": "32eec1bb5dd146e5b29cefd8593d4e2a64820909aa612398eb6201eec5b0b5fc"
   },
   {
    "p": "game/js/pad.js",
@@ -429,8 +434,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 40991,
-   "h": "b5798a5df51c41d858b6d35b314177085838fe03901eb8cfc2467669e52bc8e6"
+   "s": 41261,
+   "h": "92a9740cfafb7c11c3596a3a7fa9db8f2e4484ef679b03beda41552f3d18f75a"
   },
   {
    "p": "game/js/pcrt.js",
@@ -529,13 +534,13 @@
   },
   {
    "p": "game/js/pieces.js",
-   "s": 98291,
-   "h": "b3fdcc8efad1a1104f2eddcc057ab78b9c5a9d3dfdcaf83349b90f5129563ebf"
+   "s": 98361,
+   "h": "c69fee68224cd5d422de22a974a7a5990beedb9487b7647f97cca7a6d1d3c3ca"
   },
   {
    "p": "game/js/play.js",
-   "s": 14214,
-   "h": "d888af71e2b679518fc0804f80b2f3698763df1717390babecaa0e3f9b5530d0"
+   "s": 14347,
+   "h": "d684bd5260c699bb9ee14043f7c6967a7bdd6fc7afb15cef48c4dcf78602db26"
   },
   {
    "p": "game/js/rebuild.js",
@@ -569,8 +574,8 @@
   },
   {
    "p": "game/js/transit.js",
-   "s": 38025,
-   "h": "6bc34ad0af5426b3cad1b6f542bd198f3701c345acbeab85bedd5f00db0a92f9"
+   "s": 48088,
+   "h": "cadf4eafdbd4d7a96e2410a7395679936bddf16607a42ba7df5ca5d05bab1dca"
   },
   {
    "p": "lan.js",

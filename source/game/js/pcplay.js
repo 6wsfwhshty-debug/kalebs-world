@@ -11,7 +11,7 @@ X.say = s => { let t = say0(s); if (PAD.on) for (const [a, b] of PSAY) t = t.rep
 
 // ---------- mouse capture while you are on foot, driving or flying
 let locked = false, wantLock = false, pauseOn = false; const lock = () => { if (locked || !walking) return; if (PAD.on) { pause(false); return; } wantLock = true; try { const r = cv.requestPointerLock({ unadjustedMovement: true }); r?.catch?.(() => { try { cv.requestPointerLock()?.catch?.(() => pause(true)); } catch { pause(true); } }); } catch { try { cv.requestPointerLock(); } catch { pause(true); } } }, free = () => { if (document.pointerLockElement) document.exitPointerLock(); };
-const open = () => !$('prac').hidden || !$('menu').hidden || !$('mend').hidden || !$('pset').hidden || !$('help').hidden || !$('mp').hidden || !xm.hidden || !xi.hidden;
+const open = () => !$('prac').hidden || !$('menu').hidden || !$('mend').hidden || !$('pset').hidden || !$('help').hidden || !$('mp').hidden || !xm.hidden || !xi.hidden || !!CAS.el && !CAS.el.hidden;
 function pause(on) { pauseOn = on; $('pause').hidden = !on; if (on) { firing = false; adsOn = false; for (const k in keys) keys[k] = 0; } }
 document.addEventListener('pointerlockchange', () => { locked = document.pointerLockElement === cv; if (locked) { pause(false); } else { firing = false; adsOn = false; if (walking && !open() && !PAD.on) pause(true); } });
 document.addEventListener('pointerlockerror', () => { if (walking && !locked && !open() && !PAD.on) pause(true); });
@@ -69,6 +69,7 @@ const selO = () => W.objs.find(o => o.id === selId);
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') { if (e.key === 'Escape' || e.key === 'Enter') e.target.blur(); return; } const k = e.key.toLowerCase(), c = e.code, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); }; if (!booted) return;
   const np = /^Numpad(\d)$/.exec(c); if (np) { stop(); if (!e.repeat) { if (np[1] === '8') xiO(); else xk(np[1]); } return; } if (k === '\\' || k === '|') { stop(); if (!e.repeat) xf(); return; } if (!xi.hidden) { if (k === 'escape' || c === 'Tab') { stop(); xiX(); } return; } if (!xm.hidden) { if (k === 'escape' || c === 'Tab') { stop(); xm.querySelector('.x').onclick(); } return; }
+  if (CAS.el && !CAS.el.hidden) { if (k === 'escape' || k === 'e' || c === 'Tab') { stop(); if (!e.repeat) casinoShut(); } return; }
   if (c === 'Tab') { stop(); if (e.repeat || fly || !$('mend').hidden) return; if (!$('menu').hidden || !$('pset').hidden) return; audio(); if (TB.on) return toast('Finish the battle first.'); if (walking) { if (match?.ph === 'wave') return toast('Finish this wave first.'); popOut(); free(); pause(false); } else { $('prac').hidden = true; dropIn(); if (walking) lock(); } return; }
   if (c === 'F11') return; if (e.altKey && c === 'Enter') { stop(); return full(); } if (k === 'escape') { if (!$('mp').hidden) { $('mp').hidden = true; if (walking) pause(true); return; } if (!$('pset').hidden) { $('pset').hidden = true; if (walking) pause(true); return; } if (!$('help').hidden) { $('help').hidden = true; if (walking) pause(true); return; } if (!$('menu').hidden) { $('menu').hidden = true; return; } if (!$('prac').hidden) { $('prac').hidden = true; if (walking) lock(); return; } if (!walking) { if (X.turn !== null && piece) X.turn = null; if (picking) return quitMatch(); if (selId) select(null); else if (piece) { piece = null; stamp = null; drawShelf(); } else if (mode) setMode(null); } return; }
   if (!$('menu').hidden || !$('pset').hidden || !$('mend').hidden || !$('mp').hidden) return;
@@ -110,9 +111,9 @@ const eBox = []; let eOn = false; function eraseHover() {
 let overWorld = true; addEventListener('pointerover', e => { overWorld = e.target === cv; });
 
 // ---------- each frame
-X.ui = { pause, lock, open };
+X.ui = { pause, lock, open, free };
 X.play = dt => {
-  stepPad(dt); stepHunger(dt); stepRebuild();
+  stepPad(dt); stepHunger(dt); stepRebuild(); stepCasino(dt);
   X.net?.(dt);
   preview(); eraseHover(); if (gun === 'nade' && cool > .3) X.thr = 1; else if (gun !== 'nade') X.thr = 0; if (X.back && gun === 'nade' && (ammo.nade < GUNS.nade.mag || X.thr) && reT <= 0 && !firing && cool <= .3) { const b = X.back; X.back = null; if (b !== 'nade') setGun(b); }
   if (!walking && !act && !fly && $('menu').hidden) { const a = (keys.d ? 1 : 0) - (keys.a ? 1 : 0), b = (keys.s ? 1 : 0) - (keys.w ? 1 : 0), s = innerHeight * dt * (keys.shift ? 1.9 : 1); if (a || b) pan(-a * s, -b * s); if (keys.q || keys.e) orbit((keys.e ? 1 : -1) * dt * 190, 0); }
