@@ -1,0 +1,47 @@
+// Kaleb's World: photos that jump off the screen and fight beside you. Flat, always turned to face you.
+"use strict";
+const CAT = { L: [], cur: null, HP: 500, MAX: 8 }, clawL = [];
+const clawT = (() => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 128; g.lineCap = 'round'; for (const [x, w] of [[30, 9], [62, 13], [94, 9]]) { g.strokeStyle = '#fff'; g.lineWidth = w; g.beginPath(); g.moveTo(x + 16, 12); g.quadraticCurveTo(x + 6, 62, x - 18, 116); g.stroke(); } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })(), catBar = [new T.MeshBasicMaterial({ color: 0x10243c }), new T.MeshBasicMaterial({ color: 0x46d36a })], catQ = new T.PlaneGeometry(1, 1);
+// n: which photo. It starts where it hung on the screen and leaps to the ground ahead of you
+function catOut(n) {
+  if (!walking) return; const old = CAT.L.filter(c => !c.gone); if (old.length >= CAT.MAX) catGone(old[0]);
+  const f = new T.Vector3((150 / W0) * 2 - 1, .12, .5).unproject(cam).sub(cam.position).normalize(), D = new T.Vector3(); cam.getWorldDirection(D); const l = Math.hypot(D.x, D.z) || 1, q = { x: me.x + D.x / l * 5 + D.z / l * 2.6, y: me.y, z: me.z + D.z / l * 5 - D.x / l * 2.6 }; pushOut(q); let y = floorAt(q.x, q.z, me.y + 1, null); if (y < -.3) { q.x = me.x; q.z = me.z; y = Math.max(me.y, 0); }
+  const g = new T.Group(), m = new T.Mesh(catQ, new T.MeshBasicMaterial({ transparent: true, alphaTest: .4, side: T.DoubleSide })), bars = catBar.map((k, i) => { const b = new T.Mesh(catQ, k); b.position.z = .02 + i * .01; return b; }); g.add(m, ...bars); m.visible = false; scene.add(g);
+  const c = { n, g, m, bars, x: q.x, y, z: q.z, w: 1.3, h: 1.1, hp: CAT.HP, walk: 0, vy: 0, cr: .9, sc: 1, cool: .4, hs: .2 + Math.random(), hitT: 0, lun: 0, stk: 0, id: Math.random() * 6.28 }; const P = cam.position.clone().addScaledVector(f, 1.6); c.leap = { a: P, b: new T.Vector3(q.x, y, q.z), t: 0, T: .75, h: 1.6, s: .3 }; CAT.L.push(c); play('mew', { p: P, vol: .8, ref: 16 });
+  const im = new Image(); im.onload = () => { const k = document.createElement('canvas'), x = k.getContext('2d'), a = im.width / im.height, B = 9; k.height = 288; k.width = Math.round(288 * a); const G = x.createLinearGradient(0, 0, k.width, 0); ['#ff5d5d', '#ffb02e', '#fff14d', '#4dff7a', '#46d9ff', '#a89bff', '#ff7dee'].forEach((q, i) => G.addColorStop(i / 6, q)); x.fillStyle = G; x.beginPath(); x.roundRect(0, 0, k.width, k.height, 24); x.fill(); x.save(); x.beginPath(); x.roundRect(B, B, k.width - B * 2, k.height - B * 2, 17); x.clip(); x.drawImage(im, 0, 0, k.width, k.height); x.restore(); const t = c.tex = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; m.material.map = t; m.material.needsUpdate = true; m.visible = true; c.h = clamp(1.05 / Math.sqrt(a), .74, 1.15); c.w = c.h * a; }; im.src = `art/p${String(n + 1).padStart(2, '0')}.jpg`;
+}
+function catGone(c, quiet) { c.gone = 1; scene.remove(c.g); c.tex?.dispose(); c.m.material.dispose(); if (!quiet) { const p = new T.Vector3(c.x, c.y + .6, c.z); puff(p, 14, 0xf2ecff, 2.2, .5, 1.6, .7); chunk(p, 8, 0xff9df2, 3, .08); chunk(p, 8, 0x6fd9ff, 3, .08); play('mew', { p, vol: .55, rate: .72, ref: 16 }); } }
+const catClear = () => { for (const c of CAT.L) if (!c.gone) catGone(c, 1); CAT.L = []; CAT.cur = null; for (const k of clawL.splice(0)) { scene.remove(k.s); k.s.material.dispose(); } };
+function hurtCat(c, d) { if (c.gone) return; c.hp -= d; c.hitT = .14; if (c.hp <= 0) catGone(c); }
+// an enemy's blast
+const catBlast = (p, r, m) => { for (const c of CAT.L) if (!c.gone) { const d = Math.hypot(c.x - p.x, c.y + .6 - p.y, c.z - p.z); if (d < r * 2.3) hurtCat(c, 110 * m * (1 - d / (r * 2.4))); } };
+// while an enemy thinks, the nearest cat can stand in for you, so it looks, chases and shoots there instead
+function catSwap(b) {
+  if (!CAT.L.length || b.T_ || b.dead) return null; let c = null, bd = me.dead ? 1e9 : Math.hypot(b.x - me.x, b.z - me.z) * 1.15; for (const q of CAT.L) { if (q.gone || q.leap) continue; const d = Math.hypot(b.x - q.x, b.z - q.z) * (q === b.ct ? .8 : 1); if (d < bd) { bd = d; c = q; } } b.ct = c; if (!c) return null; b.see = Math.max(b.see, 2);
+  const k = { x: me.x, y: me.y, z: me.z, cr: me.cr, dead: me.dead, ch: me.ch }, d0 = drv; Object.assign(me, { x: c.x, y: c.y, z: c.z, cr: .9, dead: 0, ch: false }); drv = null; CAT.cur = c; return () => { Object.assign(me, k); drv = d0; CAT.cur = null; };
+}
+const catLeap = (c, x, y, z, h) => { const a = new T.Vector3(c.x, c.y, c.z), b = new T.Vector3(x, y, z), d = a.distanceTo(b); c.leap = { a, b, t: 0, T: clamp(d / 15, .32, 1.5), h: h ?? clamp(d * .22, .7, 9), s: 1 }; c.stk = 0; };
+function claw(b) { const s = new T.Sprite(new T.SpriteMaterial({ map: clawT, transparent: true, depthWrite: false, color: 0xffe3e3 })); s.position.copy(eyeAt(b, 1.05)); s.position.addScaledVector(cam.position.clone().sub(s.position).normalize(), .55); s.material.rotation = rnd(.7); if (Math.random() < .5) s.scale.x = -1; scene.add(s); clawL.push({ s, t: .26, f: Math.random() < .5 ? -1 : 1 }); }
+function stepCats(dt) {
+  for (let i = clawL.length - 1; i >= 0; i--) { const k = clawL[i]; k.t -= dt; if (k.t <= 0) { scene.remove(k.s); k.s.material.dispose(); clawL.splice(i, 1); continue; } const q = 1 - k.t / .26, s = .75 + q * .4; k.s.scale.set(s, s, 1); k.s.material.opacity = 1 - q * q; }
+  if (!CAT.L.length) return; if (!walking || !XT.style) return catClear(); CAT.L = CAT.L.filter(c => !c.gone); const night = lerp(.96, .5, U.night.value);
+  CAT.L.forEach((c, i) => {
+    c.cool -= dt; c.hs -= dt; c.hitT -= dt; c.lun = Math.max(0, c.lun - dt * 4.5); let up = 0, sc = 1;
+    if (c.leap) { const L = c.leap; L.t += dt; const t = Math.min(1, L.t / L.T); c.x = lerp(L.a.x, L.b.x, t); c.z = lerp(L.a.z, L.b.z, t); c.y = lerp(L.a.y, L.b.y, t) + Math.sin(Math.PI * t) * L.h; sc = lerp(L.s, 1, smooth(0, .8, t)); if (t >= 1) { c.leap = null; c.vy = 0; c.y = L.b.y; } }
+    else {
+      let b = null, bd = 95; for (const q of bots) { if (q.dead || q.T_) continue; const d = Math.hypot(q.x - c.x, (q.y - c.y) * 1.5, q.z - c.z) + (CAT.L.some(o => o !== c && o.b === q) ? 7 : 0) - (q === c.b ? 4 : 0); if (d < bd) { bd = d; b = q; } } c.b = b; const sa = me.yaw + Math.PI + (i % 2 ? 1 : -1) * (1.15 + (i >> 1) * .5); // waiting: beside and behind you, out of your aim
+      const gx = b ? b.x : me.x + Math.sin(sa) * 3.4, gz = b ? b.z : me.z + Math.cos(sa) * 3.4, gy = b ? b.y : me.y, dx = gx - c.x, dz = gz - c.z, d = Math.hypot(dx, dz), near = b ? d < 1.6 && Math.abs(gy - c.y) < 1.4 : d < 1.3;
+      if (b && c.hs < 0 && d < 24) { c.hs = 1.5 + Math.random() * 1.9; play('catHiss', { p: new T.Vector3(c.x, c.y + .6, c.z), vol: .75, ref: 13, vary: .12 }); }
+      if (near) { c.stk = 0; walkBot(c, null, 0, dt); if (b && c.cool <= 0) { c.cool = .62 + Math.random() * .16; c.lun = 1; play('scratch', { p: new T.Vector3(b.x, b.y + 1, b.z), vol: .7, ref: 12, vary: .12 }); claw(b); STY.c = 'cat'; hitTarget(b, 36, 'body', eyeAt(b, 1)); STY.c = ''; } }
+      else {
+        if ((c.side = (c.side || 0) - dt) < 0) c.ang = 0; const a = Math.atan2(dx, dz) + (c.ang || 0), ok = walkBot(c, [Math.sin(a), Math.cos(a)], Math.min(b ? 8.2 : 6.5, d / dt), dt); for (const o of CAT.L) if (o !== c && !o.leap) { const x = c.x - o.x, z = c.z - o.z, l = Math.hypot(x, z); if (l < .9 && l > .01) { c.x += x / l * dt * 2; c.z += z / l * dt * 2; } }
+        if (!ok && !(c.ang && c.side > .3)) { c.ang = (Math.random() < .5 ? 1 : -1) * (.8 + Math.random() * .9); c.side = .7; } c.best = Math.min((c.best ?? 1e9) + dt * .8, d); c.stk = d > c.best + .4 || !ok || d < 4 && Math.abs(gy - c.y) > 1.4 ? c.stk + dt : Math.max(0, c.stk - dt);
+        if (b && d < 6.5 && d > 2.6 && Math.abs(gy - c.y) < 2.5 && (c.pn = (c.pn || 0) - dt) < 0 && sees(new T.Vector3(c.x, c.y + .7, c.z), b)) { c.pn = 2.2; catLeap(c, gx - dx / d * 1.1, gy, gz - dz / d * 1.1, .9); }
+        else if ((c.stk > 1.3 || d > 45 && !b) && d > 1.5) { const q = { x: gx - dx / d * 1.1, y: gy, z: gz - dz / d * 1.1 }; pushOut(q); const y = floorAt(q.x, q.z, gy + .6, null); if (y > -.3 && Math.abs(y - gy) < 2) catLeap(c, q.x, y, q.z, Math.max(3, d * .3, gy - c.y + 3)); else c.stk = 0; c.best = undefined; }
+      }
+      const f = floorAt(c.x, c.z, c.y, null); if (f < c.y - .5) { c.vy -= 18 * dt; c.y = Math.max(f, c.y + c.vy * dt); } else { c.vy = 0; c.y = lerp(c.y, f, .35); } up = Math.abs(Math.sin(c.walk * .55)) * .17 * (c.mv || 0);
+    }
+    const g = c.g, yaw = Math.atan2(cam.position.x - c.x, cam.position.z - c.z), k = Math.sin(Math.PI * c.lun); g.position.set(c.x, c.y + c.h / 2 * sc + .04 + up, c.z); if (c.b && k) { const x = c.b.x - c.x, z = c.b.z - c.z, l = Math.hypot(x, z) || 1; g.position.x += x / l * k * .45; g.position.z += z / l * k * .45; } g.rotation.set(0, yaw, Math.sin(c.walk * .55) * .10 * (c.mv || 0) + k * .35, 'YXZ'); g.scale.setScalar(sc * (1 + k * .12)); c.m.scale.set(c.w, c.h, 1);
+    if (c.hitT > 0) c.m.material.color.setRGB(1.4 * night, .45 * night, .45 * night); else c.m.material.color.setScalar(night); const q = clamp(c.hp / CAT.HP, 0, 1), W = .7; c.bars.forEach((b, j) => { b.visible = q < 1 && !c.leap; b.position.y = c.h / 2 + .13; if (j) { b.scale.set(W * q, .06, 1); b.position.x = -W * (1 - q) / 2; } else b.scale.set(W + .05, .11, 1); }); catBar[1].color.setHex(0x46d36a);
+  });
+}

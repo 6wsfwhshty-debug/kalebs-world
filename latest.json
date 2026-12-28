@@ -1,5 +1,5 @@
 {
- "version": "1.5.8",
+ "version": "1.5.9",
  "runtime": 1,
  "notes": [
   "Play online: host a world and give friends the game code.",
@@ -339,13 +339,13 @@
   },
   {
    "p": "game/index.html",
-   "s": 37998,
-   "h": "ff2079b044bf02bfab2c5dcf3bff4bf6e8d34b0605579309b7c115b80816c339"
+   "s": 38032,
+   "h": "eef84cc5b3ac4020c1ff5dd6b5dfb8241fba7c54a3c47b29bcd88a472c123246"
   },
   {
    "p": "game/js/ai.js",
-   "s": 24800,
-   "h": "c67537c25c74be7638a21204f87ac495405f47cf968e676fb59674828e97f8b5"
+   "s": 24840,
+   "h": "bfaed0f306a07535f6496adbf32aed7388d5e15f03e9e7f4450e26bf81eb80c9"
   },
   {
    "p": "game/js/app.js",
@@ -363,9 +363,14 @@
    "h": "f8eb4dd7640a945c93c2813114768295f66e4f3cfcb3d5f886d8f8697a65491c"
   },
   {
+   "p": "game/js/cats.js",
+   "s": 9366,
+   "h": "da7fced93106faac6bb64b0763320ac74dfde2f3d56d4d0b0bc17278b68dda3f"
+  },
+  {
    "p": "game/js/combat.js",
-   "s": 68219,
-   "h": "abce3fe5927d0e7745e8a9c79d14f8f700ecbd94e019cdfdbb265d53c507d8f9"
+   "s": 68251,
+   "h": "82920d9d69b7f35787cd161fd79299fb808b19f57ede821ed29dc05fe0bb8c46"
   },
   {
    "p": "game/js/core.js",
@@ -389,13 +394,13 @@
   },
   {
    "p": "game/js/more.js",
-   "s": 33980,
-   "h": "ce93e5582dca5bb5a1867a3657f45e0555d77902b650cde0b239e0182d620352"
+   "s": 34006,
+   "h": "ca2cf36009bd96babf2eb830bdec25e89dcbd385a0366efd46e183b1bf66ef92"
   },
   {
    "p": "game/js/net.js",
-   "s": 38081,
-   "h": "2168d3536712c2ec95aaea68a30c6f12a98443b98ba6edb1d9f78ecb428d8d48"
+   "s": 38102,
+   "h": "faecd1ad400a7f2cfdaa81446b895aa115772811021207993b9eed2124899f7a"
   },
   {
    "p": "game/js/pcgfx.js",
@@ -405,7 +410,7 @@
   {
    "p": "game/js/pcplay.js",
    "s": 26055,
-   "h": "16b415ad1c0aed4e061cf0431cef9525e33164372b334ae337924d5393d349d7"
+   "h": "15325274c2e2f2d046917cc082c6decfbbf370078f4fadcc0550813becacfedd"
   },
   {
    "p": "game/js/pcrt.js",
@@ -509,8 +514,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 13939,
-   "h": "f67815698ef0c29e1e6fba9cfb71f671ec7681293b1d3baedaa3b9d705f344ba"
+   "s": 14001,
+   "h": "6cb30544691bbf77e20a9bcbb92b6bf0a5c8110eb43f84749799808d9e5ccf25"
   },
   {
    "p": "game/js/rides.js",
@@ -519,13 +524,13 @@
   },
   {
    "p": "game/js/sound.js",
-   "s": 25588,
-   "h": "fc4bf27cd235ab1ab3e4ea32a82b0fbe52a9a46ba17775818775551fb81d865e"
+   "s": 27138,
+   "h": "5ed5dc442db22558e06a0b97a1b237b94ddd9a394b125715625a2fa61a981e15"
   },
   {
    "p": "game/js/style.js",
-   "s": 6687,
-   "h": "3ca2d15d946ce65fc367a45e7f0757b37161eb60193e879b391d5dd35956f4d4"
+   "s": 7122,
+   "h": "e9b3721a475ff673e92be18ea9a18b31b4ff12064c12dd3146f217e96cc8b911"
   },
   {
    "p": "game/js/tank.js",
