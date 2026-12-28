@@ -1,5 +1,5 @@
 {
- "version": "1.7.6",
+ "version": "1.8.0",
  "runtime": 1,
  "notes": [
   "Taking down another player now pays a flat $50. Everyone starts over at $0 with this update.",
@@ -338,8 +338,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 42394,
-   "h": "bfe772d9cbc0d975330b960ada43d92c103c145beccde300edc4a86b1385d670"
+   "s": 42430,
+   "h": "e4473e83951ba380b880733b5386e1c4ae362512e7d5f80e3c43a6315611485b"
   },
   {
    "p": "game/js/ai.js",
@@ -397,6 +397,11 @@
    "h": "616ec75614ba00f174dfaff9fe52a08dd0cee6d1e8c951053efc84a1d6456083"
   },
   {
+   "p": "game/js/hunger.js",
+   "s": 10298,
+   "h": "43ef222493764c15b0a69c407c21c292a4fe2d7886aad90ab126441424b7ef12"
+  },
+  {
    "p": "game/js/match.js",
    "s": 18990,
    "h": "ded655d2275277fd7ae7a9b4d35ad5b2f9d3f68e420f4436c839ccf442e1cb6e"
@@ -408,13 +413,13 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 40541,
-   "h": "fda1430ddbd70560835e66bf65332a93f0b459702ead1d54992c33f7eb2388e2"
+   "s": 40915,
+   "h": "6247891adf9be3b559b675fe230ea38b9edfa1a56016676d67102aa76560b8c4"
   },
   {
    "p": "game/js/pad.js",
-   "s": 12041,
-   "h": "7721850997eeb91649cbe185155ca9fc6000cb5021aff87408f774c905bd8051"
+   "s": 12117,
+   "h": "4625ff4bc7c8e048417af659cff23b1b277b7cc5921ee34f0f94c439d36f34f4"
   },
   {
    "p": "game/js/pcgfx.js",
@@ -423,8 +428,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 34776,
-   "h": "bc75388bfdc71784064a0682aca6e80f73656733a860ee292c17e5e7fe9161be"
+   "s": 39157,
+   "h": "92543cb576b5327f5271442bed28d78582eb094cc44e156862483787504dc73b"
   },
   {
    "p": "game/js/pcrt.js",
@@ -528,8 +533,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 14122,
-   "h": "1cbf33e2ca248b8734eb498a2afb543c5cd3f94f3a192e491554219cd946c0a0"
+   "s": 14214,
+   "h": "d888af71e2b679518fc0804f80b2f3698763df1717390babecaa0e3f9b5530d0"
   },
   {
    "p": "game/js/rides.js",
@@ -538,8 +543,8 @@
   },
   {
    "p": "game/js/sound.js",
-   "s": 28374,
-   "h": "247f1d02257170bd2996a6ace1c427beae7936e49cc5011b5cc3a40b786c7f4b"
+   "s": 29472,
+   "h": "98c2f72ed60f99847a4cee65d40315b9010681cc08fb14929b579b15884d87f6"
   },
   {
    "p": "game/js/style.js",
