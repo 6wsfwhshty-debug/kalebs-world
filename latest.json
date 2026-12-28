@@ -1,5 +1,5 @@
 {
- "version": "1.6.1",
+ "version": "1.6.2",
  "runtime": 1,
  "notes": [
   "New: Red against Blue team battles in Multiplayer, on a different map every time. Win for $100.",
@@ -379,8 +379,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 68631,
-   "h": "2446dedbc02f54e4e7c565eb30ecd61067831f56e7d9884d996b3c33c99c2aa7"
+   "s": 68621,
+   "h": "e1239adc42d3cf8f7d501ae8a29e42a7b45c84a377799a7e729f4ff2f656f80d"
   },
   {
    "p": "game/js/core.js",
@@ -420,7 +420,7 @@
   {
    "p": "game/js/pcplay.js",
    "s": 26177,
-   "h": "433fc32006f50946f76992d7be372f617b3e5d6462331ec22363866927afaf29"
+   "h": "2ed7b9c8a0676c69eff3d992cf3fe1065ddacb6c133b3178679f3dd8d08f4516"
   },
   {
    "p": "game/js/pcrt.js",
@@ -524,8 +524,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 14117,
-   "h": "438c8b03f6bea5a26886cd0cc1bfca65c1697fcc35e9724f6bd7bf04c4e02539"
+   "s": 14107,
+   "h": "3ac393b9b7f16f29a16ef905825233e08ef67b2d2ef8f2be193604079eb76604"
   },
   {
    "p": "game/js/rides.js",
