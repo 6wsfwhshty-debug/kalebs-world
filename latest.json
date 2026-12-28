@@ -1,7 +1,8 @@
 {
- "version": "1.20.0",
+ "version": "1.21.0",
  "runtime": 1,
  "notes": [
+  "Rocket riding: aim, hold R until the sight says Rocket Ride Ready, then fire to take off. When the rocket runs out of time it throws you clear without hurting you. Crashing it still takes you down. Your arms now stretch out while you surf.",
   "Rocket riding: the countdown bar is gone. Watch for the rocket, its flame and its light flashing red, and listen for the beeps, over the last three seconds.",
   "Rocket riding: you now stand up and surf the rocket, and the rocket is about half the size. While you aim and hold R, the launcher's sight lights up with Rocket Ride Ready, then you take off.",
   "New: ride your own rocket. Take out a loaded rocket launcher, aim, and hold R. Steer with the mouse, W is faster and S is slower. It blows up after 10 seconds and flashes red for the last three, faster each second, so press E or Space to jump off in time. It keeps flying after you jump.",
@@ -358,8 +359,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 43271,
-   "h": "6346e43051c22331e42a718aa575e7578d9ff8e623bf89d013a971b58a964ce1"
+   "s": 43315,
+   "h": "2dd42b37aa6999cd56951552889da58cf3bef30096ec352ceaafe04b4534b36d"
   },
   {
    "p": "game/js/ai.js",
@@ -403,8 +404,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 70363,
-   "h": "f64aee97a85f190b2886f5c55360630d4ddd961d4701ebde22bbd58ba79cc169"
+   "s": 70413,
+   "h": "2f340bc8873909e6dbfd83349f1faf94e2c29d71562d5293148ccc3cdee13964"
   },
   {
    "p": "game/js/core.js",
@@ -413,8 +414,8 @@
   },
   {
    "p": "game/js/figures.js",
-   "s": 22218,
-   "h": "7dccf0243abfc02fa31a2e3a21b3294b03001715f4e2a5b13decfbb8512e5e49"
+   "s": 22219,
+   "h": "932a684a33f545abab8c420471e625365b2d3cb4d356f67f2c0a76586797c7fb"
   },
   {
    "p": "game/js/game.js",
@@ -463,8 +464,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 48925,
-   "h": "b15e2144cc6254ad88c06d9a0378eae429f4dd763e5af6220581d030f3c55e6e"
+   "s": 49168,
+   "h": "3f92c494385140f24eb3f6ad02eabae169fc35423c7df42fad989143de8c3b30"
   },
   {
    "p": "game/js/pcrt.js",
@@ -588,8 +589,8 @@
   },
   {
    "p": "game/js/rocketride.js",
-   "s": 8727,
-   "h": "1591107692e2c348b0a4fae1472413900b405bc6eab91b3403883dfbef3cdf01"
+   "s": 7769,
+   "h": "ecd5de3fe632b812a2be2c5de348a56c563acde206b3e32fd0744d6327a937a9"
   },
   {
    "p": "game/js/sound.js",
