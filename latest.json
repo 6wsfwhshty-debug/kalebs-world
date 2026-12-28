@@ -1,5 +1,5 @@
 {
- "version": "1.5.3",
+ "version": "1.5.4",
  "runtime": 1,
  "notes": [
   "Play online: host a world and give friends the game code.",
@@ -49,8 +49,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 64485,
-   "h": "4518feae395d7618fef9e551931b3c9b80ca0e995b3cef2031e9c66be1e41ebc"
+   "s": 68028,
+   "h": "9286287dba318d807214379189d285816aa432bde51398aa7fa20c5de14e8c1e"
   },
   {
    "p": "game/js/core.js",
@@ -90,7 +90,7 @@
   {
    "p": "game/js/pcplay.js",
    "s": 25907,
-   "h": "afbe235228967b2e128da1219f9d4766b2ef254b9ccdf0dcddc07bc5d1e407bd"
+   "h": "8e2f8abe069e8abe23fbfabb75413e6f76528954b5983752083ae9b362982c18"
   },
   {
    "p": "game/js/pcrt.js",
