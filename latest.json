@@ -1,10 +1,9 @@
 {
- "version": "1.6.5",
+ "version": "1.7.0",
  "runtime": 1,
  "notes": [
-  "New: Red against Blue team battles in Multiplayer, on a different map every time. Win for $100.",
-  "Money! Earn it from soldiers, civilians and other players. Nothing to spend it on yet.",
-  "Play online: host a world and give friends the game code."
+  "New: controller support. Plug in an Xbox or PlayStation controller and press any button. The ? button lists the controls.",
+  "Settings has controller look speed, aim help and vibration."
  ],
  "files": [
   {
@@ -339,8 +338,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 40183,
-   "h": "eae3ff7d65133f08284a9acef1416a50d2df15043d6076dbc9b5e8ab83018269"
+   "s": 42143,
+   "h": "cb07c99596b532a86f766bfea9b62fbb60454bf0300a00e1e57a1c0cfc9f408c"
   },
   {
    "p": "game/js/ai.js",
@@ -413,14 +412,19 @@
    "h": "21a4b57472966929927d5acd416be0c7c77058100899f15733d72623b7d8e082"
   },
   {
+   "p": "game/js/pad.js",
+   "s": 12041,
+   "h": "7721850997eeb91649cbe185155ca9fc6000cb5021aff87408f774c905bd8051"
+  },
+  {
    "p": "game/js/pcgfx.js",
    "s": 64324,
    "h": "c8aafcef0eb19deda627f0f14017edd28e25d498a3260f13af60159dc8f45803"
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 27948,
-   "h": "432ac471b7d2638c5628fc9946a77b2350158dd6057fd6ad5bcb36629af87de7"
+   "s": 29358,
+   "h": "47cb922934a8dd0268cb4444ae377d8c6a1cff594da658ed44ffe8d36fac075c"
   },
   {
    "p": "game/js/pcrt.js",
