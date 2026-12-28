@@ -1,5 +1,5 @@
 {
- "version": "1.7.5",
+ "version": "1.7.6",
  "runtime": 1,
  "notes": [
   "Taking down another player now pays a flat $50. Everyone starts over at $0 with this update.",
@@ -378,8 +378,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 68621,
-   "h": "e1239adc42d3cf8f7d501ae8a29e42a7b45c84a377799a7e729f4ff2f656f80d"
+   "s": 68748,
+   "h": "952581ba21ed94153296b94aaa73386583434dc9dade01b7d5870d4f303a04e9"
   },
   {
    "p": "game/js/core.js",
@@ -408,8 +408,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 40527,
-   "h": "aee7077bb18fb17078423569f8082d68de0253f9c44ca6fe6e16bd454fbc9d08"
+   "s": 40541,
+   "h": "fda1430ddbd70560835e66bf65332a93f0b459702ead1d54992c33f7eb2388e2"
   },
   {
    "p": "game/js/pad.js",
@@ -424,7 +424,7 @@
   {
    "p": "game/js/pcplay.js",
    "s": 34776,
-   "h": "adb8ee791017ceb1aa0a270289bc569ca9efb75d5aa3cb746f081b8fba1994ef"
+   "h": "bc75388bfdc71784064a0682aca6e80f73656733a860ee292c17e5e7fe9161be"
   },
   {
    "p": "game/js/pcrt.js",
@@ -538,13 +538,13 @@
   },
   {
    "p": "game/js/sound.js",
-   "s": 27138,
-   "h": "5ed5dc442db22558e06a0b97a1b237b94ddd9a394b125715625a2fa61a981e15"
+   "s": 28374,
+   "h": "247f1d02257170bd2996a6ace1c427beae7936e49cc5011b5cc3a40b786c7f4b"
   },
   {
    "p": "game/js/style.js",
-   "s": 7886,
-   "h": "7a76d1a7ac53059a1c05646c9c95cd5bd20608c54cd869bbac2aa03ac8bd22c0"
+   "s": 9166,
+   "h": "84defcb8fdaed60d3b573f1ebe1c78b533667a3e75d2f6fa330ee9d866695e9a"
   },
   {
    "p": "game/js/tank.js",
