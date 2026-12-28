@@ -53,7 +53,7 @@ class Close {
 const norm2 = (x, z) => { const l = Math.hypot(x, z); return l < .01 ? null : [x / l, z / l]; };
 const toMe = new Wide(), toBase = new Wide(), close = new Close(); let wideT = 0;
 function stepNav(dt) {
-  if (!bots.some(b => !b.T_)) return; wideT -= dt; if (!me.dead && !(drv && drv.k === 'heli') && (!toMe.ok || wideT < 0 && Math.hypot(me.x - toMe.x, me.z - toMe.z) > 7 || wideT < -8)) { wideT = 1.6; toMe.build(me.x, me.z, W.objs.find(o => !DEF[o.t].ride && o.t !== 'link' && o.t !== 'rubble' && inObj(o, me.x, me.z, .4))); }
+  if (!bots.some(b => !b.T_)) return; wideT -= dt; if (!me.dead && !(drv && flies(drv.k)) && (!toMe.ok || wideT < 0 && Math.hypot(me.x - toMe.x, me.z - toMe.z) > 7 || wideT < -8)) { wideT = 1.6; toMe.build(me.x, me.z, W.objs.find(o => !DEF[o.t].ride && o.t !== 'link' && o.t !== 'rubble' && inObj(o, me.x, me.z, .4))); }
   if (!me.dead) close.step(dt);
 }
 

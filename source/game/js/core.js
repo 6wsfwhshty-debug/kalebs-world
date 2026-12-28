@@ -23,6 +23,7 @@ function hAt(x, z) {
   if (u + v < 1) return H[k] + (b - H[k]) * u + (c - H[k]) * v;
   const d = H[k + NV + 1]; return d + (c - d) * (1 - u) + (b - d) * (1 - v);
 }
+const flies = k => k === 'heli' || k === 'fj';
 const slopeAt = (x, z) => Math.hypot(hAt(x + 3, z) - hAt(x - 3, z), hAt(x, z + 3) - hAt(x, z - 3)) / 6;
 const biomeAt = (x, z) => W.B[Math.round(clamp((z + HF) / C, 0, N)) * NV + Math.round(clamp((x + HF) / C, 0, N))];
 const inWorld = (x, z, m = 24) => Math.abs(x) < HF - m && Math.abs(z) < HF - m;

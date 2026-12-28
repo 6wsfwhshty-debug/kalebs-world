@@ -46,12 +46,12 @@ function stepPad(dt) {
     if (hit(PB.B)) { padDrop(); padKey('Escape', 'Escape'); } if (hit(PB.X)) { if (selId) padKey('Delete', 'Delete'); else $('undo').click(); } if (hit(PB.Y)) { if (selId) padKey('KeyX', 'x'); else padKey('KeyP', 'p'); } if (hit(PB.VIEW)) padKey('Tab', 'Tab'); if (hit(PB.MENU)) $('pset').hidden = false; return;
   }
   // ---- on foot, driving, flying
-  if (fly) return; const S = PCX.set?.padS ?? 1, heli = drv?.k === 'heli', tank = drv?.k === 'tank', wheels = drv && !heli && !tank; if (hit(PB.MENU)) return PCX.ui.pause(true); if (hit(PB.VIEW)) return padKey('Tab', 'Tab');
+  if (fly) return; const S = PCX.set?.padS ?? 1, heli = flies(drv?.k), tank = drv?.k === 'tank', wheels = drv && !heli && !tank; if (hit(PB.MENU)) return PCX.ui.pause(true); if (hit(PB.VIEW)) return padKey('Tab', 'Tab');
   stick.x = lx; stick.y = ly; if (wheels) { const g = v(PB.RT) - v(PB.LT); if (Math.abs(g) > .06) stick.y = -g; else if (Math.abs(ly) < .5) stick.y = 0; }
   if (rx || ry) { const k = S * (drv ? 330 : 520) * lerp(1, .42, ads) * (GUNS[gun]?.scope && ads > .6 ? .4 : 1) * dt; turnHead(rx * k, ry * k * .72 * (PCX.set?.inv && !drv ? -1 : 1)); }
-  if (hit(PB.L3)) PAD.spr = !PAD.spr; if (ly > -.25) PAD.spr = false; keys.shift = !drv && (PAD.spr || Math.hypot(ax[0], ax[1]) > .97 && me.sw) ? 1 : 0; if (B[PB.L3] && hit(PB.R3)) return breakApart();
+  if (hit(PB.L3)) PAD.spr = !PAD.spr; if (ly > -.25) PAD.spr = false; keys.shift = drv?.k === 'fj' ? PAD.spr ? 1 : 0 : !drv && (PAD.spr || Math.hypot(ax[0], ax[1]) > .97 && me.sw) ? 1 : 0; if (B[PB.L3] && hit(PB.R3)) return breakApart();
   if (hit(PB.A) && !drv) { audio(); wantJump = true; } keys[' '] = !heli && B[PB.A] ? 1 : 0; keys.c = me.sw && B[PB.B] ? 1 : 0; liftK = heli ? (B[PB.A] || B[PB.RB] ? 1 : 0) - (B[PB.B] || B[PB.LB] ? 1 : 0) : 0; if (hit(PB.B) && !drv && !me.sw) duck();
-  if (hit(PB.Y)) padKey('KeyE', 'e'); const armed = gun && !drv && !me.sw && !me.pan && !me.dead;
+  if (hit(PB.Y)) padKey('KeyE', 'e'); if (drv?.k === 'fj' && hit(PB.LT)) jetMissile(); const armed = gun && !drv && !me.sw && !me.pan && !me.dead;
   const f = wheels ? false : B[PB.RT]; if (f !== PAD.f) { PAD.f = f; firing = f; if (f) audio(); }
   if (armed && (gun === 'pistol' || gun === 'c4')) { if (hit(PB.LT)) toggleAim(); } else { const a = B[PB.LT] && armed && reT <= 0; if (a !== adsOn && (a || PAD.a)) { adsOn = a; if (a) snapT = .22; hud(true); } PAD.a = a; }
   if (!drv) { if (hit(PB.X)) startReload(); if (hit(PB.LB)) padKey('KeyG', 'g'); const n = hit(PB.RB) || hit(PB.RT_) ? 1 : hit(PB.LF) ? -1 : 0; if (n) { const L = guns(), i = L.indexOf(gun); setGun(L[(i + n + L.length) % L.length]); } if (match?.ph === 'build') { if (hit(PB.UP)) padKey('Enter', 'Enter'); if (hit(PB.DN)) padKey('KeyV', 'v'); } else if (HU.n && $('lift').hidden) { if (hit(PB.UP)) eatSauce(); } else if (!$('lift').hidden) { if (hit(PB.UP)) ride(1); if (hit(PB.DN)) ride(-1); } }

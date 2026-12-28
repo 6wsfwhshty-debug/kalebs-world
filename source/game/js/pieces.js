@@ -486,7 +486,7 @@ function moveOn(c) { if (me.bus && cars[me.bus.i] === c) { c.jam = c.lost = 0; r
 function turnAt(c, n) { const O = n ? n.ends.filter(q => !(q[0] === c.ri && q[2] === -c.dir) && W.roads[q[0]]) : []; if (!O.length) { c.dir = -c.dir; c.s = clamp(c.s, .5, W.roads[c.ri].p.length - 1.5); return; } const [ri, bi, e] = O[Math.random() * O.length | 0]; c.ri = ri; c.dir = e; c.s = clamp(bi + e * 1.4, .1, W.roads[ri].p.length - 1.1); }
 function moveCars(dt) {
   carsBegin(); if (window.NET?.guest) return NET.moveCars(dt);
-  for (const n of nodes) if (n.busy && (n.bt -= dt) < 0) n.busy = null; const foot = walking && !drv && !me.dead, B = walking ? (drv ? parked.concat(drv) : parked).filter(b => b.k !== 'heli' || !b.air) : []; if (window.NET) B.push(...NET.rides().filter(b => b.k !== 'heli')); const more_ = window.NET ? NET.walkers() : [];
+  for (const n of nodes) if (n.busy && (n.bt -= dt) < 0) n.busy = null; const foot = walking && !drv && !me.dead, B = walking ? (drv ? parked.concat(drv) : parked).filter(b => !flies(b.k) || !b.air && !b.fl) : []; if (window.NET) B.push(...NET.rides().filter(b => !flies(b.k))); const more_ = window.NET ? NET.walkers() : [];
   cars.forEach((c, i) => {
     if (!W.roads[c.ri]) return; if (c.dead > 0) { c.gone = 1; const h = M4(0, -99, 0, .001); carMesh.setMatrixAt(i, h); return; } if (c.gone) { c.gone = 0; c.hp = 8; moveOn(c); }
     // where to head for
