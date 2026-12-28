@@ -1,8 +1,10 @@
 {
- "version": "1.13.0",
+ "version": "1.14.0",
  "runtime": 1,
  "notes": [
-  "New: fighter jets. Find Fighter jet in Build, under Vehicles. Hold Space to lift off, W for speed, Shift for the afterburner, and steer with the mouse. Left click fires the cannon and right click launches a missile that chases what you lock on to.",
+  "New: a suggestion box. Pause the game or open Settings, then choose Suggestion box to send an idea with a title, a description and a photo.",
+  "Fighter jets can't stop in mid-air any more. Press Space for a rocket start, keep flying, and touch down slowly to land. There's a Runway in Build, under City.",
+  "New: fighter jets. Find Fighter jet in Build, under Vehicles. Press Space to take off, W for speed, Shift for the afterburner, and steer with the mouse. Left click fires the cannon and right click launches a missile that chases what you lock on to.",
   "New in the casino: poker. Sit down with your game money and play no-limit Texas Hold'em against four computer players. The table is just inside the door on the right.",
   "New in the casino: roulette, and street craps out front by the wall. Street craps is also in Build, under City, so you can put a game on any corner.",
   "The casino building has a new look: a gold dome, arched windows, running lights, chandeliers and patterned carpet. Casinos you already placed change too.",
@@ -11,6 +13,11 @@
   "Buildings and land rebuild themselves 3 minutes after the last hit. Change the time or turn it off in Settings."
  ],
  "files": [
+  {
+   "p": "box.js",
+   "s": 8202,
+   "h": "a9f0cb1514485e104b1557d1a701f65d12382b43b9a44f0e2d46594cdfa772d3"
+  },
   {
    "p": "game/art/CREDITS.txt",
    "s": 14389,
@@ -343,8 +350,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 42818,
-   "h": "0af8e182f69cccf3cacf54203bd9f7e209de3ec51c5daf42cb974f6e0e907c38"
+   "s": 42882,
+   "h": "cf90cbe912a2111f8753425c365ac1001d4b32044df9ede71c9854029c78ec67"
   },
   {
    "p": "game/js/ai.js",
@@ -388,8 +395,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 69627,
-   "h": "94bcdd27a8af78118f3e60f7f809e09c98dd4bb7b2af10a87497e277443a93e3"
+   "s": 69726,
+   "h": "f1e94f7938ef9562050217809b73ccf6bf051e6ea4ceff79d9edb5efba3f3459"
   },
   {
    "p": "game/js/core.js",
@@ -413,8 +420,8 @@
   },
   {
    "p": "game/js/jets.js",
-   "s": 17638,
-   "h": "4e5309f451027486381c06379143c63687be00e78d51cae159a9a7bca9b746bb"
+   "s": 19307,
+   "h": "8605353fa3c1c618bc86d73f121349eb8f8cb60125b4392e0a928a0840d22a8b"
   },
   {
    "p": "game/js/match.js",
@@ -428,8 +435,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 41455,
-   "h": "27147a6ee990c87a7811ec396cd6fa300b9c87e4188be8d4e146026293ffd600"
+   "s": 41520,
+   "h": "63321b3c6b9d867e4c86213e5de5f0786ae823365546694baaa1145ae94bb433"
   },
   {
    "p": "game/js/pad.js",
@@ -443,8 +450,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 42051,
-   "h": "45a22e7eda781b3a6167ffb325b7a626c5e7e224e194650c2793c771fc163dc9"
+   "s": 46823,
+   "h": "0cb302a961ee883c78ddf2e04609b0290bc8155f770acb75eaa26e6c8d4e06bb"
   },
   {
    "p": "game/js/pcrt.js",
@@ -563,8 +570,8 @@
   },
   {
    "p": "game/js/rides.js",
-   "s": 29071,
-   "h": "bee2bf885608eac371a04de77f5f6aa42b7bb96fa59a2f4b90519e8c297da0e7"
+   "s": 29161,
+   "h": "1f784e7db75492b9abf09d2bbe890338a99ead6916a402fceec4018093f15de0"
   },
   {
    "p": "game/js/sound.js",
@@ -575,6 +582,11 @@
    "p": "game/js/style.js",
    "s": 9166,
    "h": "84defcb8fdaed60d3b573f1ebe1c78b533667a3e75d2f6fa330ee9d866695e9a"
+  },
+  {
+   "p": "game/js/suggest.js",
+   "s": 4798,
+   "h": "5fe306fa19c6880b0eac55ca30a5250c1d3bd4475a576bb740528850935c0a39"
   },
   {
    "p": "game/js/tank.js",
@@ -598,18 +610,18 @@
   },
   {
    "p": "main.js",
-   "s": 5070,
-   "h": "0a2051244d4c36c865a7475334ad35293caac0494a5fa96a8286f0da523c35af"
+   "s": 5476,
+   "h": "d21ee7a3fd774348bce3274d0b7253e48797e9cfe56803537e6cdf2953b62a7f"
   },
   {
    "p": "meet.js",
-   "s": 5478,
-   "h": "60d28b1220dee53e82994cc4f1663bf5e2b4950e6f5e12024399a5673d5943f3"
+   "s": 5503,
+   "h": "3ea8eed868fa62eaa3fea1a4c123de9741051b3599a75c27f9ffd01148a794ed"
   },
   {
    "p": "preload.js",
-   "s": 807,
-   "h": "70195a1813fe7356d541da32cae076482114778bede568bc8a54d1e62e1f2e4e"
+   "s": 1061,
+   "h": "e84a90feb404f2dae2d2b4eb76440cff3de57cc41927fa36a928e599252e894d"
   }
  ]
 }

@@ -32,4 +32,4 @@ class Meet {
   send(to, m) { if (!this.boards.length || !(to === 'h' || /^[0-9a-f]{16}$/.test(to))) return; const t = JSON.stringify({ i: crypto.randomBytes(9).toString('base64'), f: this.id, m }); if (t.length > 24000) return; const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', this.key, iv); c.setAAD(Buffer.from(to)); const x = Buffer.concat([c.update(t), c.final()]), b = Buffer.concat([iv, c.getAuthTag(), x]); for (const q of this.boards) q.post(this.top + to, b); }
   close() { this.n++; for (const b of this.boards) b.end(); this.boards = []; }
 }
-exports.Meet = Meet;
+exports.Meet = Meet; exports.BOARDS = BOARDS;
