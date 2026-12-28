@@ -78,7 +78,7 @@ addEventListener('keydown', e => {
   if (walking) {
     if (pauseOn) { if (c === 'Space' || c === 'Enter') { stop(); lock(); } return; }
     if (c === 'Space') { e.preventDefault(); keys[' '] = 1; if (!drv) wantJump = true; e.stopImmediatePropagation(); return; }
-    if (k === 'v' && match?.ph === 'build') { stop(); return fixCity(); } if (c === 'Enter' && match?.ph === 'build') { stop(); return startWave(); } if (k === 'q' || k === 'f') { stop(); if (k === 'q' && !e.repeat && HU.on) eatSauce(); return; }
+    if (k === 'v' && match?.ph === 'build') { stop(); return fixCity(); } if (c === 'Enter' && match?.ph === 'build') { stop(); return startWave(); } if (k === 'q' || k === 'f') { stop(); if (k === 'q' && !e.repeat) eatSauce(); return; }
     if (!$('lift').hidden) { const m = { ArrowUp: 1, ArrowDown: -1, Home: 'roof', End: 'lobby' }[c]; if (m !== undefined) { stop(); audio(); return ride(m); } }
     if (k === 'g' && !e.repeat && !drv) { stop(); const was = gun; if (gun !== 'nade') { setGun('nade'); X.back = was; } return; } if (e.ctrlKey) e.preventDefault(); return;
   }

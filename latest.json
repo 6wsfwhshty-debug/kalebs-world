@@ -1,8 +1,9 @@
 {
- "version": "1.8.1",
+ "version": "1.8.2",
  "runtime": 1,
  "notes": [
-  "Taking down another player now pays a flat $50. Everyone starts over at $0 with this update.",
+  "New: applesauce! Buy one at any Kaleb Mart or gas station for $50. It goes in your inventory next to your weapons. Press Q to eat it.",
+  "Taking down another player now pays a flat $50. Everyone started over at $0 in 1.7.1.",
   "Controller support: plug in an Xbox or PlayStation controller and press any button. The ? button lists the controls."
  ],
  "files": [
@@ -378,8 +379,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 68748,
-   "h": "952581ba21ed94153296b94aaa73386583434dc9dade01b7d5870d4f303a04e9"
+   "s": 69124,
+   "h": "fedb7795ba13cd343b255c73a0263cc67e534eb140f5126b7a420209d5b2cda6"
   },
   {
    "p": "game/js/core.js",
@@ -398,8 +399,8 @@
   },
   {
    "p": "game/js/hunger.js",
-   "s": 12095,
-   "h": "963c5904d615f2f8d8020311773a34e4cf259de5edcda19e455e7661db0fe39d"
+   "s": 12609,
+   "h": "10da5ea046a07935df71b1624516600f5be4a6adf4a4749bf56302d2286a1ce7"
   },
   {
    "p": "game/js/match.js",
@@ -413,13 +414,13 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 40975,
-   "h": "8b6960097cfa97a989450e04c11ac22e3e6b5f729e2bd11a1b5271f33e80208e"
+   "s": 40994,
+   "h": "721cdf7e7eedc13b455b9f2e57f3352dd7c3255f63019bd61160077b8cb26db4"
   },
   {
    "p": "game/js/pad.js",
-   "s": 12117,
-   "h": "4625ff4bc7c8e048417af659cff23b1b277b7cc5921ee34f0f94c439d36f34f4"
+   "s": 12108,
+   "h": "6de29c4adc5357b7327233bde041cdae1e3b2de1006e733501462215db02e321"
   },
   {
    "p": "game/js/pcgfx.js",
@@ -428,8 +429,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 40605,
-   "h": "b9e72f22797f8feaa2a8899f0681ab0a3b685750b9996ce96992e298fd9b1c96"
+   "s": 40726,
+   "h": "c8ecfebb9a888a9f392c5fdb704615985622aeccf9ce10aa5f6fad03d2292bde"
   },
   {
    "p": "game/js/pcrt.js",
@@ -543,8 +544,8 @@
   },
   {
    "p": "game/js/sound.js",
-   "s": 29472,
-   "h": "98c2f72ed60f99847a4cee65d40315b9010681cc08fb14929b579b15884d87f6"
+   "s": 29651,
+   "h": "7101f76ee8c2cb2e9d0de0a9c02cc66e88ba5137f86b712342cf53c210719fa6"
   },
   {
    "p": "game/js/style.js",
