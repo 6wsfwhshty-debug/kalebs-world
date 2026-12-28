@@ -1,7 +1,8 @@
 {
- "version": "1.21.0",
+ "version": "1.22.0",
  "runtime": 1,
  "notes": [
+  "Rocket riding: crashing the rocket no longer hurts you. The blast throws you clear, but a long fall afterwards still hurts, so open your parachute.",
   "Rocket riding: aim, hold R until the sight says Rocket Ride Ready, then fire to take off. When the rocket runs out of time it throws you clear without hurting you. Crashing it still takes you down. Your arms now stretch out while you surf.",
   "Rocket riding: the countdown bar is gone. Watch for the rocket, its flame and its light flashing red, and listen for the beeps, over the last three seconds.",
   "Rocket riding: you now stand up and surf the rocket, and the rocket is about half the size. While you aim and hold R, the launcher's sight lights up with Rocket Ride Ready, then you take off.",
@@ -464,8 +465,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 49168,
-   "h": "3f92c494385140f24eb3f6ad02eabae169fc35423c7df42fad989143de8c3b30"
+   "s": 49319,
+   "h": "57165238e6137688be70fdfb5711d0a07049a346fd55dc711614eda195effef0"
   },
   {
    "p": "game/js/pcrt.js",
@@ -589,8 +590,8 @@
   },
   {
    "p": "game/js/rocketride.js",
-   "s": 7769,
-   "h": "ecd5de3fe632b812a2be2c5de348a56c563acde206b3e32fd0744d6327a937a9"
+   "s": 7715,
+   "h": "f50f47c8936041dfd56f9089a1f6a1980aff6469931fd64c3850385b78da9c45"
   },
   {
    "p": "game/js/sound.js",

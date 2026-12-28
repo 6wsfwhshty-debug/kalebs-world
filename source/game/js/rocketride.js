@@ -24,10 +24,10 @@ function rkFly(c, gas, dt) {
   const D = jetDir(c.yaw, c.pitch), P = new T.Vector3(c.x, c.y, c.z), l = c.v * dt, h = trail(P, D, l + .9); h.glass.forEach(g => shatter(g, P, D)); if (h.k) return rkBoom(c, h.p.clone(), h); P.addScaledVector(D, l); c.x = clamp(P.x, -HF + 6, HF - 6); c.y = P.y; c.z = clamp(P.z, -HF + 6, HF - 6);
   const B = P.addScaledVector(D, -.72); puff(B, 1, 0xb9b4ac, .5, .3, 1.4, .8); if (Math.random() < .85) puff(B, 1, rkRed(c.t) ? 0xff1a08 : 0xffa040, .4, .28, rkRed(c.t) ? .9 : .5, .13, 1); if (rkRed(c.t)) { boomL.position.set(c.x, c.y + .5, c.z).addScaledVector(D, -1.2); boomL.color.setHex(0xff2010); boomL.intensity = Math.max(boomL.intensity, 34); } shake = Math.max(shake, .035);
 }
-// it goes off with you on it. Running out of time only throws you clear, but crashing it takes you down
+// it goes off with you on it. It never hurts the rider: it only throws you clear
 function rkBoom(c, p, h) {
-  drv = null; motor(false); const D = jetDir(c.yaw, c.pitch); Object.assign(me, { x: c.x, y: c.y + .2, z: c.z, yaw: c.yaw + Math.PI, pitch: 0, vy: 0, on: false, top: c.y }); pushOut(me); const o = { dmg: 2, red: 1 }; if (h?.k === 'peer') { NET.hit(h.b, 150, 'body', p.clone()); o.dmg = .6; }
-  if (!h) o.safe = 1; boom(p.addScaledVector(D, h ? -.1 : 0), 4.05, o); if (h) hurtMe(400); if (!me.dead) { startFly(null, .3); startReload(); if (canChute()) toast(PAD.on ? 'Press Y for your parachute.' : 'Press E for your parachute.'); } hud(true);
+  drv = null; motor(false); const D = jetDir(c.yaw, c.pitch); Object.assign(me, { x: c.x, y: c.y + .2, z: c.z, yaw: c.yaw + Math.PI, pitch: 0, vy: 0, on: false, top: c.y }); pushOut(me); const o = { dmg: 2, red: 1, safe: 1 }; if (h?.k === 'peer') { NET.hit(h.b, 150, 'body', p.clone()); o.dmg = .6; }
+  boom(p.addScaledVector(D, h ? -.1 : 0), 4.05, o); if (!me.dead) { startFly(null, .3); startReload(); if (canChute()) toast(PAD.on ? 'Press Y for your parachute.' : 'Press E for your parachute.'); } hud(true);
 }
 // jump off, and the rocket carries on without you for whatever time it has left
 function rkOff() {
