@@ -1,10 +1,10 @@
 {
- "version": "1.8.3",
+ "version": "1.9.0",
  "runtime": 1,
  "notes": [
-  "New: applesauce! Buy one at any Kaleb Mart or gas station for $50. It goes in your inventory next to your weapons. Press Q to eat it.",
-  "Taking down another player now pays a flat $50. Everyone started over at $0 in 1.7.1.",
-  "Controller support: plug in an Xbox or PlayStation controller and press any button. The ? button lists the controls."
+  "New: buildings and land rebuild themselves. Craters fill in, buildings stand back up and trees regrow 3 minutes after the last hit. Change the time or turn it off in Settings.",
+  "Applesauce! Buy one at any Kaleb Mart or gas station for $50. It goes in your inventory next to your weapons. Press Q to eat it.",
+  "Taking down another player pays a flat $50."
  ],
  "files": [
   {
@@ -339,8 +339,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 42430,
-   "h": "e4473e83951ba380b880733b5386e1c4ae362512e7d5f80e3c43a6315611485b"
+   "s": 42549,
+   "h": "52b052195b08a54f07b05c5d61056630c7206eb42ab71928315713e696cd6eeb"
   },
   {
    "p": "game/js/ai.js",
@@ -354,8 +354,8 @@
   },
   {
    "p": "game/js/battle.js",
-   "s": 15463,
-   "h": "edcc88205e0d789efb78c32d2f92f27d50bab1f5ad1000462ae9b20bc56160b7"
+   "s": 15474,
+   "h": "9636ccc8304fa0e507d23b401ab3cc1fd2a6a78a30a5efe5ddaefa6261b7c01f"
   },
   {
    "p": "game/js/boss.js",
@@ -379,8 +379,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 69124,
-   "h": "fedb7795ba13cd343b255c73a0263cc67e534eb140f5126b7a420209d5b2cda6"
+   "s": 69444,
+   "h": "09c0902f2457425832ecb0064cf089e1c8927a1efbca6e3e28b4996d400a89f8"
   },
   {
    "p": "game/js/core.js",
@@ -394,8 +394,8 @@
   },
   {
    "p": "game/js/game.js",
-   "s": 98316,
-   "h": "616ec75614ba00f174dfaff9fe52a08dd0cee6d1e8c951053efc84a1d6456083"
+   "s": 98355,
+   "h": "a554385090cda75fb54157427f6507b69e11e0412d54ee168d04c7b2b96e3aa8"
   },
   {
    "p": "game/js/hunger.js",
@@ -404,8 +404,8 @@
   },
   {
    "p": "game/js/match.js",
-   "s": 18990,
-   "h": "ded655d2275277fd7ae7a9b4d35ad5b2f9d3f68e420f4436c839ccf442e1cb6e"
+   "s": 19018,
+   "h": "a58af128552a77c2fedeb58d0ea3d5cf584f3dd2670ac4c828612bdd88288aac"
   },
   {
    "p": "game/js/more.js",
@@ -414,8 +414,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 41011,
-   "h": "ceb88b379415b4b44025e81f1dd35a00eff50e48796389d5186418e0264881d9"
+   "s": 41293,
+   "h": "6a66bab6afa542d6d6c23b81b0d7f199ea71c0e2c3adf0f8893e37f72f4f3905"
   },
   {
    "p": "game/js/pad.js",
@@ -429,8 +429,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 40724,
-   "h": "f13e759066b97e4b009fb09c536228aa89790fdb6d188285bbd4c794862662d8"
+   "s": 40991,
+   "h": "b5798a5df51c41d858b6d35b314177085838fe03901eb8cfc2467669e52bc8e6"
   },
   {
    "p": "game/js/pcrt.js",
@@ -538,9 +538,14 @@
    "h": "d888af71e2b679518fc0804f80b2f3698763df1717390babecaa0e3f9b5530d0"
   },
   {
+   "p": "game/js/rebuild.js",
+   "s": 8026,
+   "h": "76ef8e735534884af918e1bce25c0a3e7aad90593cadf0e1ddd56457ed65d1ce"
+  },
+  {
    "p": "game/js/rides.js",
-   "s": 27952,
-   "h": "927c0f4005ca96b917d6f2b259c52f7b87586263e6b79e559d69c021d08b44f7"
+   "s": 27966,
+   "h": "a38833c6840c2b361bb7c920918c23904fd44f3f5c3096307e792e43f8f646bf"
   },
   {
    "p": "game/js/sound.js",

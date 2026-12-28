@@ -98,7 +98,7 @@ function bumpRide(c) {
       if (du < dw) { const k = (Math.sign(u) || 1) * Math.min(du + .03, 1); c.x += s.c * k; c.z -= s.s * k; } else { const k = (Math.sign(w) || 1) * Math.min(dw + .03, 1); c.x += s.s * k; c.z += s.c * k; } c.v *= v > 5 ? -.18 : 0; return true; } }
   return false;
 }
-function fell(t) { firstHit(); W.trees = W.trees.filter(q => q !== t); const q = new T.Vector3(t[0], hAt(t[0], t[1]) + 2, t[1]); chunk(q, 12, 0x568238, 5, .5); chunk(q, 5, 0x68503a, 5, .5); hiss('bandpass', 900, 200, .3, .4); updateTrees(); dirtyHit = true; }
+function fell(t) { firstHit(); rbTrees([t]); W.trees = W.trees.filter(q => q !== t); const q = new T.Vector3(t[0], hAt(t[0], t[1]) + 2, t[1]); chunk(q, 12, 0x568238, 5, .5); chunk(q, 5, 0x68503a, 5, .5); hiss('bandpass', 900, 200, .3, .4); updateTrees(); dirtyHit = true; }
 // an empty helicopter settles down by itself
 function stepParked(dt) { for (const c of parked) { if (c.spin > 0) c.spin = Math.max(0, c.spin - dt * (c.k === 'heli' && c.air ? 0 : .3)); if (c.k !== 'heli') continue; const g = Math.max(0, floorAt(c.x, c.z, c.y, null)); c.air = c.y > g + .1; if (c.air) { c.vy = lerp(c.vy, -clamp((c.y - g) * .8, 1, 7), dt * 2); c.y = Math.max(g, c.y + c.vy * dt); } c.pitch *= Math.exp(-dt * 2); c.roll *= Math.exp(-dt * 2); c.sw = (c.sw || 0); } }
 let spinA = 0; function drawRides() {
