@@ -1,7 +1,8 @@
 {
- "version": "1.17.0",
+ "version": "1.18.0",
  "runtime": 1,
  "notes": [
+  "New: ride your own rocket. Take out a loaded rocket launcher, aim, and hold R. Steer with the mouse, W is faster and S is slower. It blows up after 10 seconds and flashes red for the last three, faster each second, so press E or Space to jump off in time. It keeps flying after you jump.",
   "New: the Bomber Fighter Jet. Two heavy cannons take turns firing three shells a second, and right click drops a bomb on the ring you see on the ground. It carries six bombs. The first jet is now called the Gunner Fighter Jet. Both are under Build, then Vehicles.",
   "New: rearrange your inventory. Press I, or pause and choose Inventory, then drag an item to a new spot. The number keys, mouse wheel and controller follow your order.",
   "Bigger maps: every world is twice as wide and twice as long. Worlds you already made stay exactly where they were, with new land and sea around them to build on. A new Kaleb City also has more towns, a workshop district and an airfield with jets.",
@@ -355,8 +356,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 43152,
-   "h": "333f7d73879ce6353664a94fac7a3ff8a7d7e1d3b395e3c81ff30264fb35da46"
+   "s": 43271,
+   "h": "6346e43051c22331e42a718aa575e7578d9ff8e623bf89d013a971b58a964ce1"
   },
   {
    "p": "game/js/ai.js",
@@ -400,13 +401,13 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 70256,
-   "h": "74fb3406db4db74c2c5329fb73d5c6d3bf5c44a9ee1076b178be7ca2fa0700ed"
+   "s": 70352,
+   "h": "6ebad1bbc08a87076e32940d994c41d350b2ba116625231267216109bbb9ee6e"
   },
   {
    "p": "game/js/core.js",
-   "s": 34611,
-   "h": "81e05f4acdcf3e9aa79a5833f4d47800cdf31025d49aa608941aa831ca5bf6f9"
+   "s": 34648,
+   "h": "5300ce7065effe58ce819920edcfcba09fa3c0ae7583468fafdaf9938534a541"
   },
   {
    "p": "game/js/figures.js",
@@ -416,7 +417,7 @@
   {
    "p": "game/js/game.js",
    "s": 104452,
-   "h": "a3e9adb9bab7b1b9c25e4bafc275b1120fd76d098dd9cda200c153cd2f787c75"
+   "h": "2df52ffe2f4827708527c71fd4da229836cc0cee49abd9b5abb4b0f43d4b73e4"
   },
   {
    "p": "game/js/hunger.js",
@@ -440,18 +441,18 @@
   },
   {
    "p": "game/js/more.js",
-   "s": 34129,
-   "h": "fe1861d57ba090e31a3991b1f5bf57b3965270ba437949efd016e351329127be"
+   "s": 34192,
+   "h": "18af8146a0bcfeba322dad1488b0b44f43361b8cc5b6e049e6ef886a35018d03"
   },
   {
    "p": "game/js/net.js",
-   "s": 41960,
-   "h": "16074696e76e31ff3a5481af15b0cc3ee920262dff78ec842525e79c10ebc57a"
+   "s": 42044,
+   "h": "7fc222cb12c65045aba4c595b121a561ea79eb0a1833d32d19476f3057b7088d"
   },
   {
    "p": "game/js/pad.js",
-   "s": 12185,
-   "h": "4bd3b1e40f12dcf4861ae93b13d7a00130e4302425f32581d5042deb1f3a0442"
+   "s": 12203,
+   "h": "317cc5aad6dbc1d9a5513a95a6218e4a71d79364440004ad6bb8a08b2dd85647"
   },
   {
    "p": "game/js/pcgfx.js",
@@ -460,8 +461,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 48279,
-   "h": "4060e7d2b0bb85b26d0d863ca04c6cd0d8910f157121ee7c928bee4db1fbe061"
+   "s": 48570,
+   "h": "9715dc0c30087efce90db22a134219ffdeae65b05c95fececef47731ce96dc84"
   },
   {
    "p": "game/js/pcrt.js",
@@ -565,8 +566,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 15078,
-   "h": "9ce7b7e71e838b197aa015ef0b6ea24a0c9f41dddf447dc89bb26f00a5f456cb"
+   "s": 15315,
+   "h": "1d382188ab34a6481ab72a5de1fd8544cc3b654c0644e1acf6175af41a2249af"
   },
   {
    "p": "game/js/poker.js",
@@ -580,13 +581,18 @@
   },
   {
    "p": "game/js/rides.js",
-   "s": 29538,
-   "h": "736ab89fea31ad216d23a2d735f3cfb7ad570c5625b29c2f8765e3c0ecdbeb6d"
+   "s": 29671,
+   "h": "76ae3d07d9e18407a6ae59adefbe246b74da26527c34f21230698d2b9f799843"
+  },
+  {
+   "p": "game/js/rocketride.js",
+   "s": 7937,
+   "h": "ac10629630f024d0d52b161ce99e5436755d5c66ea718fe993d384ffed6fd194"
   },
   {
    "p": "game/js/sound.js",
-   "s": 30031,
-   "h": "1998863267f69e11ca97ca9d6d0d225a7f89f9e90352f25b055dbb41b70dde2c"
+   "s": 30064,
+   "h": "8bb62b98e886bca6306f290a6edec15291fdc801d940407bd248fa66b6c0c17e"
   },
   {
    "p": "game/js/style.js",
