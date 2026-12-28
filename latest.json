@@ -1,5 +1,5 @@
 {
- "version": "1.5.7",
+ "version": "1.5.8",
  "runtime": 1,
  "notes": [
   "Play online: host a world and give friends the game code.",
@@ -7,6 +7,321 @@
   "Explosions sound like explosions now, without the crackle."
  ],
  "files": [
+  {
+   "p": "game/art/CREDITS.txt",
+   "s": 14389,
+   "h": "572ac21ad96377ceced25c8a499f8e52ed458eef8276ad81b2c1fae1227c8b8b"
+  },
+  {
+   "p": "game/art/p01.jpg",
+   "s": 33818,
+   "h": "e79b1fa56b4e01a24fd6375e8744ce4d4085c13b2a61beaa3b4fccac50f53e60"
+  },
+  {
+   "p": "game/art/p02.jpg",
+   "s": 38404,
+   "h": "d0c8a9eb2a54c78a6e4a5e986b755ae3cfb786ea42b6f6c5c1bbdf225c9e1a86"
+  },
+  {
+   "p": "game/art/p03.jpg",
+   "s": 26562,
+   "h": "492f4a10896b45e47246e5df98c71041126d44f549b8d706203f2fb708dd8114"
+  },
+  {
+   "p": "game/art/p04.jpg",
+   "s": 20298,
+   "h": "64f381efb7fe2ae5579556d8523e197b8de1cf14266c7f82107e5e28e860d7c0"
+  },
+  {
+   "p": "game/art/p05.jpg",
+   "s": 24995,
+   "h": "65e127ef96a8bdcce5a7f8f4822f3eaa381125bd7380c0af9f2b3c2f8833022d"
+  },
+  {
+   "p": "game/art/p06.jpg",
+   "s": 17078,
+   "h": "8c52a7d1ac0b7afdfed05e1f098d0e0dca701ca2ea044e53a2a35bdc8dc3a956"
+  },
+  {
+   "p": "game/art/p07.jpg",
+   "s": 31917,
+   "h": "16ddcdb6eef3a5fdcb788efc041e9dcb91fc9585ef3c2184a1f40e1fab426e98"
+  },
+  {
+   "p": "game/art/p08.jpg",
+   "s": 38042,
+   "h": "892959e51011593a178acb0df785b4f5a03efae6e93b47a74e59e192ef5327a6"
+  },
+  {
+   "p": "game/art/p09.jpg",
+   "s": 22690,
+   "h": "36b9da3e86a8717bc392ddd9e3949310dfe2c9a8b39116b9b28cef83a0c16e86"
+  },
+  {
+   "p": "game/art/p10.jpg",
+   "s": 22374,
+   "h": "02e96925742e422a5bbcae57e6987312fa6e4e4079c66c1c400f5e623d75f46e"
+  },
+  {
+   "p": "game/art/p11.jpg",
+   "s": 16930,
+   "h": "8a1fd90a4acf99827e7d90d4806eb44bede3f8f4f29f6ec55fcc1233d189dc8f"
+  },
+  {
+   "p": "game/art/p12.jpg",
+   "s": 25627,
+   "h": "172d5bf5453693d72dea9a29c3b0655b54879e0a7a99dfc9e85b75ab70593627"
+  },
+  {
+   "p": "game/art/p13.jpg",
+   "s": 63297,
+   "h": "4e260032be3f054062bfe1bcb8972a484530dd3f55ed63a5f46e1f47205a5bd4"
+  },
+  {
+   "p": "game/art/p14.jpg",
+   "s": 49040,
+   "h": "6b84a752abd80d86875416d15d9ef26e5316dea467221a376821638558724edf"
+  },
+  {
+   "p": "game/art/p15.jpg",
+   "s": 27877,
+   "h": "640608311f7c1b25c580c71345dea91277cf8a9b4f9069de419c3e0e8e69f951"
+  },
+  {
+   "p": "game/art/p16.jpg",
+   "s": 29360,
+   "h": "d3e11b99c33623329cf34d4dca761dcd8e6ce83d190b0a64529fe5ad78571da3"
+  },
+  {
+   "p": "game/art/p17.jpg",
+   "s": 20455,
+   "h": "0efc7fb5f2be9150e5b6ab678a2c80783f477dbddc96f1a39e89e05606085f88"
+  },
+  {
+   "p": "game/art/p18.jpg",
+   "s": 26589,
+   "h": "d89f79db7d21b8b07b06a1d6367f2dd3695f01c24fcc1db1b03652ca6a13dc23"
+  },
+  {
+   "p": "game/art/p19.jpg",
+   "s": 34939,
+   "h": "f28f634c69f0003b153461aea53d5ad14d435d776ca05323e1bc6ef08f0f98f0"
+  },
+  {
+   "p": "game/art/p20.jpg",
+   "s": 30679,
+   "h": "742f064e527cbf08ada9cc526db673a914c9cee9978a52847c95cccd118e1dba"
+  },
+  {
+   "p": "game/art/p21.jpg",
+   "s": 27097,
+   "h": "aa049f8d37c5c3fb1169b2cddb54d32577d5823b75ce88bd36dc0ab7282b3012"
+  },
+  {
+   "p": "game/art/p22.jpg",
+   "s": 49935,
+   "h": "1becc9c5a444185b6b54367cf523ef27f6531c90d6cef00ca87e8dadffba8a5f"
+  },
+  {
+   "p": "game/art/p23.jpg",
+   "s": 21482,
+   "h": "9546362a44c2a7e1543c4958eb328589019f657892f04569826fb0f82d9ad9ea"
+  },
+  {
+   "p": "game/art/p24.jpg",
+   "s": 23711,
+   "h": "44da86531cb2c5e456c63e01aaa3ff3067b19d6881ed3226e6fc3b3f61dead64"
+  },
+  {
+   "p": "game/art/p25.jpg",
+   "s": 33508,
+   "h": "9c0575d51be09205d7043331b4bf3ca92cbd95b11595f59036e1d2024dfc55ba"
+  },
+  {
+   "p": "game/art/p26.jpg",
+   "s": 38360,
+   "h": "77c0f0108b68f6e8019066e34b5935a502e459bc09565f91c8a41ba739fc6491"
+  },
+  {
+   "p": "game/art/p27.jpg",
+   "s": 65630,
+   "h": "f7f91c61a1b7cf46f051e1cc61a0231b21d721f2fc457e33ab118955d68c8bbb"
+  },
+  {
+   "p": "game/art/p28.jpg",
+   "s": 16696,
+   "h": "1a1868cbeca5ceb783ff535c341b7834ae1f2d4b19f316c52cb1b8baaeb8a9ab"
+  },
+  {
+   "p": "game/art/p29.jpg",
+   "s": 73257,
+   "h": "424f788bca7cd21b462512681446fb66b4c9b0e7597ad6901467f47507026453"
+  },
+  {
+   "p": "game/art/p30.jpg",
+   "s": 55158,
+   "h": "462dae91591e4fa2008c0038c384584d9c248a6953b19b5ac684be5671ff83c1"
+  },
+  {
+   "p": "game/art/p31.jpg",
+   "s": 26515,
+   "h": "e012e87f57d4807ad4dbde780f75299182616b94f1a954033f0df6d48540d975"
+  },
+  {
+   "p": "game/art/p32.jpg",
+   "s": 48206,
+   "h": "2d5b7805aaac9bf1ed0f4b337956a958f099b95ed442f408b371e3f0416561d3"
+  },
+  {
+   "p": "game/art/p33.jpg",
+   "s": 75896,
+   "h": "129e41f7daf29d5d0bc12fc26315b0dfcfdc750d9300be597c61e3a29895046a"
+  },
+  {
+   "p": "game/art/p34.jpg",
+   "s": 49554,
+   "h": "638a6a0d2a04f58b704e775f0274a0b2cf63a6cf35a01728b539b8238cb477c0"
+  },
+  {
+   "p": "game/art/p35.jpg",
+   "s": 57865,
+   "h": "9b40f43f649e3878e97ed488e91d79a5ec6d9c00cacc6ae3a5a68c57ee954d10"
+  },
+  {
+   "p": "game/art/p36.jpg",
+   "s": 63604,
+   "h": "75faf07d5f186e09426b8e1ca94c27b69d105db68a18e8ed0d1368ba60c4fc44"
+  },
+  {
+   "p": "game/art/p37.jpg",
+   "s": 47222,
+   "h": "3cacfbdbadd3cb27cfe66ce5b1143dd1d08308b21c2966eb0193aa93738f4217"
+  },
+  {
+   "p": "game/art/p38.jpg",
+   "s": 30065,
+   "h": "c372d83aa5a01acb0d0729886695a2d4e8a3ee63a97ae49be75e31571c8cd6bc"
+  },
+  {
+   "p": "game/art/p39.jpg",
+   "s": 54012,
+   "h": "31ed1f9852cb086c2af9867a79e5bf14e34671ed17bee1f2574ea0f242992128"
+  },
+  {
+   "p": "game/art/p40.jpg",
+   "s": 45323,
+   "h": "519818cab14995522b83d0961b7dec09813bca362ba9999709b0349a607c1b6f"
+  },
+  {
+   "p": "game/art/p41.jpg",
+   "s": 22619,
+   "h": "854e23a5ff7423f8a200e034dcf6242da3032680ace86bc0f8e30ba28a2459b5"
+  },
+  {
+   "p": "game/art/p42.jpg",
+   "s": 27959,
+   "h": "2b0a58080e7e9ee31c9bd1d20fb362667d7a9fdb320aac34036eb20aba9edcdc"
+  },
+  {
+   "p": "game/art/p43.jpg",
+   "s": 36290,
+   "h": "dd6a59e6e4bc36943a03412eba29ba625068fc13e54ff36148d7c7a26a981a8c"
+  },
+  {
+   "p": "game/art/p44.jpg",
+   "s": 25727,
+   "h": "b02fc0c7551aeb4e5263e1463aa9fea81c8d9ddaa34b84976cc15fc47feca6d5"
+  },
+  {
+   "p": "game/art/p45.jpg",
+   "s": 41536,
+   "h": "15994fd81074fd60aaebe5c7f46ebd347dafb38089e8b42188e37a430ee41a34"
+  },
+  {
+   "p": "game/art/p46.jpg",
+   "s": 28159,
+   "h": "558b2718269bfb73826e369ed440d33310c563ab9bf590fbf8b3c5aac7014318"
+  },
+  {
+   "p": "game/art/p47.jpg",
+   "s": 23992,
+   "h": "50862833eeec420c3c68584f342bfdc6329abd5fe5ba84fa1229eb3d34194e42"
+  },
+  {
+   "p": "game/art/p48.jpg",
+   "s": 22760,
+   "h": "8ef739c886c36caa7edb3509c19497c5d018db39d82d75fc149700a804ad16b8"
+  },
+  {
+   "p": "game/art/p49.jpg",
+   "s": 49315,
+   "h": "203a892fabf0c82a1d431347ce1fcebeef3ace909cbef41501c503faf798cca4"
+  },
+  {
+   "p": "game/art/p50.jpg",
+   "s": 21670,
+   "h": "92f8a5e756f25ce3cfee66184f94c4c0584cb0dbc2fd3ed412b082bea22abb71"
+  },
+  {
+   "p": "game/art/p51.jpg",
+   "s": 34619,
+   "h": "f1c8b5422e5c2f7687405ceaf7ca257253edaec7f8f4700d77d43e1e6e3d2e49"
+  },
+  {
+   "p": "game/art/p52.jpg",
+   "s": 23636,
+   "h": "79a1c42ae5c4de5768dd8b4d4fbbc282db54630acd551b3c945a7921715c89f2"
+  },
+  {
+   "p": "game/art/p53.jpg",
+   "s": 22026,
+   "h": "92071402dcb201851f4ba2be5a6f20f4447ea77880e3a51d8d5b2a3830f14390"
+  },
+  {
+   "p": "game/art/p54.jpg",
+   "s": 72163,
+   "h": "dc576ecd57cf7a4e6f2a7a7912427b14ea3a277238e89b15fb4825478ea63fe5"
+  },
+  {
+   "p": "game/art/p55.jpg",
+   "s": 56282,
+   "h": "579990502e026bab134706f75b69856e010cbd6da7110a529c9c898fc6c0a62e"
+  },
+  {
+   "p": "game/art/p56.jpg",
+   "s": 27275,
+   "h": "7d31772a011d5407cc64be151f3fe244c9aa6c7d7de75588b0ccbf275d360068"
+  },
+  {
+   "p": "game/art/p57.jpg",
+   "s": 41132,
+   "h": "60286cd6ca86c5a3f6c403e70482c4221ef57c97165f5fb47f69a2d7132f5b00"
+  },
+  {
+   "p": "game/art/p58.jpg",
+   "s": 45105,
+   "h": "5a240c7a962326d80fba59c394b2e65ffbcad1b5cd7fe14cb9a94a59877cd678"
+  },
+  {
+   "p": "game/art/p59.jpg",
+   "s": 69586,
+   "h": "6fa1e4e667848131f5576825f6d1daea7e86bac38523eb237737858a2410f2d7"
+  },
+  {
+   "p": "game/art/p60.jpg",
+   "s": 57888,
+   "h": "0d4047bed27116cfe8cbfd02cc783b2618105f43cf94b77a473efaaee7a0a699"
+  },
+  {
+   "p": "game/art/p61.jpg",
+   "s": 27902,
+   "h": "77776657464a77f9f1c092ba2fe099b7337e56abce9cd0bea353c3ba29f262f0"
+  },
+  {
+   "p": "game/art/p62.jpg",
+   "s": 63887,
+   "h": "d8a7a662034110e70ba1e790769ee888f39155e1e2597d62fae754322d5fa9d6"
+  },
   {
    "p": "game/fonts/overpass-600.woff2",
    "s": 17640,
@@ -24,8 +339,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 37566,
-   "h": "65ee5ee166605912c9530cda7560dd8e738c98c3613523cae583ff2ba74424f3"
+   "s": 37998,
+   "h": "ff2079b044bf02bfab2c5dcf3bff4bf6e8d34b0605579309b7c115b80816c339"
   },
   {
    "p": "game/js/ai.js",
@@ -90,7 +405,7 @@
   {
    "p": "game/js/pcplay.js",
    "s": 26055,
-   "h": "0f8568d5e9a29e403559b1c310657ada103d2fb7bae37b96d4ea678ed59f17b9"
+   "h": "16b415ad1c0aed4e061cf0431cef9525e33164372b334ae337924d5393d349d7"
   },
   {
    "p": "game/js/pcrt.js",
@@ -209,8 +524,8 @@
   },
   {
    "p": "game/js/style.js",
-   "s": 3419,
-   "h": "4f249496fd00a210779e5c9bbddefd566873ad0746595f41ce7b0a3dacd0c0bf"
+   "s": 6687,
+   "h": "3ca2d15d946ce65fc367a45e7f0757b37161eb60193e879b391d5dd35956f4d4"
   },
   {
    "p": "game/js/tank.js",
@@ -234,8 +549,8 @@
   },
   {
    "p": "main.js",
-   "s": 5017,
-   "h": "05bf5301f8672b8344ee729bd840048031c09be9fbf71a8a2374791b2e10941b"
+   "s": 5070,
+   "h": "0a2051244d4c36c865a7475334ad35293caac0494a5fa96a8286f0da523c35af"
   },
   {
    "p": "meet.js",
