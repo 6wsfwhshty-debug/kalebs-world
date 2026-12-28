@@ -68,6 +68,8 @@ const FACADE = `
     else if(mt==5.){ float b=fract(u/.22); w*=mix(1.,.8+.25*smoothstep(0.,.15,b),1.-smoothstep(.04,.2,fw.x))*mix(.85,1.12,texture2D(tN,vec2(u*.5,v*.04+vLP.z*.04)).r); }
     else if(mt==6.) w*=mix(.75,1.25,nz.b)*mix(.8,1.2,nf.g);
     else if(mt==8.) { em+=w*mix(.15,2.6,night); }
+    else if(mt==15.){ vec2 q=side?vec2(u,v):vLP.xz+vSc.xz*.5; vec2 S=side?vec2(len,vSc.y):vSc.xz; if(S.y>S.x){ q=q.yx; S=S.yx; } float m=max(1.,floor(S.x/.42+.5)),cl=S.x/m,k=floor(q.x/cl); vec2 e=vec2(fract(q.x/cl)-.5,0.)*cl; e.y=q.y-S.y*.5; float px=max(fw.x,fw.y),r=min(.13,S.y*.42); float a=1.-smoothstep(r-px,r+px,length(e)); a=mix(a,.32,smoothstep(.12,.4,px)); float on=.3+.7*step(mod(k-floor(bT*5.),3.),.5); vec3 L=c2*(.55+on); w=mix(w*.5,L*.8,a); em+=a*L*mix(.35,2.8,night)+w*night*.25; }
+    else if(mt==16.){ vec2 q=vLP.xz/1.6,g=fract(q)-.5,h2=fract(q+.5)-.5; float d=abs(g.x)+abs(g.y),r1=length(g),r2=length(h2),px=max(fwidth(q.x),fwidth(q.y)),fd=1.-smoothstep(.1,.4,px); float a=1.-smoothstep(.018,.03+px,abs(d-.5)),s1=1.-smoothstep(.13,.14+px,r1),s2=1.-smoothstep(.02,.03+px,abs(r1-.2)),s3=1.-smoothstep(.09,.1+px,abs(h2.x)+abs(h2.y)); w=mix(w,c2,fd*max(max(a,s2)*.8,s3)); w=mix(w,vec3(.05,.16,.2),fd*s1); w*=mix(.85,1.1,nf.g); em+=w*mix(.32,1.4,night); }
     else if(mt==10.){ float r=floor(v/.55); vec2 b=vec2(fract(u/1.1+mod(r,2.)*.5),fract(v/.55)); float h=fract(sin(dot(vec2(floor(u/1.1+mod(r,2.)*.5),r),vec2(12.98,78.2)))*4375.5); float m=step(.03,b.x)*step(.05,b.y); w*=mix(1.,mix(.7,.86+.26*h,m),1.-smoothstep(.1,.4,max(fw.x,fw.y)))*mix(.85,1.1,nz.r); }
     else if(mt==11.) w=mix(w,vec3(.93),step(.5,fract(u/1.1)));
     else if(mt==12.){ if(n.y<-.5) w=vec3(.86,.83,.77); w*=mix(.96,1.04,nz.r); em+=w*(.07+night*.24); }
@@ -96,12 +98,12 @@ const FACADE = `
 function partMat(round, glass) {
   const m = new (window.PCX ? T.MeshStandardMaterial : T.MeshLambertMaterial)({ side: glass ? T.FrontSide : T.DoubleSide, transparent: !!glass, depthWrite: !glass }); m.defines = {}; if (round) m.defines.ROUND = 1; if (glass) m.defines.GLASS = 1;
   m.onBeforeCompile = s => {
-    for (const k of ['tN', 'night', 'sun', 'sunCol', 'top', 'hor']) s.uniforms[k] = U[k]; s.uniforms.tD = { value: dmTex };
+    for (const k of ['tN', 'night', 'sun', 'sunCol', 'top', 'hor']) s.uniforms[k] = U[k]; s.uniforms.tD = { value: dmTex }; s.uniforms.bT = U.time;
     const vr = 'varying vec3 vLP,vLN,vSc,vW,vWN,vC2;varying vec4 vP,vD;';
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 iP;attribute vec3 iC2;attribute vec2 iD;' + vr).replace('#include <begin_vertex>', `#include <begin_vertex>
       vP=iP; vC2=iC2; vD=vec4(iD,normalize(instanceMatrix[0].xz)); vSc=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz)); vLP=position*vSc; vLN=normalize(normal/vSc);
       vec4 pw=instanceMatrix*vec4(position,1.); vW=pw.xyz; vWN=normalize(mat3(instanceMatrix)*(normal/(vSc*vSc)));`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tN;uniform highp sampler2D tD;uniform float night;uniform vec3 sun,sunCol,top,hor;' + vr).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (window.PCX ? PCX.facade(FACADE) : FACADE)); window.PCX?.part(s, glass);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tN;uniform highp sampler2D tD;uniform float night,bT;uniform vec3 sun,sunCol,top,hor;' + vr).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (window.PCX ? PCX.facade(FACADE) : FACADE)); window.PCX?.part(s, glass);
   };
   m.customProgramCacheKey = () => 'part' + !!round + !!glass; return m;
 }
@@ -127,7 +129,7 @@ class PartSet {
 const colCache = new Map(); const kcol = h => { let c = colCache.get(h); if (!c) colCache.set(h, c = col(h)); return c; };
 
 // win: 0 none 1 windows 2 glass wall 3 strip windows, real openings: 4 small 5 large 6 shopfront
-// mat: 0 plaster 1 brick 2 siding 3 concrete 4 roof tile 5 wood 6 grass 8 light 10 stone 11 stripes
+// mat: 0 plaster 1 brick 2 siding 3 concrete 4 roof tile 5 wood 6 grass 8 light 10 stone 11 stripes 15 running bulbs 16 casino carpet
 const WALLS = [0xf2ead9, 0xd9c3a0, 0xb8553f, 0x9fb5bd, 0x7f9a80, 0xe3b04f, 0x5d6b78, 0xffffff, 0x3c4349, 0xd98f8a];
 const ROOFS = [0x7a3b30, 0x4a4f57, 0x9a5a3c, 0x35586b, 0x4f6b4a, 0x2d2b2d, 0xc9c2b4, 0xc9563c];
 
@@ -346,18 +348,18 @@ const DEF = {
   pyra: { n: 'Pyramid', g: 'Blocks', w: 12, d: 12, f: 9, c: 0xdcb878, rc: 0xdcb878, m: 10, blk: 1, make(o, b) { b('pyr', 0, 0, 0, o.w, o.f, o.d, o.c, { mat: o.m, solid: 1 }); } },
   domeb: { n: 'Dome', g: 'Blocks', w: 10, d: 10, f: 5, c: 0x7fb0a4, rc: 0x7fb0a4, m: 0, blk: 1, make(o, b) { b('dome', 0, 0, 0, o.w, o.f, o.d, o.c, { mat: o.m }); } }
 };
-const SIGNS = [['KALEB TOWER', '#0c4f9e', '#fff'], ['KALEB CORP', '#10243c', '#fff'], ['THE KALEB', '#6b2f24', '#ffe9c4'], ["KALEB'S DINER", '#c4342a', '#fff'], ["KALEB'S PIZZA", '#1f6f3f', '#fff'], ["KALEB'S ARCADE", '#5a2f8f', '#ffd21f'], ['KALEB SPORTS', '#10243c', '#ffd21f'], ["KALEB'S BOOKS", '#1f6f6b', '#fff'], ['KALEB MART', '#0c4f9e', '#ffd21f'], ["KALEB'S GARAGE", '#33383c', '#ff9b3a'], ['KALEB GAS', '#c9563c', '#fff'], ['KALEB STEEL', '#3c4349', '#ffd21f'], ['KALEB FARMS', '#f4f0e6', '#a33d30'], ['KALEB', '#f2f2ee', '#0c4f9e'], ['Kaleb Ave', '#1f6f3f', '#fff'], ['Kaleb Blvd', '#1f6f3f', '#fff'], ['', '#1d1026', '#1d1026'], ['CASINO', '#1d1026', '#ffd84a']];
-const signCv = document.createElement('canvas'); signCv.width = 1024; signCv.height = 1408; const signTex = new T.CanvasTexture(signCv); signTex.colorSpace = T.SRGBColorSpace; signTex.anisotropy = 8;
+const SIGNS = [['KALEB TOWER', '#0c4f9e', '#fff'], ['KALEB CORP', '#10243c', '#fff'], ['THE KALEB', '#6b2f24', '#ffe9c4'], ["KALEB'S DINER", '#c4342a', '#fff'], ["KALEB'S PIZZA", '#1f6f3f', '#fff'], ["KALEB'S ARCADE", '#5a2f8f', '#ffd21f'], ['KALEB SPORTS', '#10243c', '#ffd21f'], ["KALEB'S BOOKS", '#1f6f6b', '#fff'], ['KALEB MART', '#0c4f9e', '#ffd21f'], ["KALEB'S GARAGE", '#33383c', '#ff9b3a'], ['KALEB GAS', '#c9563c', '#fff'], ['KALEB STEEL', '#3c4349', '#ffd21f'], ['KALEB FARMS', '#f4f0e6', '#a33d30'], ['KALEB', '#f2f2ee', '#0c4f9e'], ['Kaleb Ave', '#1f6f3f', '#fff'], ['Kaleb Blvd', '#1f6f3f', '#fff'], ['', '#1d1026', '#1d1026'], ['CASINO', '#1d1026', '#ffd84a'], ['ROULETTE', '#6b1020', '#ffe27a'], ['SLOTS', '#0f4a38', '#ffe27a'], ['BLACKJACK', '#1b2560', '#ffe27a'], ['CRAPS', '#1d1026', '#ff6ab5']];
+const signCv = document.createElement('canvas'); signCv.width = 1024; signCv.height = 1664; const signTex = new T.CanvasTexture(signCv); signTex.colorSpace = T.SRGBColorSpace; signTex.anisotropy = 8;
 function drawSigns() {
   const g = signCv.getContext('2d'), F = '"Overpass","Avenir Next",Arial,sans-serif', fit = (s, w, px) => { do { g.font = `800 ${px}px ${F}`; px -= 2; } while (g.measureText(s).width > w); }; g.textAlign = 'center'; g.textBaseline = 'middle';
   SIGNS.forEach(([s, bg, fg], i) => { const x = i % 2 * 512, y = (i / 2 | 0) * 128; g.fillStyle = bg; g.fillRect(x, y, 512, 128); g.strokeStyle = fg; g.lineWidth = 6; g.strokeRect(x + 10, y + 10, 492, 108); g.fillStyle = fg; fit(s, 440, 84); g.fillText(s, x + 256, y + 70); });
-  const y = 1152, q = g.createLinearGradient(0, y, 0, y + 256); q.addColorStop(0, '#0a3f82'); q.addColorStop(1, '#2f86d0'); g.fillStyle = q; g.fillRect(0, y, 1024, 256); const R = rng(5); g.fillStyle = '#0a2c5a'; for (let x = 0; x < 1024;) { const w = 26 + R() * 44, h = 30 + R() * 92; g.fillRect(x, y + 256 - h, w - 4, h); x += w; } g.fillStyle = '#ffd21f'; g.fillRect(0, y + 246, 1024, 10); g.fillStyle = '#fff'; fit('WELCOME TO', 420, 50); g.fillText('WELCOME TO', 512, y + 48); g.fillStyle = '#ffd21f'; g.font = `800 128px ${F}`; fit('KALEB CITY', 860, 128); g.fillText('KALEB CITY', 512, y + 134); signTex.needsUpdate = true;
+  const y = 1408, q = g.createLinearGradient(0, y, 0, y + 256); q.addColorStop(0, '#0a3f82'); q.addColorStop(1, '#2f86d0'); g.fillStyle = q; g.fillRect(0, y, 1024, 256); const R = rng(5); g.fillStyle = '#0a2c5a'; for (let x = 0; x < 1024;) { const w = 26 + R() * 44, h = 30 + R() * 92; g.fillRect(x, y + 256 - h, w - 4, h); x += w; } g.fillStyle = '#ffd21f'; g.fillRect(0, y + 246, 1024, 10); g.fillStyle = '#fff'; fit('WELCOME TO', 420, 50); g.fillText('WELCOME TO', 512, y + 48); g.fillStyle = '#ffd21f'; g.font = `800 128px ${F}`; fit('KALEB CITY', 860, 128); g.fillText('KALEB CITY', 512, y + 134); signTex.needsUpdate = true;
 }
 drawSigns(); try { document.fonts.load('800 60px Overpass').then(drawSigns).catch(() => { }); } catch { }
 let signMesh = null; const signGroup = new T.Group(), signMat = new T.MeshLambertMaterial({ map: signTex, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); signMat.onBeforeCompile = s => { s.uniforms.night = U.night; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 iU;').replace('#include <uv_vertex>', 'vMapUv=iU.xy+uv*iU.zw;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float night;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*(.08+night*.95);'); };
 function fillSigns(L) {
   if (!signMesh || signMesh.cap < L.length) { if (signMesh) { signGroup.remove(signMesh); signMesh.geometry.dispose(); signMesh.dispose(); } const cap = L.length * 1.4 + 40 | 0, g = new T.PlaneGeometry(1, 1); g.setAttribute('iU', new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4)); signMesh = new T.InstancedMesh(g, signMat, cap); signMesh.cap = cap; signMesh.frustumCulled = false; signGroup.add(signMesh); }
-  const A = signMesh.geometry.attributes.iU; L.forEach((s, k) => { signMesh.setMatrixAt(k, s.m); if (s.i === 16) A.setXYZW(k, 0, 0, 1, 2 / 11); else A.setXYZW(k, s.i % 2 * .5, 1 - ((s.i / 2 | 0) + 1) / 11, .5, 1 / 11); }); signMesh.count = L.length; signMesh.instanceMatrix.needsUpdate = A.needsUpdate = true;
+  const A = signMesh.geometry.attributes.iU; L.forEach((s, k) => { signMesh.setMatrixAt(k, s.m); if (s.i === 16) A.setXYZW(k, 0, 0, 1, 2 / 13); else A.setXYZW(k, s.i % 2 * .5, 1 - ((s.i / 2 | 0) + 1) / 13, .5, 1 / 13); }); signMesh.count = L.length; signMesh.instanceMatrix.needsUpdate = A.needsUpdate = true;
 }
 let uid = 1;
 DEF.tflag = { n: 'Team banner', g: 'Kaleb', w: 1.6, d: 1.6, f: 9.6, c: 0xd8dde0, rc: 0xffffff, fixed: 1, make(o, b, L, info) { b('box', 0, -2, 0, 1.4, 2.35, 1.4, 0x9a948b, { mat: 10, solid: 1 }); b('cyl', 0, .3, 0, .2, 9.2, .2, o.c, { solid: 1 }); b('cyl', 0, 9.5, 0, .36, .2, .36, 0xffd21f, {}); b('box', 2.35, 7.98, 0, 4.4, 1.14, .05, 0x3c4349, {}); info.signs.push([13, 2.35, 8.55, .04, 4.3, 1.075, 0], [13, 2.35, 8.55, -.04, 4.3, 1.075, Math.PI]); } };

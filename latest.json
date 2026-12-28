@@ -1,7 +1,9 @@
 {
- "version": "1.10.0",
+ "version": "1.11.0",
  "runtime": 1,
  "notes": [
+  "New in the casino: roulette, and street craps out front by the wall. Street craps is also in Build, under City, so you can put a game on any corner.",
+  "The casino building has a new look: a gold dome, arched windows, running lights, chandeliers and patterned carpet. Casinos you already placed change too.",
   "New: lay your own train tracks. In City, pick Train track and drag. Stations and a train come with it. Start at the end of a track to make it longer, or tap it with Train station to add a stop.",
   "New: casinos, with slot machines and blackjack. Find Casino in Build, under City. It only uses the money you earn in the game.",
   "Buildings and land rebuild themselves 3 minutes after the last hit. Change the time or turn it off in Settings."
@@ -374,8 +376,8 @@
   },
   {
    "p": "game/js/casino.js",
-   "s": 17843,
-   "h": "20055c1a0cdc2ac713a5ed2806f69ea8003baa1927f00f6b9a8435d20128f51e"
+   "s": 41990,
+   "h": "5415426addc29744d6be69a996740deb7ad7623dbe1ba8f43afbb3cd5f77d7b1"
   },
   {
    "p": "game/js/cats.js",
@@ -399,8 +401,8 @@
   },
   {
    "p": "game/js/game.js",
-   "s": 99519,
-   "h": "7a0dbcc73685ff8b7dbdd8840649ab0ab6a1d0e0d7e522a5ce17c05378c2f68f"
+   "s": 99551,
+   "h": "39f73431fd10f55d3e89096fc7e45ed1cc80980c5e41319860b69ca99c52daac"
   },
   {
    "p": "game/js/hunger.js",
@@ -429,13 +431,13 @@
   },
   {
    "p": "game/js/pcgfx.js",
-   "s": 64324,
-   "h": "c8aafcef0eb19deda627f0f14017edd28e25d498a3260f13af60159dc8f45803"
+   "s": 64364,
+   "h": "58625cbe5ea2bda66a1032249157a474752e0311f9e2cd360685722d7dba4060"
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 41261,
-   "h": "92a9740cfafb7c11c3596a3a7fa9db8f2e4484ef679b03beda41552f3d18f75a"
+   "s": 41570,
+   "h": "e0d5c84521a2c465913f444c09e33dfe7d8e8675c97180fab9a2cb1392d0257c"
   },
   {
    "p": "game/js/pcrt.js",
@@ -534,13 +536,13 @@
   },
   {
    "p": "game/js/pieces.js",
-   "s": 98361,
-   "h": "c69fee68224cd5d422de22a974a7a5990beedb9487b7647f97cca7a6d1d3c3ca"
+   "s": 99529,
+   "h": "e816b9281a982ed58ecec4048f9d96f3123991c138e782d824843da4665d9cef"
   },
   {
    "p": "game/js/play.js",
-   "s": 14347,
-   "h": "d684bd5260c699bb9ee14043f7c6967a7bdd6fc7afb15cef48c4dcf78602db26"
+   "s": 14411,
+   "h": "d24b0741e090bade619a6a2e7132ed33aa90e2b08c3da21c01be91662e2f187a"
   },
   {
    "p": "game/js/rebuild.js",
