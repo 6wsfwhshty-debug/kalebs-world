@@ -111,7 +111,7 @@ const matFlat = partMat(false), matRound = partMat(true), glsFlat = partMat(fals
 class PartSet {
   constructor(glass) { this.glass = glass; this.group = new T.Group(); this.m = {}; }
   fill(parts) {
-    const by = {}; for (const k of KINDS) by[k] = []; for (const p of parts) by[p.k].push(p);
+    const by = {}; for (const k of KINDS) by[k] = []; for (const p of parts) if (!POT.on || potPart(p)) by[p.k].push(p);
     for (const k of KINDS) {
       const L = by[k]; let m = this.m[k];
       if (!L.length) { if (m) { m.count = 0; m.visible = false; } continue; }
