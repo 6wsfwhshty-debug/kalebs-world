@@ -1,5 +1,5 @@
 {
- "version": "1.8.2",
+ "version": "1.8.3",
  "runtime": 1,
  "notes": [
   "New: applesauce! Buy one at any Kaleb Mart or gas station for $50. It goes in your inventory next to your weapons. Press Q to eat it.",
@@ -399,8 +399,8 @@
   },
   {
    "p": "game/js/hunger.js",
-   "s": 12609,
-   "h": "10da5ea046a07935df71b1624516600f5be4a6adf4a4749bf56302d2286a1ce7"
+   "s": 12485,
+   "h": "fa96f2e00fa23fb013688bcfba38279da251a7fa2ee9f388e8b525f8687d6572"
   },
   {
    "p": "game/js/match.js",
@@ -414,8 +414,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 40994,
-   "h": "721cdf7e7eedc13b455b9f2e57f3352dd7c3255f63019bd61160077b8cb26db4"
+   "s": 41011,
+   "h": "ceb88b379415b4b44025e81f1dd35a00eff50e48796389d5186418e0264881d9"
   },
   {
    "p": "game/js/pad.js",
@@ -429,8 +429,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 40726,
-   "h": "c8ecfebb9a888a9f392c5fdb704615985622aeccf9ce10aa5f6fad03d2292bde"
+   "s": 40724,
+   "h": "f13e759066b97e4b009fb09c536228aa89790fdb6d188285bbd4c794862662d8"
   },
   {
    "p": "game/js/pcrt.js",
