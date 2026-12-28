@@ -1,7 +1,8 @@
 {
- "version": "1.15.0",
+ "version": "1.16.0",
  "runtime": 1,
  "notes": [
+  "Bigger maps: every world is twice as wide and twice as long. Worlds you already made stay exactly where they were, with new land and sea around them to build on. A new Kaleb City also has more towns, a workshop district and an airfield with jets.",
   "New: wanted levels. Hurt people, steal cars or blow things up and the police come after you, from two officers at one star to tanks at five. Get out of sight until the stars stop blinking to lose them. You can turn this off in Settings.",
   "New enemies: police officers and police cars, tanks, and rocket troopers who fly. Take down a rocket trooper and grab the jetpack to fly for 20 seconds.",
   "New: a suggestion box. Pause the game or open Settings, then choose Suggestion box to send an idea with a title, a description and a photo.",
@@ -402,8 +403,8 @@
   },
   {
    "p": "game/js/core.js",
-   "s": 34362,
-   "h": "f5c48cf2bf905311ec9e9494ff192bbd4f89759c6befc7ff9d71920aad139206"
+   "s": 34574,
+   "h": "f5e4f1801e156b95eff03ef1a3056a3e03d9c0939b65b6d913852eac31b2f411"
   },
   {
    "p": "game/js/figures.js",
@@ -412,8 +413,8 @@
   },
   {
    "p": "game/js/game.js",
-   "s": 99816,
-   "h": "6d63571d74da412363447cc37c49bf0a94a6720d26dac9ec5576428a6e90426c"
+   "s": 104417,
+   "h": "1a42b107da032e10bc8b43bc4722ad6d97e190a86faba6a3cb168d238545221c"
   },
   {
    "p": "game/js/hunger.js",
@@ -437,8 +438,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 42152,
-   "h": "3594658b4e13b036e7644f6b4dd7cf83b9c2702fd9522f022d0ff5950ff1fe14"
+   "s": 41922,
+   "h": "2c1af03392569165f1e38e550752d20b65af789cb11620c6c3ef1a7b8af2d168"
   },
   {
    "p": "game/js/pad.js",
@@ -447,18 +448,18 @@
   },
   {
    "p": "game/js/pcgfx.js",
-   "s": 64357,
-   "h": "9cc5b0e4a6b1c2f74f0775d7b5d39464d735f68827c3b89717ce040041073d97"
+   "s": 64479,
+   "h": "4453f6938ec717e8ffee9c7a2bf79d3adaf5c93f4e8edf1fae1953194383bab9"
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 47318,
-   "h": "760cff7d8da1a0249d6d007712f4e3283d1d37fac06c707a290796cf5a21160a"
+   "s": 47568,
+   "h": "7518eeb14b93966cd1452a9983340391e7da80f08046de7be8f4379812c43af0"
   },
   {
    "p": "game/js/pcrt.js",
-   "s": 17468,
-   "h": "95660c26c0bab75584cbf8801697e6a94c59b94e8f93dce65eaf9ab30f24e934"
+   "s": 17470,
+   "h": "f1fcfab21fee856dcaecd33082ddc649bf94229d9d907432f8f99c7f0d3c8c88"
   },
   {
    "p": "game/js/people.js",

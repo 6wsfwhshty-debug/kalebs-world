@@ -1,6 +1,6 @@
 // Groundwork: shared state, terrain, water, sky, trees.
 "use strict";
-const S = 960, N = 240, C = 4, HF = S / 2, NV = N + 1;          // world size in metres, grid cells, cell size
+const S = 1920, N = 480, C = 4, HF = S / 2, NV = N + 1;          // world size in metres, grid cells, cell size
 const T = THREE;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -48,7 +48,7 @@ const U = {
 // ---------- terrain mesh, 8 x 8 chunks
 const col = h => { const c = new T.Color(h); return [c.r, c.g, c.b]; };
 const G1 = col(0x6d8a45), G2 = col(0x8c9c55), G3 = col(0x55753e), SAND = col(0xe2cf9c), WET = col(0xb79f70), ROCK = col(0x857d73), ROCK2 = col(0x6a645e), SNOW = col(0xf4f8fc), DES = col(0xd9a066), DES2 = col(0xb9683c), DIRT = col(0x8d7650);
-const CN = 8, CQ = N / CN, chunks = [];
+const CN = 16, CQ = N / CN, chunks = [];
 const terrainGroup = new T.Group();
 const terrainMat = new (window.PCX ? T.MeshStandardMaterial : T.MeshLambertMaterial)({ vertexColors: true });
 terrainMat.onBeforeCompile = s => {
@@ -171,7 +171,7 @@ function merge(list) {   // [{g, c, m, t}] to one geometry with vertex colours; 
 const M4 = (x, y, z, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz, 'YXZ')), new T.Vector3(sx, sy, sz));
 
 // ---------- trees: 0 pine, 1 leafy, 2 palm, 3 cactus. Stored as [x, z, size, type, turn]
-const TREE_MAX = 4500;
+const TREE_MAX = 9000;
 // one picture holds a spray of leaves, a fir bough and a palm frond; the last quarter is plain, for bark
 const leafTex = (() => {
   const n = 1024, h = n / 2, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), R = rng(8), q3 = (x, y, a, l, w, v, k) => { g.save(); g.translate(x, y); g.rotate(a); const L = g.createLinearGradient(0, -w, 0, w); L.addColorStop(0, `rgb(${v * .80 * k | 0},${v * .84 | 0},${v * .66 | 0})`); L.addColorStop(.48, `rgb(${v * k | 0},${v},${v * .78 | 0})`); L.addColorStop(.52, `rgb(${v * .72 * k | 0},${v * .78 | 0},${v * .60 | 0})`); L.addColorStop(1, `rgb(${v * .92 * k | 0},${v * .94 | 0},${v * .74 | 0})`); g.fillStyle = L; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(l * .22, -w * 1.25, l * .72, -w * .95, l, 0); g.bezierCurveTo(l * .72, w * .95, l * .22, w * 1.25, 0, 0); g.fill(); g.strokeStyle = `rgba(${v * .95 | 0},${v},${v * .7 | 0},.5)`; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, 0); g.lineTo(l * .92, 0); g.stroke(); g.restore(); };
@@ -235,11 +235,11 @@ const STARTS = [['kaleb', 'Kaleb City'], ['island', 'Island'], ['alps', 'Mountai
 function generate(kind, seed) {
   const H = new Float32Array(NV * NV), B = new Uint8Array(NV * NV);
   for (let j = 0; j < NV; j++) for (let i = 0; i < NV; i++) {
-    const x = i / N * 2 - 1, z = j / N * 2 - 1, k = j * NV + i, a = i / N, b = j / N;
-    const rad = Math.pow(Math.pow(Math.abs(x), 3.2) + Math.pow(Math.abs(z), 3.2), 1 / 3.2) + (fbm(a * 5, b * 5, seed + 9, 4) - .5) * .32, e = 1 - smooth(.70, .93, rad); let h;
+    const X = i * C - HF, Z = j * C - HF, x = X / 480, z = Z / 480, k = j * NV + i, a = X / 960 + .5, b = Z / 960 + .5, X1 = X / HF, Z1 = Z / HF;
+    const rad = Math.pow(Math.pow(Math.abs(X1), 3.2) + Math.pow(Math.abs(Z1), 3.2), 1 / 3.2) + (fbm(a * 3.2, b * 3.2, seed + 9, 5) - .5) * .34, e = 1 - smooth(.79, .93, rad); let h;
     const f = fbm(a * 5, b * 5, seed), r = ridge(a * 3.4, b * 3.4, seed + 20);
-    if (kind === 'island') { const m = smooth(.18, .62, -z * .75 + x * .35 + (fbm(a * 3, b * 3, seed + 3, 3) - .5) * .5); h = 4 + f * 9 + m * (r * 115 + 8); }
-    else if (kind === 'alps') { const v = smooth(.08, .42, Math.hypot(x * .8 + (f - .5) * .5, z - x * .3)); h = 5 + f * 6 + v * (r * 150 + f * 18); }
+    if (kind === 'island') { const m = smooth(.18, .62, -z * .75 + x * .35 * (1 - smooth(.6, 1.2, x)) + (fbm(a * 3, b * 3, seed + 3, 3) - .5) * .5) * (1 - smooth(1.15, 1.7, -z) * smooth(.5, .62, fbm(a * 2, b * 2, seed + 6, 3)) * .9); h = 4 + f * 9 + m * (r * 115 + 8); }
+    else if (kind === 'alps') { const v = smooth(.08, .42, Math.abs(Math.sin(Math.hypot(x * .8 + (f - .5) * .5, z - x * .3) * 1.9)) * .62); h = 5 + f * 6 + v * (r * 150 + f * 18); }
     else if (kind === 'desert') { const p = fbm(a * 4.5, b * 4.5, seed + 4, 4); h = 5 + f * 7 + smooth(.55, .585, p) * 26 + smooth(.63, .655, p) * 22; B[k] = 2; }
     else if (kind === 'bays') h = (fbm(a * 4, b * 4, seed + 2, 5) - .46) * 90;
     else h = 4.5 + f * 2.5;
