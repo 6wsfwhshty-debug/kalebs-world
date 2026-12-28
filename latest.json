@@ -1,10 +1,10 @@
 {
- "version": "1.5.5",
+ "version": "1.5.6",
  "runtime": 1,
  "notes": [
-  "New style meter on the left. Headshots, blast jumps, mid-air kills and big combos push it up.",
   "Play online: host a world and give friends the game code.",
-  "Games in the same house find each other more reliably, and a code gets past Windows Firewall."
+  "Games in the same house find each other more reliably, and a code gets past Windows Firewall.",
+  "Explosions sound like explosions now, without the crackle."
  ],
  "files": [
   {
@@ -49,8 +49,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 68209,
-   "h": "75c2877eb8a0553f3d42e5ef3b7c93e8bdb4770fb311659aaffeb66a73bf5aaa"
+   "s": 68219,
+   "h": "abce3fe5927d0e7745e8a9c79d14f8f700ecbd94e019cdfdbb265d53c507d8f9"
   },
   {
    "p": "game/js/core.js",
@@ -89,8 +89,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 25942,
-   "h": "f70bdf7d8c98f3036e6da58964b0d967697ed8e76b81d301cc65db8913c9bd55"
+   "s": 26069,
+   "h": "475b52fd92e9dc46d729be7055aa9919f832577565fd3b7a08f1a27a6501cad0"
   },
   {
    "p": "game/js/pcrt.js",
@@ -209,8 +209,8 @@
   },
   {
    "p": "game/js/style.js",
-   "s": 3304,
-   "h": "14d4f320834703d8b4b7e9fbf2f15451b496b9e8526c64447504e5d55dc0abd0"
+   "s": 3419,
+   "h": "4f249496fd00a210779e5c9bbddefd566873ad0746595f41ce7b0a3dacd0c0bf"
   },
   {
    "p": "game/js/tank.js",
