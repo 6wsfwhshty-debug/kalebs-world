@@ -1,5 +1,5 @@
 {
- "version": "1.5.9",
+ "version": "1.5.10",
  "runtime": 1,
  "notes": [
   "Play online: host a world and give friends the game code.",
@@ -339,8 +339,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 38032,
-   "h": "eef84cc5b3ac4020c1ff5dd6b5dfb8241fba7c54a3c47b29bcd88a472c123246"
+   "s": 38321,
+   "h": "28f90b9d01db94b5fd010c4a0a7158f736ce1d1d612baa199c804c5eef777219"
   },
   {
    "p": "game/js/ai.js",
@@ -409,8 +409,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 26055,
-   "h": "15325274c2e2f2d046917cc082c6decfbbf370078f4fadcc0550813becacfedd"
+   "s": 26056,
+   "h": "93fcd0dcc952123f68f96fa5b5f74fa0cf60655957a0310499b9dae8b986c71e"
   },
   {
    "p": "game/js/pcrt.js",
@@ -529,8 +529,8 @@
   },
   {
    "p": "game/js/style.js",
-   "s": 7122,
-   "h": "e9b3721a475ff673e92be18ea9a18b31b4ff12064c12dd3146f217e96cc8b911"
+   "s": 7794,
+   "h": "f901a231c4d2b0c07b9526ef40dfcd13a5665e51092e1ce1c4cb0245c3510695"
   },
   {
    "p": "game/js/tank.js",
