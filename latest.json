@@ -1,10 +1,10 @@
 {
- "version": "1.5.11",
+ "version": "1.6.0",
  "runtime": 1,
  "notes": [
-  "Play online: host a world and give friends the game code.",
-  "Games in the same house find each other more reliably, and a code gets past Windows Firewall.",
-  "Explosions sound like explosions now, without the crackle."
+  "New: Red against Blue team battles in Multiplayer, on a different map every time. Win for $100.",
+  "Money! Earn it from soldiers, civilians and other players. Nothing to spend it on yet.",
+  "Play online: host a world and give friends the game code."
  ],
  "files": [
   {
@@ -339,8 +339,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 38321,
-   "h": "28f90b9d01db94b5fd010c4a0a7158f736ce1d1d612baa199c804c5eef777219"
+   "s": 40183,
+   "h": "f68bbbb803ab194b8fa4a271c5e411bd6b7022dd54e0bc8f3f46e05c83075dd5"
   },
   {
    "p": "game/js/ai.js",
@@ -353,6 +353,11 @@
    "h": "fbfdbb6b1a52e96316dcf0035956e80eab137b25ae79f68261c12031428a62ca"
   },
   {
+   "p": "game/js/battle.js",
+   "s": 15233,
+   "h": "3c04b55339f4b4db9733b6c8431abbd4f69b07c442b800baaf52af1518a4c88d"
+  },
+  {
    "p": "game/js/boss.js",
    "s": 11397,
    "h": "2aab3a44f6cdef447116ab11d30558a4717980c3a96a20af2fd53a92b57e4c35"
@@ -363,14 +368,19 @@
    "h": "f8eb4dd7640a945c93c2813114768295f66e4f3cfcb3d5f886d8f8697a65491c"
   },
   {
+   "p": "game/js/cash.js",
+   "s": 1792,
+   "h": "28cbe2b2cfecde4aabec10475003fd2e9e5e587c02346f813dfa764007fd4781"
+  },
+  {
    "p": "game/js/cats.js",
    "s": 12636,
    "h": "8fe3a1fd69deedb68115ce79e6f023e926f965a505ad7aade03831d020b72862"
   },
   {
    "p": "game/js/combat.js",
-   "s": 68275,
-   "h": "eb618eaa8c54f75663497868c1cf8ea7cd703c936f26f61c66e89cd207920d98"
+   "s": 68631,
+   "h": "2446dedbc02f54e4e7c565eb30ecd61067831f56e7d9884d996b3c33c99c2aa7"
   },
   {
    "p": "game/js/core.js",
@@ -384,23 +394,23 @@
   },
   {
    "p": "game/js/game.js",
-   "s": 98295,
-   "h": "c0956a4e998e10e5558e0ff97fecff4cea1e396f206c46b2d6b715a11c130695"
+   "s": 98316,
+   "h": "616ec75614ba00f174dfaff9fe52a08dd0cee6d1e8c951053efc84a1d6456083"
   },
   {
    "p": "game/js/match.js",
-   "s": 18979,
-   "h": "a6a2da22ec40cbce520f32ff9f3508ece866be0ede6a306676c38b897c9e20fa"
+   "s": 18990,
+   "h": "ded655d2275277fd7ae7a9b4d35ad5b2f9d3f68e420f4436c839ccf442e1cb6e"
   },
   {
    "p": "game/js/more.js",
-   "s": 34006,
-   "h": "ca2cf36009bd96babf2eb830bdec25e89dcbd385a0366efd46e183b1bf66ef92"
+   "s": 34031,
+   "h": "7cfdf7ca3505f67a148705c536c697509c54fb4532f227bfb15e375bd329a140"
   },
   {
    "p": "game/js/net.js",
-   "s": 38587,
-   "h": "aad1b82f6ec705b0fce23086b3230110a459d9f18773d3d4a310e7aa19d0b312"
+   "s": 39661,
+   "h": "21a4b57472966929927d5acd416be0c7c77058100899f15733d72623b7d8e082"
   },
   {
    "p": "game/js/pcgfx.js",
@@ -409,8 +419,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 26056,
-   "h": "8d9fc6c9fbddaeca592bd8a07e97f5a479100d708ca1f45ddb21c331e52217a9"
+   "s": 26175,
+   "h": "5c9cedda5a0406224328039379784a2083a51f92123ca6460a78caa6665adf3d"
   },
   {
    "p": "game/js/pcrt.js",
@@ -514,13 +524,13 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 14011,
-   "h": "6a0a4b1fe0f9e85d2cc3824d9ba8d0b3a228c99e4f7c0c3aae2777bbdcb545a3"
+   "s": 14117,
+   "h": "438c8b03f6bea5a26886cd0cc1bfca65c1697fcc35e9724f6bd7bf04c4e02539"
   },
   {
    "p": "game/js/rides.js",
-   "s": 27706,
-   "h": "741610e01805225fbe0798a47299f1dc5e36cffe96d901a76f6d63348843337e"
+   "s": 27952,
+   "h": "927c0f4005ca96b917d6f2b259c52f7b87586263e6b79e559d69c021d08b44f7"
   },
   {
    "p": "game/js/sound.js",

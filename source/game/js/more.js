@@ -53,7 +53,7 @@ function stepC4(dt) {
 }
 
 // ---------- fall to pieces: right Shift
-function breakApart() { if (!walking || me.dead || me.ej || !meFig._f?.M || fly) return; if (drv) leaveRide(); me.ch = false; adsOn = firing = false; hurtMe(1e5); me.dead = 4.6; me.apart = 1; me.camA = me.yaw + .5; Object.assign(meFig, { x: me.x, y: me.y, z: me.z, rag: null }); fallApart(meFig); $('down').hidden = true; startFly(null, .3); window.NET?.apart(); hud(true); }
+function breakApart() { if (TB.on || !walking || me.dead || me.ej || !meFig._f?.M || fly) return; if (drv) leaveRide(); me.ch = false; adsOn = firing = false; hurtMe(1e5); me.dead = 4.6; me.apart = 1; me.camA = me.yaw + .5; Object.assign(meFig, { x: me.x, y: me.y, z: me.z, rag: null }); fallApart(meFig); $('down').hidden = true; startFly(null, .3); window.NET?.apart(); hud(true); }
 const apartCam = () => { me.camA += .004; const a = me.camA, y = me.y + 2.1, k = clamp(.12 - me.pitch * .5, -.1, .9); return clearCam({ p: new T.Vector3(me.x + Math.sin(a) * 4.6 * Math.cos(k), y + Math.sin(k) * 3, me.z + Math.cos(a) * 4.6 * Math.cos(k)), l: new T.Vector3(me.x, me.y + .55, me.z) }); };
 
 function stepCoins(dt) { if (coinN < 4) { coinT -= dt; if (coinT <= 0) { coinN++; coinT = 1.6; if (gun === 'pistol') drawAmmo(); } } for (let i = coins.length - 1; i >= 0; i--) { const c = coins[i]; c.t += dt; if (c.held) continue; c.v.y -= 11.5 * dt; const l = c.v.length() * dt, D = c.v.clone().normalize(), h = c.t > .05 ? trail(c.p, D, l + .06, true) : { k: null }; if (h.k && h.k !== 'car' || c.t > 6) { coins.splice(i, 1); blip(1500, .1, .03, 1100); continue; } c.p.addScaledVector(c.v, dt); } coins.forEach((c, i) => coinM.setMatrixAt(i, M4(c.p.x, c.p.y, c.p.z, 1, 1, 1, c.t * 19 + c.a, .5))); coinM.count = coins.length; coinM.instanceMatrix.needsUpdate = true; }
@@ -115,7 +115,7 @@ function extras(rv) {
 
 // ---------- each frame, and tidying up
 function stepMore(dt) {
-  carHit -= dt; if (walking && !drv && !me.dead && !me.ch && !me.ej) bodyBlock(); stepPows(dt); stepHops(dt); stepCoins(dt); stepC4(dt); stepBoss(dt); stepStyle(dt); stepCats(dt); poseBoss(); stepEject(dt); stepPan(); const e = walking && cam.position.y < .02 && hAt(cam.position.x, cam.position.z) < -.2, w = $('wet'); if (w.hidden === e) w.hidden = !e; if (walking && me.sw) { const a = me.air < .97; $('airW').hidden = !a; if (a) $('airB').style.width = clamp(me.air, 0, 1) * 100 + '%'; } else if (!$('airW').hidden) $('airW').hidden = true;
+  carHit -= dt; if (walking && !drv && !me.dead && !me.ch && !me.ej) bodyBlock(); stepPows(dt); stepHops(dt); stepCoins(dt); stepC4(dt); stepBoss(dt); stepBattle(dt); stepStyle(dt); stepCats(dt); poseBoss(); stepEject(dt); stepPan(); const e = walking && cam.position.y < .02 && hAt(cam.position.x, cam.position.z) < -.2, w = $('wet'); if (w.hidden === e) w.hidden = !e; if (walking && me.sw) { const a = me.air < .97; $('airW').hidden = !a; if (a) $('airB').style.width = clamp(me.air, 0, 1) * 100 + '%'; } else if (!$('airW').hidden) $('airW').hidden = true;
 }
 function clearMore() { coins.length = hops.length = c4s.length = 0; c4M.count = c4L.count = 0; if (!match) endBoss(); else drawBoss(); pows.length = 0; coinM.count = 0; pan3.visible = false; panKey = ''; me.inf = 0; calm(); styClear(); catClear(); if (STY.el) STY.el.hidden = true; for (const i of ['inf', 'wet', 'airW']) $(i).hidden = true; }
 function initMore() { scene.add(coinM, powG, pan3, c4M, c4L); initBoss(); }
