@@ -1,5 +1,5 @@
 {
- "version": "1.6.2",
+ "version": "1.6.3",
  "runtime": 1,
  "notes": [
   "New: Red against Blue team battles in Multiplayer, on a different map every time. Win for $100.",
@@ -419,8 +419,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 26177,
-   "h": "2ed7b9c8a0676c69eff3d992cf3fe1065ddacb6c133b3178679f3dd8d08f4516"
+   "s": 27259,
+   "h": "51a1109f7c0ba3a34a91cd0e64f9b7d40ee187e1f5655539c2a130a7aaef27f0"
   },
   {
    "p": "game/js/pcrt.js",
