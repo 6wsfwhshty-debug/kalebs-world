@@ -1,10 +1,10 @@
 {
- "version": "1.5.4",
+ "version": "1.5.5",
  "runtime": 1,
  "notes": [
+  "New style meter on the left. Headshots, blast jumps, mid-air kills and big combos push it up.",
   "Play online: host a world and give friends the game code.",
-  "Games in the same house find each other more reliably, and a code gets past Windows Firewall.",
-  "Explosions sound like explosions now, without the crackle."
+  "Games in the same house find each other more reliably, and a code gets past Windows Firewall."
  ],
  "files": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 36649,
-   "h": "ec03d08e4f927788b1b76d2ad4374f38804ff59c25d3eb35fd53b018f722ff0e"
+   "s": 37566,
+   "h": "65ee5ee166605912c9530cda7560dd8e738c98c3613523cae583ff2ba74424f3"
   },
   {
    "p": "game/js/ai.js",
@@ -39,8 +39,8 @@
   },
   {
    "p": "game/js/boss.js",
-   "s": 11382,
-   "h": "79fbf9afbb28aadd719c4dc578557a7897709f5b33c9359b1d3d52ef3af063ee"
+   "s": 11397,
+   "h": "2aab3a44f6cdef447116ab11d30558a4717980c3a96a20af2fd53a92b57e4c35"
   },
   {
    "p": "game/js/cars.js",
@@ -49,8 +49,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 68028,
-   "h": "9286287dba318d807214379189d285816aa432bde51398aa7fa20c5de14e8c1e"
+   "s": 68209,
+   "h": "75c2877eb8a0553f3d42e5ef3b7c93e8bdb4770fb311659aaffeb66a73bf5aaa"
   },
   {
    "p": "game/js/core.js",
@@ -74,13 +74,13 @@
   },
   {
    "p": "game/js/more.js",
-   "s": 33714,
-   "h": "d65b7bf0b24d42685284a42bfa781f78e5ab268a7870fd58e2ece2c0ff654f27"
+   "s": 33980,
+   "h": "ce93e5582dca5bb5a1867a3657f45e0555d77902b650cde0b239e0182d620352"
   },
   {
    "p": "game/js/net.js",
-   "s": 37793,
-   "h": "5adbf00bfd2cdee3bfa9a42abf202f9b9154ac2cfda51edadec647b418b36d59"
+   "s": 38081,
+   "h": "2168d3536712c2ec95aaea68a30c6f12a98443b98ba6edb1d9f78ecb428d8d48"
   },
   {
    "p": "game/js/pcgfx.js",
@@ -89,8 +89,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 25907,
-   "h": "8e2f8abe069e8abe23fbfabb75413e6f76528954b5983752083ae9b362982c18"
+   "s": 25942,
+   "h": "f70bdf7d8c98f3036e6da58964b0d967697ed8e76b81d301cc65db8913c9bd55"
   },
   {
    "p": "game/js/pcrt.js",
@@ -194,18 +194,23 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 13883,
-   "h": "74bad9597d3a74058eb0e85a7d0bc9db3937e9bbca089306f216b101b4d843ee"
+   "s": 13939,
+   "h": "f67815698ef0c29e1e6fba9cfb71f671ec7681293b1d3baedaa3b9d705f344ba"
   },
   {
    "p": "game/js/rides.js",
-   "s": 27678,
-   "h": "501ffe09672fc1c96a81711ba7a86198a88d64aa522759b21647ee98589ccae3"
+   "s": 27706,
+   "h": "741610e01805225fbe0798a47299f1dc5e36cffe96d901a76f6d63348843337e"
   },
   {
    "p": "game/js/sound.js",
    "s": 25588,
    "h": "fc4bf27cd235ab1ab3e4ea32a82b0fbe52a9a46ba17775818775551fb81d865e"
+  },
+  {
+   "p": "game/js/style.js",
+   "s": 3304,
+   "h": "14d4f320834703d8b4b7e9fbf2f15451b496b9e8526c64447504e5d55dc0abd0"
   },
   {
    "p": "game/js/tank.js",

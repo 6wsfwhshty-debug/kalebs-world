@@ -53,7 +53,7 @@ const groundAt = (x, z, y) => floorAt(x, z, y + .5, null);
 function stepDrive(dt) {
   const c = drv, R = RIDE[c.k], gas = clamp(-(stick.y + (keys.s ? 1 : 0) - (keys.w ? 1 : 0)), -1, 1), st = clamp(stick.x + (keys.d ? 1 : 0) - (keys.a ? 1 : 0), -1, 1); c.st = lerp(c.st, st * Math.abs(st) ** .4, 1 - Math.exp(-dt * 9)); c.sw = (c.sw || 0) + c.v * dt;
   if (c.k === 'heli') stepHeli(c, R, gas, dt); else if (R.sea) stepBoat(c, R, gas, dt); else if (stepCar(c, R, gas, dt)) return; if (drv !== c) return;
-  for (const b of bots) if (!b.dead && Math.abs(c.v) > (R.track ? 1.2 : 4) && Math.hypot(b.x - c.x, b.z - c.z) < R.d * .3 + .8 && Math.abs(b.y - c.y) < 2) { hitTarget(b, 300, 'body', eyeAt(b, 1)); c.v *= R.track ? .99 : .92; }
+  for (const b of bots) if (!b.dead && Math.abs(c.v) > (R.track ? 1.2 : 4) && Math.hypot(b.x - c.x, b.z - c.z) < R.d * .3 + .8 && Math.abs(b.y - c.y) < 2) { STY.c = 'ride'; hitTarget(b, 300, 'body', eyeAt(b, 1)); STY.c = ''; c.v *= R.track ? .99 : .92; }
   me.x = c.x; me.z = c.z; me.y = c.y; me.on = true; const free = lookId === null && !(c.k === 'heli' && firing); c.lx *= Math.exp(-dt * (free ? (c.k === 'heli' ? .8 : 2.2) : 0)); c.ly *= Math.exp(-dt * (free ? (c.k === 'heli' ? .3 : 1.2) : 0)); let da = c.yaw - c.cy; da = Math.atan2(Math.sin(da), Math.cos(da)); c.cy += da * (1 - Math.exp(-dt * 4.2)); me.yaw = c.cy + Math.PI;
   stepMotor(gas, dt);
   $('mph').textContent = Math.round(Math.abs(c.v) * 2.237); $('alt').textContent = c.k === 'heli' ? `   ${Math.max(0, Math.round((c.y - Math.max(0, hAt(c.x, c.z))) * 3.281))} ft up` : '';
