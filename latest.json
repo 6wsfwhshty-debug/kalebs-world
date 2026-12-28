@@ -1,5 +1,5 @@
 {
- "version": "1.7.4",
+ "version": "1.7.5",
  "runtime": 1,
  "notes": [
   "Taking down another player now pays a flat $50. Everyone starts over at $0 with this update.",
@@ -423,8 +423,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 34084,
-   "h": "575fbf9db1aebe73ef663bf86f8245d13a569b225fe50e0d6a659fb526422630"
+   "s": 34776,
+   "h": "adb8ee791017ceb1aa0a270289bc569ca9efb75d5aa3cb746f081b8fba1994ef"
   },
   {
    "p": "game/js/pcrt.js",
