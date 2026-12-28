@@ -1,9 +1,9 @@
 {
- "version": "1.7.0",
+ "version": "1.7.1",
  "runtime": 1,
  "notes": [
-  "New: controller support. Plug in an Xbox or PlayStation controller and press any button. The ? button lists the controls.",
-  "Settings has controller look speed, aim help and vibration."
+  "Taking down another player now pays a flat $50. Everyone starts over at $0 with this update.",
+  "Controller support: plug in an Xbox or PlayStation controller and press any button. The ? button lists the controls."
  ],
  "files": [
   {
@@ -368,13 +368,13 @@
   },
   {
    "p": "game/js/cash.js",
-   "s": 1792,
-   "h": "28cbe2b2cfecde4aabec10475003fd2e9e5e587c02346f813dfa764007fd4781"
+   "s": 1854,
+   "h": "564462a3cde015bb042d0e175e600faf413a5470746125c7c985cfe9b2a57f20"
   },
   {
    "p": "game/js/cats.js",
-   "s": 12636,
-   "h": "8fe3a1fd69deedb68115ce79e6f023e926f965a505ad7aade03831d020b72862"
+   "s": 14152,
+   "h": "9d3ea3ccefedf93886a406ac8d7553b1bc6762d36f07da9dd63ab20f0734a96e"
   },
   {
    "p": "game/js/combat.js",
@@ -408,8 +408,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 39661,
-   "h": "21a4b57472966929927d5acd416be0c7c77058100899f15733d72623b7d8e082"
+   "s": 40527,
+   "h": "aee7077bb18fb17078423569f8082d68de0253f9c44ca6fe6e16bd454fbc9d08"
   },
   {
    "p": "game/js/pad.js",
@@ -423,8 +423,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 29358,
-   "h": "47cb922934a8dd0268cb4444ae377d8c6a1cff594da658ed44ffe8d36fac075c"
+   "s": 29388,
+   "h": "ea0307fb4418e2a5f9aca82b38fe362e02e83a6db7cb5c7a4b1ec2e8e662cff0"
   },
   {
    "p": "game/js/pcrt.js",
@@ -528,8 +528,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 14107,
-   "h": "3ac393b9b7f16f29a16ef905825233e08ef67b2d2ef8f2be193604079eb76604"
+   "s": 14122,
+   "h": "1cbf33e2ca248b8734eb498a2afb543c5cd3f94f3a192e491554219cd946c0a0"
   },
   {
    "p": "game/js/rides.js",
@@ -543,8 +543,8 @@
   },
   {
    "p": "game/js/style.js",
-   "s": 7794,
-   "h": "f901a231c4d2b0c07b9526ef40dfcd13a5665e51092e1ce1c4cb0245c3510695"
+   "s": 7886,
+   "h": "7a76d1a7ac53059a1c05646c9c95cd5bd20608c54cd869bbac2aa03ac8bd22c0"
   },
   {
    "p": "game/js/tank.js",
