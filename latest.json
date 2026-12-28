@@ -1,7 +1,8 @@
 {
- "version": "1.11.0",
+ "version": "1.12.0",
  "runtime": 1,
  "notes": [
+  "New in the casino: poker. Sit down with your game money and play no-limit Texas Hold'em against four computer players. The table is just inside the door on the right.",
   "New in the casino: roulette, and street craps out front by the wall. Street craps is also in Build, under City, so you can put a game on any corner.",
   "The casino building has a new look: a gold dome, arched windows, running lights, chandeliers and patterned carpet. Casinos you already placed change too.",
   "New: lay your own train tracks. In City, pick Train track and drag. Stations and a train come with it. Start at the end of a track to make it longer, or tap it with Train station to add a stop.",
@@ -341,8 +342,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 42585,
-   "h": "1bca1ccbbcad01907c9321968556d23856228a1e4b686eb7e80c5b1896c79989"
+   "s": 42620,
+   "h": "b4557e2e8566e48c12d8da635e73a64e697ca07c78654d1239df3213ff3ff4e7"
   },
   {
    "p": "game/js/ai.js",
@@ -376,8 +377,8 @@
   },
   {
    "p": "game/js/casino.js",
-   "s": 41990,
-   "h": "5415426addc29744d6be69a996740deb7ad7623dbe1ba8f43afbb3cd5f77d7b1"
+   "s": 44396,
+   "h": "8df18146a79d52aafdc3adf4a5c10832bb68800fb04f3008a74f654ccd40f4bb"
   },
   {
    "p": "game/js/cats.js",
@@ -436,8 +437,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 41570,
-   "h": "e0d5c84521a2c465913f444c09e33dfe7d8e8675c97180fab9a2cb1392d0257c"
+   "s": 41740,
+   "h": "d6f9ee6db3b219727c28d4bccaae4c49756cd84567310d69c8b251105f76855f"
   },
   {
    "p": "game/js/pcrt.js",
@@ -536,13 +537,18 @@
   },
   {
    "p": "game/js/pieces.js",
-   "s": 99529,
-   "h": "e816b9281a982ed58ecec4048f9d96f3123991c138e782d824843da4665d9cef"
+   "s": 99603,
+   "h": "9827917e853f9880c0ade11a24e0f5a2f8216355875034901a586103577fd0ff"
   },
   {
    "p": "game/js/play.js",
-   "s": 14411,
-   "h": "d24b0741e090bade619a6a2e7132ed33aa90e2b08c3da21c01be91662e2f187a"
+   "s": 14441,
+   "h": "766c99c782cff43f48986693696b8f50fa0c32339a458ad1880ba537551c5375"
+  },
+  {
+   "p": "game/js/poker.js",
+   "s": 15782,
+   "h": "94aea288e5740e9ac58566954c886ab09e67af10466b9e98581fd6db3a54b13b"
   },
   {
    "p": "game/js/rebuild.js",
