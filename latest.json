@@ -1,7 +1,8 @@
 {
- "version": "1.18.0",
+ "version": "1.19.0",
  "runtime": 1,
  "notes": [
+  "Rocket riding: you now stand up and surf the rocket, and the rocket is about half the size. While you aim and hold R, the launcher's sight lights up with Rocket Ride Ready, then you take off.",
   "New: ride your own rocket. Take out a loaded rocket launcher, aim, and hold R. Steer with the mouse, W is faster and S is slower. It blows up after 10 seconds and flashes red for the last three, faster each second, so press E or Space to jump off in time. It keeps flying after you jump.",
   "New: the Bomber Fighter Jet. Two heavy cannons take turns firing three shells a second, and right click drops a bomb on the ring you see on the ground. It carries six bombs. The first jet is now called the Gunner Fighter Jet. Both are under Build, then Vehicles.",
   "New: rearrange your inventory. Press I, or pause and choose Inventory, then drag an item to a new spot. The number keys, mouse wheel and controller follow your order.",
@@ -401,8 +402,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 70352,
-   "h": "6ebad1bbc08a87076e32940d994c41d350b2ba116625231267216109bbb9ee6e"
+   "s": 70363,
+   "h": "f64aee97a85f190b2886f5c55360630d4ddd961d4701ebde22bbd58ba79cc169"
   },
   {
    "p": "game/js/core.js",
@@ -411,8 +412,8 @@
   },
   {
    "p": "game/js/figures.js",
-   "s": 21391,
-   "h": "fee8addf9e3d764bbd1d277270f0272824d5eaccf179af9152a98eb9a5cb3b5c"
+   "s": 22218,
+   "h": "7dccf0243abfc02fa31a2e3a21b3294b03001715f4e2a5b13decfbb8512e5e49"
   },
   {
    "p": "game/js/game.js",
@@ -461,8 +462,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 48570,
-   "h": "9715dc0c30087efce90db22a134219ffdeae65b05c95fececef47731ce96dc84"
+   "s": 48765,
+   "h": "7066b648d3f036818997bb43874b7ed355bbccc5c0669bed894093ebdde65b2a"
   },
   {
    "p": "game/js/pcrt.js",
@@ -566,8 +567,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 15315,
-   "h": "1d382188ab34a6481ab72a5de1fd8544cc3b654c0644e1acf6175af41a2249af"
+   "s": 15354,
+   "h": "9e7237b5882093333f8039381f53444c97b3898a1cc2b14399e2277a3aebbe60"
   },
   {
    "p": "game/js/poker.js",
@@ -586,8 +587,8 @@
   },
   {
    "p": "game/js/rocketride.js",
-   "s": 7937,
-   "h": "ac10629630f024d0d52b161ce99e5436755d5c66ea718fe993d384ffed6fd194"
+   "s": 8895,
+   "h": "bd3f9beeada650766c14701b826ac1cddb12b675a7fa39a921b3521be24faba3"
   },
   {
    "p": "game/js/sound.js",
