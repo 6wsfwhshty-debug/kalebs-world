@@ -2,6 +2,7 @@
 Installed copies read `latest.json` when they start and every 15 minutes, then fetch changed files from `versions/<number>/`. Pushing to `main` sends an update to every PC, so test first.
 
 - `source/game/` is the game (shared with the "Kaleb's World PC" page). `source/bundle/` is the Windows side: window, home-network multiplayer, preload. `source/build/app.js` replaces the online room and adds the update and quit buttons.
+- `source/bundle/meet.js` lets two PCs find each other by game code over free public MQTT boards (sealed notes only). `source/build/app.js` then opens a direct WebRTC line; the host's PC is the hub and passes messages on. If the boards ever stop working, change the list at the top of `meet.js`.
 - `source/shell/` is the launcher and updater. It is inside the installer and does not update by itself. If it or Electron must change, raise RUNTIME in both `boot.js` and `build.py`, and rebuild the installer.
 
 ## Release
@@ -10,4 +11,4 @@ Installed copies read `latest.json` when they start and every 15 minutes, then f
 3. Test it, then `python3 source/build/publish.py .`, commit and push to `main`. Never edit a version folder that is already out.
 
 ## Installer
-Electron 45.8.2 win32-x64, minus `default_app.asar`, `dxcompiler.dll` and every locale but en-US. Run `build/res.mjs` (npm `resedit` 3) on `electron.exe` to make `Kalebs World.exe`, copy `shell` to `resources/app` and `bundle` to `resources/bundle`, then run `makensis` with VER, ICO, SRC and OUT. Keep it under 100 MB (GitHub's limit).
+Electron 45.8.2 win32-x64, minus `default_app.asar`, `dxcompiler.dll` and every locale but en-US. Run `build/res.mjs` (npm `resedit` 3) on `electron.exe` to make `Kalebs World.exe`, copy `shell` to `resources/app` and `bundle` to `resources/bundle`, then run `makensis` with VER, ICO, SRC and OUT. Keep it under 100 MiB, GitHub's limit (1.5.0 is 99.3 MiB, so the next one needs something trimmed).

@@ -53,7 +53,7 @@ if (!app.requestSingleInstanceLock()) app.quit(); else {
     fs.mkdirSync(HOME(), { recursive: true }); let cur = pick(), sp = null;
     if (base()) {
       sp = new BrowserWindow({ width: 420, height: 200, frame: false, resizable: false, show: false, backgroundColor: '#0c4f9e', icon: path.join(__dirname, 'icon.png'), webPreferences: { sandbox: true } }); sp.once('ready-to-show', () => sp?.show()); sp.loadURL(SPLASH('Checking for updates')).catch(() => { });
-      let on = 0; const r = await Promise.race([update(cur, () => { if (!on++) sp?.loadURL(SPLASH('Getting the new version')).catch(() => { }); }), new Promise(q => setTimeout(q, 25000, { state: 'slow' }))]); if (r.state === 'ready') cur = pick();
+      let on = 0; const r = await Promise.race([update(cur, () => { if (!on++) sp?.loadURL(SPLASH('Getting the new version')).catch(() => { }); }), new Promise(q => setTimeout(q, 60000, { state: 'slow' }))]); if (r.state === 'ready') cur = pick();
     }
     const go = () => { const v = cur.m.version, s = state(); if (cur.dir !== BUILT) { s.tries[v] = (s.tries[v] || 0) + 1; if (s.tries[v] > 3) { s.bad.push(v); delete s.tries[v]; saveState(s); cur = pick(); return go(); } saveState(s); }
       const ctx = { dir: cur.dir, version: v, icon: path.join(__dirname, 'icon.png'), canUpdate: !!base(), check: () => update(cur), restart: () => { app.relaunch(); app.quit(); }, good: () => { const q = state(); delete q.tries[v]; saveState(q); tidy([v, ...fs.readdirSync(HOME()).filter(n => okV(n) && newer(n, v))]); } };

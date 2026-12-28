@@ -1,10 +1,10 @@
 {
- "version": "1.4.0",
+ "version": "1.5.0",
  "runtime": 1,
  "notes": [
-  "New characters, trains and buses, an eraser, ray tracing in Settings, and rebuilt cars.",
-  "Day turns to night, with lit streets. There is a tank in Build, Vehicles, and new sounds for everything.",
-  "Rain falls again, and driving downhill no longer hurts you."
+  "Play online: host a world and give friends the game code.",
+  "Games in the same house find each other more reliably, and a code gets past Windows Firewall.",
+  "Explosions sound like explosions now, without the crackle."
  ],
  "files": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 35774,
-   "h": "1f34cabcfa82139c0b790075de37be4f5f466facfd2155883eb013081b057bcf"
+   "s": 36663,
+   "h": "1e53e4004a2ea1049cd6836daa7d04c6a594f21fe7b814f07b6282add582ccb9"
   },
   {
    "p": "game/js/ai.js",
@@ -34,8 +34,8 @@
   },
   {
    "p": "game/js/app.js",
-   "s": 6780,
-   "h": "f39b26243c67c1450ce9d1cfaf23a94b3abf6f363c1f16cb7e131f5ef505c3b8"
+   "s": 18784,
+   "h": "fbfdbb6b1a52e96316dcf0035956e80eab137b25ae79f68261c12031428a62ca"
   },
   {
    "p": "game/js/boss.js",
@@ -79,8 +79,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 37710,
-   "h": "76678fe270bf30e8b3bd278dae34c3408698d7c8d76cf9de61766252d103cd6e"
+   "s": 37793,
+   "h": "5adbf00bfd2cdee3bfa9a42abf202f9b9154ac2cfda51edadec647b418b36d59"
   },
   {
    "p": "game/js/pcgfx.js",
@@ -89,8 +89,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 21514,
-   "h": "ef6381dd13eedc59c09fc1febe37c460b4c9bd2296321b4c0dec3d83f88cfb82"
+   "s": 21472,
+   "h": "5e41708a09d52ab08f22289d8eec70c2bb64688efe15e647416ea50bd34d847d"
   },
   {
    "p": "game/js/pcrt.js",
@@ -204,8 +204,8 @@
   },
   {
    "p": "game/js/sound.js",
-   "s": 23643,
-   "h": "014af8ec9c5bf7408978153466b17599aac1078e5bee9d66ca61648557df3a7d"
+   "s": 25588,
+   "h": "fc4bf27cd235ab1ab3e4ea32a82b0fbe52a9a46ba17775818775551fb81d865e"
   },
   {
    "p": "game/js/tank.js",
@@ -224,18 +224,23 @@
   },
   {
    "p": "lan.js",
-   "s": 5359,
-   "h": "d8dc19d35f2fa5131dbfa8d050314c3b43797ef40f4649ad6011d02c09e11ccd"
+   "s": 5776,
+   "h": "718d98e8c59260222c4c8e5ceb72a5b1d2e903b4533e4144655a563dbd8a3b59"
   },
   {
    "p": "main.js",
-   "s": 4587,
-   "h": "0ae3e5fe983161aeebb0e0969973010466a4cece6d6ac92fe371e4f2f2a8a337"
+   "s": 5017,
+   "h": "05bf5301f8672b8344ee729bd840048031c09be9fbf71a8a2374791b2e10941b"
+  },
+  {
+   "p": "meet.js",
+   "s": 5478,
+   "h": "60d28b1220dee53e82994cc4f1663bf5e2b4950e6f5e12024399a5673d5943f3"
   },
   {
    "p": "preload.js",
-   "s": 577,
-   "h": "80b263ce676d0a1ca21eed35f9704fe7fef66a8ed4858d422a47012f44771a7d"
+   "s": 807,
+   "h": "70195a1813fe7356d541da32cae076482114778bede568bc8a54d1e62e1f2e4e"
   }
  ]
 }
