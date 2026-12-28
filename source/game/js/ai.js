@@ -124,7 +124,7 @@ function stepBots(dt) {
     // stuck behind something for a while and out of sight: come back in from the street
     b.stk = wantMove && !mvd ? (b.stk || 0) + dt : Math.max(0, (b.stk || 0) - dt * .5); if (wantMove && (b.pt = (b.pt || 0) + dt) > 7) { if (b.px !== undefined && Math.hypot(b.x - b.px, b.z - b.pz, (b.y - b.py) * 2) < 1.6) b.stk = 9; b.px = b.x; b.py = b.y; b.pz = b.z; b.pt = 0; } if (b.stk > 4 && !b.los) { b.stk = 0; b.px = undefined; const p = match && base ? spot(base.x, base.z, 40, 75, match.ang, toBase, true) : spot(me.x, me.z, 24, 50, Math.random() * 6, toMe, true); if (p) { b.x = p.x; b.y = p.y; b.z = p.z; } }
     if (b.kind !== 'heavy' && fight && b.los && (!b.cv || b.cv.up || b.cv.st === 'to' && d < 14) && !(b.plant > 0)) { b.cool -= dt; if (b.cool <= 0) { if (b.burst <= 0) b.burst = b.kind === 'rusher' ? 6 : 3 + (Math.random() * 3 | 0); b.cool = --b.burst > 0 ? (b.kind === 'rusher' ? .085 : .13) : Lv.gap * (.7 + Math.random() * .7); botFire(b, d, { acc: Lv.acc * crowd * (b.kind === 'rusher' ? clamp(1.5 - d / 18, .2, 1) : 1), dmg: Lv.dmg * K.dmg * (.55 + crowd * .45) }); } }
-  }; bots.slice().forEach((b, i) => { const u = window.NET?.swap(b) || catSwap(b); one(b, i); if (u) u(); });
+  }; bots.slice().forEach((b, i) => { const u = catSwap(b) || window.NET?.swap(b); one(b, i); if (u) u(); });
   laserM.count = nl; laserM.instanceMatrix.needsUpdate = true;
 }
 // the big one: finds a clear shot at your base and sends rockets
