@@ -56,4 +56,5 @@ const pplQ = []; window.PPL = d => {
 const avOf = k => AV[k] || AV[AVN.find(q => q[0] === k[0] && AV[q])] || AV.me || Object.values(AV)[0];
 function pplBegin() { pplQ.shift()?.(); for (const k in AV) for (const M of AV[k].M) M.L.length = 0; }
 function pplEnd() { for (const k in AV) for (const M of AV[k].M) { const n = Math.min(PCAP, M.L.length); M.visible = n > 0; M.geometry.instanceCount = n; if (n) { const a = M.geometry.attributes.iR; for (let i = 0; i < n; i++) a.array[i] = M.L[i]; a.needsUpdate = true; } } }
-for (const k of AVN) { const s = document.createElement('script'); s.async = true; s.src = `js/people/${k}.js`; document.head.appendChild(s); }
+const pplGot = new Set(); function pplLoad(civ) { for (const k of AVN) { if (pplGot.has(k) || k[0] === 'c' && k !== 'c7' && !civ) continue; pplGot.add(k); const s = document.createElement('script'); s.async = true; s.src = `js/people/${k}.js`; document.head.appendChild(s); } }
+pplLoad((() => { try { return JSON.parse(localStorage.getItem('gw:pc'))?.gfx !== 'pot'; } catch { return true; } })());

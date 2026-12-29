@@ -21,7 +21,7 @@ function potMake() {
   potGeo = { tree: treeMesh.map((L, i) => potTree(L[0].geometry, i)), leaf, cars: carV.map(m => potCar(m.geometry)), car };
 }
 function potato(on) {
-  if (on === POT.on) return; POT.on = on; if (!potGeo) potMake();
+  if (!on) pplLoad(true); if (on === POT.on) return; POT.on = on; if (!potGeo) potMake();
   const swap = (m, g, t) => { if (on) { POT.was.set(m, [m.geometry, m.material]); if (g) m.geometry = g; if (t) m.material = t; } else { const w = POT.was.get(m); if (w) [m.geometry, m.material] = w; } };
   treeMesh.forEach((L, i) => L.forEach(m => swap(m, potGeo.tree[i], potGeo.leaf))); carV.forEach((m, i) => swap(m, potGeo.cars[i], potGeo.car));
   // the big shaders have a short version of themselves inside

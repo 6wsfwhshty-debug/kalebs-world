@@ -1,7 +1,8 @@
 {
- "version": "1.23.0",
+ "version": "1.24.0",
  "runtime": 1,
  "notes": [
+  "Super Potato graphics now brings back the original people of Kaleb City, from before they got realistic. They run faster, use less memory, and every one of them has a very silly face.",
   "New: Super Potato graphics, for laptops and old PCs. Pause, Settings, Graphics. It turns off shadows, grass, reflections and glow, uses simpler trees and cars, and draws at a low resolution so the game runs much faster. Everyone can still play together.",
   "Rocket riding: crashing the rocket no longer hurts you. The blast throws you clear, but a long fall afterwards still hurts, so open your parachute.",
   "Rocket riding: aim, hold R until the sight says Rocket Ride Ready, then fire to take off. When the rocket runs out of time it throws you clear without hurting you. Crashing it still takes you down. Your arms now stretch out while you surf.",
@@ -361,8 +362,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 43351,
-   "h": "4d665afa52e1bb59d4cacf918a3001e764cadc337e4645de439866af4ff8e5de"
+   "s": 43388,
+   "h": "a497a29ab44120ea9504fe45570a0c73ac6c25243a554e2bb7f174f8c216a3c5"
   },
   {
    "p": "game/js/ai.js",
@@ -416,8 +417,8 @@
   },
   {
    "p": "game/js/figures.js",
-   "s": 22247,
-   "h": "85698c62a6e5bffa77eb42a1a22a12b1057b293f438e656e3257137a4c9f3e2f"
+   "s": 22558,
+   "h": "bf13af4286a0d5b8c27745a0e2e1ddd073a9897022af56f8594418f3d14ff29c"
   },
   {
    "p": "game/js/game.js",
@@ -455,6 +456,11 @@
    "h": "7fc222cb12c65045aba4c595b121a561ea79eb0a1833d32d19476f3057b7088d"
   },
   {
+   "p": "game/js/oldfolk.js",
+   "s": 20748,
+   "h": "4ce9897b89e3e5ceb348378e95029525ebd82a3e62a79c61e809834fd0129bea"
+  },
+  {
    "p": "game/js/pad.js",
    "s": 12203,
    "h": "317cc5aad6dbc1d9a5513a95a6218e4a71d79364440004ad6bb8a08b2dd85647"
@@ -466,8 +472,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 49674,
-   "h": "048e98caa24b6cef7687e2f26b8b6aba8631a989b48373e98f1de694c5d3fc0b"
+   "s": 49861,
+   "h": "c3da9bd3f5c6e27dc9d580feac157e190647367533b5e66fc968eda51efba49a"
   },
   {
    "p": "game/js/pcrt.js",
@@ -476,8 +482,8 @@
   },
   {
    "p": "game/js/people.js",
-   "s": 7905,
-   "h": "9952be29f178b30350490fa2138a7965a1a760aab7b7284342dbaafb5a304cb2"
+   "s": 8159,
+   "h": "bd15dcefc1df8585b8f7b8d81781cb3812b1100b680adfa1429fff3fc40b387f"
   },
   {
    "p": "game/js/people/c0.js",
@@ -581,8 +587,8 @@
   },
   {
    "p": "game/js/potato.js",
-   "s": 3813,
-   "h": "bc76a774869a300f084b7be110090de24e9532c3a1a1e60c665dde785cf2c610"
+   "s": 3837,
+   "h": "a96d997a9ac7f845b6e3b3fd61915bb5e1696b49be74511f0fca9ac18b218e07"
   },
   {
    "p": "game/js/rebuild.js",
