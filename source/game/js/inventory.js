@@ -20,7 +20,7 @@ function invBuild() {
   addEventListener('pointermove', q => { const d = INV.drag; if (!d) return; if (!d.pic) { if (Math.hypot(q.clientX - d.x, q.clientY - d.y) < 8) return; d.pic = document.createElement('img'); d.pic.id = 'ivD'; d.pic.alt = ''; d.pic.src = INV.pic[d.k] || ''; document.body.append(d.pic); e.querySelector(`[data-k="${d.k}"]`)?.classList.add('up'); } d.pic.style.transform = `translate(${q.clientX - 75}px,${q.clientY - 45}px)`; const t = it(document.elementFromPoint(q.clientX, q.clientY)); for (const b of e.querySelectorAll('.it')) b.classList.toggle('to', b === t && b.dataset.k !== d.k); });
   addEventListener('pointerup', q => { const d = end(); if (!d?.pic) return; INV.moved = performance.now(); const t = it(document.elementFromPoint(q.clientX, q.clientY)); if (t && t.dataset.k !== d.k) invSwap(d.k, t.dataset.k); }); addEventListener('pointercancel', end);
   e.addEventListener('click', q => { const b = it(q.target); if (!b || performance.now() - (INV.moved || -1e4) < 80) return; audio(); const k = b.dataset.k; if (INV.sel && INV.sel !== k) return invSwap(INV.sel, k); INV.sel = INV.sel ? '' : k; drawInv(k); });
-  $('ivC').onclick = invShut; $('ivR').onclick = () => { ORD.splice(0, ORD.length, 'rifle', 'sniper', 'shot', 'rocket', 'nade', 'c4', 'pistol', 'sauce'); INV.sel = ''; invSave(); drawInv(); };
+  $('ivC').onclick = invShut; $('ivR').onclick = () => { ORD.splice(0, ORD.length, 'rifle', 'sniper', 'shot', 'rocket', 'nade', 'c4', 'p9', 'pistol', 'sauce'); INV.sel = ''; invSave(); drawInv(); };
 }
 // with an item picked, a number key sends it to that spot
 function invKey(e) { const L = guns(), k = L[e.key - 1]; if (!k || e.repeat) return; if (INV.sel) return invSwap(INV.sel, k); INV.sel = k; drawInv(k); }

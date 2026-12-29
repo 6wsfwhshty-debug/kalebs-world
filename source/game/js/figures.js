@@ -8,7 +8,7 @@ const LEN = { ua: RJ[3].distanceTo(RJ[4]), fa: RJ[4].distanceTo(RJ[5]), th: RJ[9
 const PT = { body: 0, vest: 5, head: 8, arms: 9 }, MASK = (...k) => k.reduce((a, b) => a + 2 ** PT[b], 1);
 
 // ---------- guns in people's hands
-const GK = ['rifle', 'sniper', 'shot', 'rocket', 'pistol'], tpG = {}; const GPOS = { rifle: { r: [0, -.075, .1], l: [0, -.035, -.3], s: .30 }, sniper: { r: [0, -.07, .1], l: [0, -.045, -.26], s: .33 }, shot: { r: [0, -.055, .17], l: [0, -.055, -.29], s: .33 }, rocket: { r: [0, -.075, -.01], l: [0, -.07, -.24], s: .12, y: .10 }, pistol: { r: [0, -.052, .06], l: [.03, -.06, .045], s: .52, y: .02 } };
+const GK = ['rifle', 'sniper', 'shot', 'rocket', 'pistol', 'p9'], tpG = {}; const GPOS = { rifle: { r: [0, -.075, .1], l: [0, -.035, -.3], s: .30 }, sniper: { r: [0, -.07, .1], l: [0, -.045, -.26], s: .33 }, shot: { r: [0, -.055, .17], l: [0, -.055, -.29], s: .33 }, rocket: { r: [0, -.075, -.01], l: [0, -.07, -.24], s: .12, y: .10 }, pistol: { r: [0, -.052, .06], l: [.03, -.06, .045], s: .52, y: .02 }, p9: { r: [0, -.052, .055], l: [.02, -.066, .045], s: .52, y: .02 } };
 function initFigures() { for (const k of GK) { const m = tpG[k] = new T.InstancedMesh(merge(MODELS[k].filter(p => !p.hd)), gunMat, 30); m.frustumCulled = false; m.castShadow = true; m.count = 0; scene.add(m); }  }
 
 // ---------- posing
