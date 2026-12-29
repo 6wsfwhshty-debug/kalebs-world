@@ -1,7 +1,8 @@
 {
- "version": "1.27.0",
+ "version": "1.28.0",
  "runtime": 1,
  "notes": [
+  "In multiplayer, everyone now has their own wanted stars and their own police. If you break the law, they only come for you. Everybody's stars show to the right of their score in the top left.",
   "New reloads for every gun. Magazines slide out and fresh ones go in, slides and bolts get pulled, rockets go in the front, and the shotgun takes one shell at a time, so you can shoot before it is full. All of it has new sounds, and friends can see and hear you reload.",
   "New setting: Show your hands on guns. Turn it off to see only the gun.",
   "New gun: the Pistol. 15 shots, as fast as you can click, with sights you can aim down. It starts in the last spot of your inventory. Police officers carry one too.",
@@ -370,13 +371,13 @@
   },
   {
    "p": "game/index.html",
-   "s": 43525,
-   "h": "653b10edc6986e04592964645db3547469bb0cd901f1ebbd0dae59822726a23a"
+   "s": 43715,
+   "h": "23902498ab6dbc24ddda61c2ca5bd15512d2dad7d38b3ad3a2c18d23d9fdb397"
   },
   {
    "p": "game/js/ai.js",
-   "s": 25324,
-   "h": "e50e2a5b8160ff9f68ae2195be4523b81a5f53db9f641819834eec46a32257df"
+   "s": 25372,
+   "h": "3b2f4de7a52ac9095403cc0edaabeb164619743104d095fe605d5b80adbda4c4"
   },
   {
    "p": "game/js/app.js",
@@ -390,8 +391,8 @@
   },
   {
    "p": "game/js/boss.js",
-   "s": 11397,
-   "h": "2aab3a44f6cdef447116ab11d30558a4717980c3a96a20af2fd53a92b57e4c35"
+   "s": 11422,
+   "h": "2f3fd4d4cc099bd61bb3a56f5266922113bdaea0c76005eeb7938a7dc174c59e"
   },
   {
    "p": "game/js/cars.js",
@@ -410,8 +411,8 @@
   },
   {
    "p": "game/js/cats.js",
-   "s": 15526,
-   "h": "7b11a43ee3c2d359b899718feb37be4205273e2f1389dabec4be4f34d0f9551d"
+   "s": 15718,
+   "h": "1f378e13a6d840dcf2a5f8a6aa3eb09baf9dedeb2f7d09143d57185477f7f4ad"
   },
   {
    "p": "game/js/combat.js",
@@ -455,13 +456,13 @@
   },
   {
    "p": "game/js/more.js",
-   "s": 34200,
-   "h": "057434bb5f4ef4564569fb57c3c8159f242c5e2e7a791148193bca88c6038df3"
+   "s": 34212,
+   "h": "b65b2578be9588b35ba4d0918a53558d83cbd5618b012c1bf5c64a88f72dc64a"
   },
   {
    "p": "game/js/net.js",
-   "s": 42360,
-   "h": "67d92ced39a0df354357e503c51016066a2d3ca94822d098efee9309ca1cd034"
+   "s": 43994,
+   "h": "a426c09b0de99c30dfc5f0cd25c8bc834d1ee895f7d6f4c1aaa0073dadf57930"
   },
   {
    "p": "game/js/oldfolk.js",
@@ -480,8 +481,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 50500,
-   "h": "0345b9d89b369cff166c7d5ca011c549d768604ea4ea77eef3e0ade1f14d9ef7"
+   "s": 50693,
+   "h": "a08359e7603cd9dd076811e3ec54c8ea6b45a97fd577b52e13c174a446c38a85"
   },
   {
    "p": "game/js/pcrt.js",
@@ -655,8 +656,8 @@
   },
   {
    "p": "game/js/wanted.js",
-   "s": 21735,
-   "h": "e949b9ad558f5b05a0d415e050f2bc9f6b4db7cb4d744f1f544bbf6d00ce2114"
+   "s": 24305,
+   "h": "4e2d68562fd3ccb6dabc1996a5e9021fde01cb02108b2f08609de0d57bd87f61"
   },
   {
    "p": "lan.js",
