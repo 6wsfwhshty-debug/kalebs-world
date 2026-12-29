@@ -1,5 +1,5 @@
 {
- "version": "1.28.0",
+ "version": "1.29.0",
  "runtime": 1,
  "notes": [
   "In multiplayer, everyone now has their own wanted stars and their own police. If you break the law, they only come for you. Everybody's stars show to the right of their score in the top left.",
@@ -371,13 +371,13 @@
   },
   {
    "p": "game/index.html",
-   "s": 43715,
-   "h": "23902498ab6dbc24ddda61c2ca5bd15512d2dad7d38b3ad3a2c18d23d9fdb397"
+   "s": 43747,
+   "h": "df34f4806371e19838952248b97949d59fba24c27567f9ff77e21b7ad64fcb77"
   },
   {
    "p": "game/js/ai.js",
-   "s": 25372,
-   "h": "3b2f4de7a52ac9095403cc0edaabeb164619743104d095fe605d5b80adbda4c4"
+   "s": 25488,
+   "h": "55f3291f7e90947053bfe951806861af7cd3f9b32974f24dc1a64334a11c5f55"
   },
   {
    "p": "game/js/app.js",
@@ -411,13 +411,13 @@
   },
   {
    "p": "game/js/cats.js",
-   "s": 15718,
-   "h": "1f378e13a6d840dcf2a5f8a6aa3eb09baf9dedeb2f7d09143d57185477f7f4ad"
+   "s": 15872,
+   "h": "408e8ba074ca725eb775958c4fcda8bb8bcd33c4af1e19a898136db319a18805"
   },
   {
    "p": "game/js/combat.js",
-   "s": 72503,
-   "h": "ef2fc42cd275394981f0f5c8806581a5e4c14a768137a1523044a1ffbbe50b49"
+   "s": 72895,
+   "h": "b4f97fcba0e3d5e10360b27bf5c74e1664b5fd12bce06b7e0965480b06fbe332"
   },
   {
    "p": "game/js/core.js",
@@ -431,8 +431,8 @@
   },
   {
    "p": "game/js/game.js",
-   "s": 104452,
-   "h": "2df52ffe2f4827708527c71fd4da229836cc0cee49abd9b5abb4b0f43d4b73e4"
+   "s": 104505,
+   "h": "ac96646190e7b2822a27e8dcb30b8e6f4b14d0ca90152b27b10adea4ffcadd8d"
   },
   {
    "p": "game/js/hunger.js",
@@ -456,13 +456,13 @@
   },
   {
    "p": "game/js/more.js",
-   "s": 34212,
-   "h": "b65b2578be9588b35ba4d0918a53558d83cbd5618b012c1bf5c64a88f72dc64a"
+   "s": 34303,
+   "h": "02a9c9953a190f52f4528434dd42914f3f3907b0b839ae89a8c81ec1eef86cbf"
   },
   {
    "p": "game/js/net.js",
-   "s": 43994,
-   "h": "a426c09b0de99c30dfc5f0cd25c8bc834d1ee895f7d6f4c1aaa0073dadf57930"
+   "s": 45699,
+   "h": "25608ffbba5a5bf3d690b51302f65fb5db0ead17f4b12aa5ae0f18b975d68aee"
   },
   {
    "p": "game/js/oldfolk.js",
@@ -471,18 +471,18 @@
   },
   {
    "p": "game/js/pad.js",
-   "s": 12212,
-   "h": "ce5e5f28bcfbcab5c37a8e9ffb59ab67b76bf1a1113c20621328f589f4c46b00"
+   "s": 12255,
+   "h": "5602b97408238af063bc0531fa81ac47e4c83f1cf6c38b7d55465e2872da7bfb"
   },
   {
    "p": "game/js/pcgfx.js",
-   "s": 66444,
-   "h": "f9b81d2fdc327589777f4fa3487d2a003cf14478a2e9dc9b84f54090d44c89ca"
+   "s": 66450,
+   "h": "e269d4c9968e85973a55a03f668f5d34534eaa1fab31a340c05ff6a4bd465868"
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 50693,
-   "h": "a08359e7603cd9dd076811e3ec54c8ea6b45a97fd577b52e13c174a446c38a85"
+   "s": 52102,
+   "h": "56db8c6f3f10e17f27de0ffbfadf3c539dd1cc2caad561ce7f653d1c3de2fa5f"
   },
   {
    "p": "game/js/pcrt.js",
@@ -586,8 +586,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 15354,
-   "h": "9e7237b5882093333f8039381f53444c97b3898a1cc2b14399e2277a3aebbe60"
+   "s": 15414,
+   "h": "d39b819019ac2c74237eb06126fca4a758b33010a65b98ea2dfc07a52643c642"
   },
   {
    "p": "game/js/poker.js",
@@ -605,6 +605,11 @@
    "h": "1a0f50b78ef93d68df5f3165655cee0f00f76be31313a53ab6412ab9c415ec26"
   },
   {
+   "p": "game/js/rc.js",
+   "s": 12781,
+   "h": "6a590f29c30983d092ad67e423dfe8a64a5e6871fc96a9caf669e3f4ca4a3c4b"
+  },
+  {
    "p": "game/js/rebuild.js",
    "s": 8026,
    "h": "76ef8e735534884af918e1bce25c0a3e7aad90593cadf0e1ddd56457ed65d1ce"
@@ -616,8 +621,8 @@
   },
   {
    "p": "game/js/rides.js",
-   "s": 29671,
-   "h": "76ae3d07d9e18407a6ae59adefbe246b74da26527c34f21230698d2b9f799843"
+   "s": 29840,
+   "h": "f49adaf0f59801f26febe648ae77e4d9b9ecd9c1393ac9bbd2f95ad94b9dc2c9"
   },
   {
    "p": "game/js/rocketride.js",
@@ -626,8 +631,8 @@
   },
   {
    "p": "game/js/sound.js",
-   "s": 30084,
-   "h": "9bc737bb6d4e119946b2e13e0982d4ba020030b32d4a1d57be64ae308039b198"
+   "s": 30340,
+   "h": "fc16975f56e036babc533e1d06f355648694235dc21c5728c4c24dde16b5f860"
   },
   {
    "p": "game/js/style.js",
@@ -651,8 +656,8 @@
   },
   {
    "p": "game/js/transit.js",
-   "s": 48088,
-   "h": "cadf4eafdbd4d7a96e2410a7395679936bddf16607a42ba7df5ca5d05bab1dca"
+   "s": 48098,
+   "h": "68308177742055de4a07a5dd26970a76d13583ea1b5be5600f8ca1ac0ae6b2b2"
   },
   {
    "p": "game/js/wanted.js",

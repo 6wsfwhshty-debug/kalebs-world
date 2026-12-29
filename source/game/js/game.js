@@ -276,7 +276,7 @@ function stepWalk(dt) {
   const mv = Math.hypot(me.x - ox, me.z - oz); if (me.on && !(me.sl > 0)) me.bob += mv * 1.9; crouchTo(dt);
 }
 let swam = 0; const splash = (x, z, n) => { puff(new T.Vector3(x, .1, z), n, 0xe4f3f8, 2.4, .4, 1.6, .7); hiss('lowpass', 1400, 200, .3, .3); };
-function land_() { const drop = me.top - me.y, vy = me.vy; me.vy = 0; if (drop > 2) { shake = Math.max(shake, Math.min(.6, drop * .04)); hiss('lowpass', 500, 90, .15, .3); } const safe = me.blast ? 24 : 7; me.blast = 0; if (drop > safe && hAt(me.x, me.z) > -1) hurtMe((drop - safe) * 6.5); if (me.sl < 0) { me.sl = 0; if (me.low && Math.hypot(me.mx, me.mz) > 5) goSlide(); } }
+function land_() { const drop = me.top - me.y, vy = me.vy; me.vy = 0; if (drop > 2) { shake = Math.max(shake, Math.min(.6, drop * .04)); hiss('lowpass', 500, 90, .15, .3); } const safe = me.blast > 1 ? 1e6 : me.blast ? 24 : 7; me.blast = 0; if (drop > safe && hAt(me.x, me.z) > -1) hurtMe((drop - safe) * 6.5); if (me.sl < 0) { me.sl = 0; if (me.low && Math.hypot(me.mx, me.mz) > 5) goSlide(); } }
 function crouchTo(dt) { me.cr = lerp(me.cr, me.low ? 1 : 0, 1 - Math.exp(-dt * 13)); me.ht = me.low ? 1.02 : headRoom() ? 1.72 : me.ht; me.eh = lerp(me.eh, me.sl > 0 ? 1.02 : me.low ? .72 : 0, 1 - Math.exp(-dt * 13)); }
 // swimming: float at the surface, dive by looking down, come up for air
 function stepSwim(dt, mx, my, l) {
@@ -498,11 +498,11 @@ function frame(now) {
   stepPlay(dt); stepCombat(dt); const to = walking ? eye() : camPose(); if (shake > .01) { const q = 1 - ads * .8; to.p.x += rnd(shake * .12 * q); to.p.y += rnd(shake * .12 * q); to.l.x += rnd(shake * .16 * q); to.l.y += rnd(shake * .16 * q); }
   if (fly) { fly.t += dt / fly.T; const k = smooth(0, 1, fly.t); cam.position.lerpVectors(fly.p, to.p, k); cam.lookAt(new T.Vector3().lerpVectors(fly.l, to.l, k)); if (fly.t >= 1) fly = null; } else { cam.position.copy(to.p); cam.lookAt(to.l); }
   const wantOff = editing && !walking ? (W0 < H0 ? .24 : .12) : 0; if (Math.abs(viewOff - wantOff) > .002) { viewOff = lerp(viewOff, wantOff, 1 - Math.exp(-dt * 10)); if (Math.abs(viewOff - wantOff) <= .002) viewOff = wantOff; if (viewOff) cam.setViewOffset(W0, H0, 0, viewOff * H0, W0, H0); else cam.clearViewOffset(); }
-  const hv = Math.tan(cam.fov * .00873), nr = walking ? (drv || me.ch ? .4 : clamp(.285 / Math.sqrt(1 + hv * hv * (1 + cam.aspect * cam.aspect)), .15, .26)) : clamp(view.dist * .02, .5, 6); if (Math.abs(cam.near - nr) > .01) { cam.near = nr; cam.updateProjectionMatrix(); }
+  const hv = Math.tan(cam.fov * .00873), nr = walking ? (isRc() ? .12 : drv || me.ch ? .4 : clamp(.285 / Math.sqrt(1 + hv * hv * (1 + cam.aspect * cam.aspect)), .15, .26)) : clamp(view.dist * .02, .5, 6); if (Math.abs(cam.near - nr) > .01) { cam.near = nr; cam.updateProjectionMatrix(); }
   if (walking) { const f = baseFov * (gun && !drv && !me.ch ? lerp(1, GUNS[gun].zoom, smooth(0, 1, ads)) : drv ? 1 + Math.min(Math.abs(drv.v), 110) * .003 : 1); if (Math.abs(f - cam.fov) > .01) { cam.fov = f; cam.updateProjectionMatrix(); } } cam.updateMatrixWorld(); stepGun(dt);
   if (walking) sortTrees(cam.position.x, cam.position.z, PCX.L.tr, 150); else sortTrees(view.x, view.z, clamp(150 - view.dist, 0, PCX.L.tr) | 0, 420);
   sky.position.copy(cam.position); water.position.set(cam.position.x, 0, cam.position.z);
-  stepMore(dt); stepSound(dt); window.PCX?.step(dt); const r = walking ? (window.PCX ? 105 : 75) : clamp(view.dist * 1.15, 70, 520), fx = walking ? me.x - Math.sin(me.yaw) * 40 : view.x, fz = walking ? me.z - Math.cos(me.yaw) * 40 : view.z; shT += dt;
+  stepMore(dt); stepSound(dt); window.PCX?.step(dt); const r = walking ? (window.PCX ? 105 : 75) : clamp(view.dist * 1.15, 70, 520), ow = RC.c || me, fx = walking ? ow.x - Math.sin(me.yaw) * 40 : view.x, fz = walking ? ow.z - Math.cos(me.yaw) * 40 : view.z; shT += dt;
   if (shadowDirty && shT > (window.PCX ? .025 : .07) || Math.hypot(fx - sx0, fz - sz0) > r * .14 || r / sr0 > 1.18 || r / sr0 < .8) { aimSun(fx, walking ? me.y : view.y, fz, r); R3.shadowMap.needsUpdate = true; shadowDirty = false; shT = 0; }
   smoke.material.uniforms.h.value = H0 * PR / Math.tan(cam.fov * .00873) * .5; if (window.PCX) PCX.render(dt, real); else { R3.render(scene, cam); drawGun(dt); }
   // drop resolution a little if the phone is struggling
