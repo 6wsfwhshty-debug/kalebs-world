@@ -1,5 +1,5 @@
 {
- "version": "1.25.0",
+ "version": "1.26.0",
  "runtime": 1,
  "notes": [
   "New gun: the Pistol. 15 shots, as fast as you can click, with sights you can aim down. It starts in the last spot of your inventory. Police officers carry one too.",
@@ -35,6 +35,11 @@
    "p": "game/art/CREDITS.txt",
    "s": 14389,
    "h": "572ac21ad96377ceced25c8a499f8e52ed458eef8276ad81b2c1fae1227c8b8b"
+  },
+  {
+   "p": "game/art/mc.webp",
+   "s": 260148,
+   "h": "d2eccad68558060fcc76f72ee44cdcbd832892c26c93957984dc8945a7bb493c"
   },
   {
    "p": "game/art/p01.jpg",
@@ -363,13 +368,13 @@
   },
   {
    "p": "game/index.html",
-   "s": 43388,
-   "h": "a497a29ab44120ea9504fe45570a0c73ac6c25243a554e2bb7f174f8c216a3c5"
+   "s": 43421,
+   "h": "323af79bddd27967ebfd0386aaff0a463b874bb77cd5f94b0420b71ae4793e17"
   },
   {
    "p": "game/js/ai.js",
-   "s": 25286,
-   "h": "925ac22702c6683f16bd7b565cb9705290334e2e3d26796eeac68e7ce5d70410"
+   "s": 25324,
+   "h": "e50e2a5b8160ff9f68ae2195be4523b81a5f53db9f641819834eec46a32257df"
   },
   {
    "p": "game/js/app.js",
@@ -403,8 +408,8 @@
   },
   {
    "p": "game/js/cats.js",
-   "s": 14152,
-   "h": "9d3ea3ccefedf93886a406ac8d7553b1bc6762d36f07da9dd63ab20f0734a96e"
+   "s": 15526,
+   "h": "7b11a43ee3c2d359b899718feb37be4205273e2f1389dabec4be4f34d0f9551d"
   },
   {
    "p": "game/js/combat.js",
@@ -453,8 +458,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 42044,
-   "h": "7fc222cb12c65045aba4c595b121a561ea79eb0a1833d32d19476f3057b7088d"
+   "s": 42309,
+   "h": "11da10facca41d14e5b430d3e6eb86dd5660f450ef8784b4dc86445ce039f07f"
   },
   {
    "p": "game/js/oldfolk.js",
@@ -474,7 +479,7 @@
   {
    "p": "game/js/pcplay.js",
    "s": 50028,
-   "h": "546c95cbb1ac96513ed9676e1b6ed2134d47d19c35025a6f286749d9e21167b8"
+   "h": "ce46a0d99ef48f32af3f1081b5074261f5122ca3ab57341051041eeffb5a779e"
   },
   {
    "p": "game/js/pcrt.js",
@@ -592,6 +597,11 @@
    "h": "a96d997a9ac7f845b6e3b3fd61915bb5e1696b49be74511f0fca9ac18b218e07"
   },
   {
+   "p": "game/js/rap.js",
+   "s": 16295,
+   "h": "505276e2d06852168c3afd5a215e34930662757c6c0ae639a5b2ecb741d5dab2"
+  },
+  {
    "p": "game/js/rebuild.js",
    "s": 8026,
    "h": "76ef8e735534884af918e1bce25c0a3e7aad90593cadf0e1ddd56457ed65d1ce"
@@ -613,8 +623,8 @@
   },
   {
    "p": "game/js/style.js",
-   "s": 9166,
-   "h": "84defcb8fdaed60d3b573f1ebe1c78b533667a3e75d2f6fa330ee9d866695e9a"
+   "s": 9279,
+   "h": "784f8bd13bdc010b8262f2e39536917642e2a2cecda87ab6e70f9e6d290e28fb"
   },
   {
    "p": "game/js/suggest.js",
@@ -648,8 +658,8 @@
   },
   {
    "p": "main.js",
-   "s": 5476,
-   "h": "d21ee7a3fd774348bce3274d0b7253e48797e9cfe56803537e6cdf2953b62a7f"
+   "s": 5496,
+   "h": "829da259734ab776b0ab1dc0ad35bf68fa25a0bbb9fe4e3f0d20c19bf64e5f8e"
   },
   {
    "p": "meet.js",
