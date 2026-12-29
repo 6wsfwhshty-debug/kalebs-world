@@ -4,7 +4,7 @@
 const CGUN = { rifle: { d: 15, c: .16, r: 30, s: .022 }, sniper: { d: 150, c: 2.1, r: 70, s: .004 }, shot: { d: 78, c: 1.15, r: 11, s: .02 }, rocket: { d: 0, c: 2.9, r: 38, s: .015 }, p9: { d: 34, c: .4, r: 24, s: .02 } }, CGK = Object.keys(CGUN);
 // how many have come so far, kept between games: every 7th is armed and every 20th is the MC. When both land together he gets both
 function catKind() { let n = 0; try { n = +localStorage.getItem('gw:cn') || 0; } catch { } n = (Math.floor(n) || 0) + 1; try { localStorage.setItem('gw:cn', n); } catch { } return { mc: n % 20 === 0 ? 1 : 0, gk: n % 7 === 0 ? CGK[Math.random() * CGK.length | 0] : '' }; }
-function catArm(c) { if (!c.gk || !vmM[c.gk]) return; const g = c.gm = new T.Group(), m = new T.Mesh(vmM[c.gk].geometry, gunMat); g.add(m); if (slM[c.gk]) { const s = new T.Mesh(slM[c.gk].geometry, gunMat); g.add(s); } g.scale.setScalar(c.gk === 'p9' ? 1.7 : 1.25); g.visible = false; scene.add(g); }
+function catArm(c) { if (!c.gk || !vmM[c.gk]) return; const g = c.gm = new T.Group(), m = new T.Mesh(wholeGun(c.gk), gunMat); g.add(m); if (slM[c.gk]) { const s = new T.Mesh(slM[c.gk].geometry, gunMat); g.add(s); } g.scale.setScalar(c.gk === 'p9' ? 1.7 : 1.25); g.visible = false; scene.add(g); }
 const _cg = new T.Vector3();
 function catGunPose(c, sc) {
   if (!c.gm) return; const b = c.b && !(c.b.dead > 0) ? c.b : null; let D; if (b) D = eyeAt(b, 1).sub(_cg.set(c.x, c.y + .62, c.z)).normalize(); else D = new T.Vector3(c.dx || 0, 0, c.dz || 1).normalize(); c.gd = c.gd ? c.gd.lerp(D, .25).normalize() : D.clone(); c.gq = Math.max(0, (c.gq || 0) - .09);

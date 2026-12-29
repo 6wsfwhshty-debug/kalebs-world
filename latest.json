@@ -1,7 +1,9 @@
 {
- "version": "1.26.0",
+ "version": "1.27.0",
  "runtime": 1,
  "notes": [
+  "New reloads for every gun. Magazines slide out and fresh ones go in, slides and bolts get pulled, rockets go in the front, and the shotgun takes one shell at a time, so you can shoot before it is full. All of it has new sounds, and friends can see and hear you reload.",
+  "New setting: Show your hands on guns. Turn it off to see only the gun.",
   "New gun: the Pistol. 15 shots, as fast as you can click, with sights you can aim down. It starts in the last spot of your inventory. Police officers carry one too.",
   "Super Potato graphics now brings back the original people of Kaleb City, from before they got realistic. They run faster, use less memory, and every one of them has a very silly face.",
   "New: Super Potato graphics, for laptops and old PCs. Pause, Settings, Graphics. It turns off shadows, grass, reflections and glow, uses simpler trees and cars, and draws at a low resolution so the game runs much faster. Everyone can still play together.",
@@ -368,8 +370,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 43421,
-   "h": "323af79bddd27967ebfd0386aaff0a463b874bb77cd5f94b0420b71ae4793e17"
+   "s": 43525,
+   "h": "653b10edc6986e04592964645db3547469bb0cd901f1ebbd0dae59822726a23a"
   },
   {
    "p": "game/js/ai.js",
@@ -413,8 +415,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 72412,
-   "h": "b701f17c7da1580d7b22686ee4cdc4488511b180e2e554313703dd73e4d1a3c9"
+   "s": 72503,
+   "h": "ef2fc42cd275394981f0f5c8806581a5e4c14a768137a1523044a1ffbbe50b49"
   },
   {
    "p": "game/js/core.js",
@@ -423,8 +425,8 @@
   },
   {
    "p": "game/js/figures.js",
-   "s": 22632,
-   "h": "e73a84334053454f3cb1c9ebdffb54f09f94ff6a73360ce7d3fa49d20ccda2b0"
+   "s": 22888,
+   "h": "9ebf9e78610a9038de59ad521c7f7140c1cfa63e7d33d5041f01b12c0726f99a"
   },
   {
    "p": "game/js/game.js",
@@ -438,8 +440,8 @@
   },
   {
    "p": "game/js/inventory.js",
-   "s": 7002,
-   "h": "a119ae02839fb7df8b2486d726a57d72b0de0fd7611c89cd99261ba2fd3ccdd0"
+   "s": 6998,
+   "h": "d5b8137847202dde2d0caccca189f85ee326ec6d8ec4a305a93fed42bddd97f9"
   },
   {
    "p": "game/js/jets.js",
@@ -458,8 +460,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 42309,
-   "h": "11da10facca41d14e5b430d3e6eb86dd5660f450ef8784b4dc86445ce039f07f"
+   "s": 42360,
+   "h": "67d92ced39a0df354357e503c51016066a2d3ca94822d098efee9309ca1cd034"
   },
   {
    "p": "game/js/oldfolk.js",
@@ -478,8 +480,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 50028,
-   "h": "ce46a0d99ef48f32af3f1081b5074261f5122ca3ab57341051041eeffb5a779e"
+   "s": 50500,
+   "h": "0345b9d89b369cff166c7d5ca011c549d768604ea4ea77eef3e0ade1f14d9ef7"
   },
   {
    "p": "game/js/pcrt.js",
@@ -598,13 +600,18 @@
   },
   {
    "p": "game/js/rap.js",
-   "s": 16295,
-   "h": "505276e2d06852168c3afd5a215e34930662757c6c0ae639a5b2ecb741d5dab2"
+   "s": 16291,
+   "h": "1a0f50b78ef93d68df5f3165655cee0f00f76be31313a53ab6412ab9c415ec26"
   },
   {
    "p": "game/js/rebuild.js",
    "s": 8026,
    "h": "76ef8e735534884af918e1bce25c0a3e7aad90593cadf0e1ddd56457ed65d1ce"
+  },
+  {
+   "p": "game/js/reload.js",
+   "s": 17521,
+   "h": "79d2ae5c65e4f3c9aee5061673665e8aec5cd7013a465fce5f85c5d1d7f298bb"
   },
   {
    "p": "game/js/rides.js",
