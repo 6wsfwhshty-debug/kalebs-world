@@ -1,7 +1,8 @@
 {
- "version": "1.29.1",
+ "version": "1.30.0",
  "runtime": 1,
  "notes": [
+  "New setting: Press Q to aim, and again to stop. Turn it on in Settings if you don't want to hold right click.",
   "In multiplayer, everyone now has their own wanted stars and their own police. If you break the law, they only come for you. Everybody's stars show to the right of their score in the top left.",
   "New reloads for every gun. Magazines slide out and fresh ones go in, slides and bolts get pulled, rockets go in the front, and the shotgun takes one shell at a time, so you can shoot before it is full. All of it has new sounds, and friends can see and hear you reload.",
   "New setting: Show your hands on guns. Turn it off to see only the gun.",
@@ -371,8 +372,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 43747,
-   "h": "df34f4806371e19838952248b97949d59fba24c27567f9ff77e21b7ad64fcb77"
+   "s": 43823,
+   "h": "4193babd5566d80243450abd9d5d7fdd485e53f62e30903f753e34fda2e9d42b"
   },
   {
    "p": "game/js/ai.js",
@@ -436,8 +437,8 @@
   },
   {
    "p": "game/js/hunger.js",
-   "s": 12485,
-   "h": "fa96f2e00fa23fb013688bcfba38279da251a7fa2ee9f388e8b525f8687d6572"
+   "s": 12546,
+   "h": "b6a51d8f796cc3ca6d77d8e4f3eb720fb50e55e9c790b43da760767b093dfd54"
   },
   {
    "p": "game/js/inventory.js",
@@ -481,8 +482,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 52256,
-   "h": "1c9155b7a7c352fd3c5669d92690ddc6e173d7abf27451c512bb84ca6b417751"
+   "s": 52628,
+   "h": "9ff58226f3eafb09401f229c7859472c20fd36ea84d8c1032e88793a4d84eaf9"
   },
   {
    "p": "game/js/pcrt.js",
