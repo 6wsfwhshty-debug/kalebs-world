@@ -17,7 +17,7 @@ function airRoll() {
 }
 function stepAir(dt) {
   if (!AIR.on) return; const up = walking && XT.style && !me.on && !me.sw && !me.dead && !drv && !me.apart; if (up) { AIR.t = performance.now(); AIR.s += dt; if (AIR.m) AIR.m.emissiveIntensity = .38 + .22 * Math.sin(AIR.s * 13); return; }
-  AIR.on = 0; if (ammo.rocket > 1) ammo.rocket = 1; if (vmM.rocket) vmM.rocket.material = gunMat; if (walking && !me.dead) play('chargeOff', { vol: .5, wet: .1, vary: 0 }); drawAmmo(); hud(true);
+  AIR.on = 0; if (ammo.rocket > 1) ammo.rocket = 1; if (vmM.rocket) vmM.rocket.material = finMat(ATT.on.rocket.f); if (walking && !me.dead) play('chargeOff', { vol: .5, wet: .1, vary: 0 }); drawAmmo(); hud(true);
 }
 // news of a kill can come a moment late, so a little time is allowed
 const airKill = ms => { if (AIR.on || performance.now() - AIR.t < ms) sty('Airstrike', 150, '#ff4a3a'); };

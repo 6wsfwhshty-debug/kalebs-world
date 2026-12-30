@@ -48,7 +48,7 @@ function stepPad(dt) {
   // ---- on foot, driving, flying
   if (fly) return; const S = PCX.set?.padS ?? 1, heli = flies(drv?.k), tank = drv?.k === 'tank', wheels = drv && !heli && !tank; if (hit(PB.MENU)) return PCX.ui.pause(true); if (hit(PB.VIEW)) return padKey('Tab', 'Tab');
   stick.x = lx; stick.y = ly; if (wheels) { const g = v(PB.RT) - v(PB.LT); if (Math.abs(g) > .06) stick.y = -g; else if (Math.abs(ly) < .5) stick.y = 0; }
-  if (rx || ry) { const k = S * (drv ? 330 : 520) * lerp(1, .42, ads) * (GUNS[gun]?.scope && ads > .6 ? .4 : 1) * dt; turnHead(rx * k, ry * k * .72 * (PCX.set?.inv && !drv ? -1 : 1)); }
+  if (rx || ry) { const k = S * (drv ? 330 : 520) * lerp(1, .42, ads) * (gun && attOf(gun).ov && ads > .6 ? .4 : 1) * dt; turnHead(rx * k, ry * k * .72 * (PCX.set?.inv && !drv ? -1 : 1)); }
   if (hit(PB.L3)) PAD.spr = !PAD.spr; if (ly > -.25) PAD.spr = false; keys.shift = isJet(drv?.k) ? PAD.spr ? 1 : 0 : !drv && (PAD.spr || Math.hypot(ax[0], ax[1]) > .97 && me.sw) ? 1 : 0; if (B[PB.L3] && hit(PB.R3)) return breakApart();
   if (hit(PB.A) && !drv) { audio(); wantJump = true; } keys[' '] = !heli && B[PB.A] ? 1 : 0; keys.c = me.sw && B[PB.B] ? 1 : 0; liftK = heli ? (B[PB.A] || B[PB.RB] ? 1 : 0) - (B[PB.B] || B[PB.LB] ? 1 : 0) : 0; if (hit(PB.B) && !drv && !me.sw) duck();
   if (isRc() && hit(PB.B)) return rcBlast(); if (hit(PB.Y)) padKey('KeyE', 'e'); if (isJet(drv?.k) && hit(PB.LT)) jetMissile(); const armed = gun && !drv && !me.sw && !me.pan && !me.dead;

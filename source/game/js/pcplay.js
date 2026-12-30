@@ -11,7 +11,7 @@ X.say = s => { let t = say0(s); if (PAD.on) for (const [a, b] of PSAY) t = t.rep
 
 // ---------- mouse capture while you are on foot, driving or flying
 let locked = false, wantLock = false, pauseOn = false; const lock = () => { if (locked || !walking) return; if (PAD.on) { pause(false); return; } wantLock = true; try { const r = cv.requestPointerLock({ unadjustedMovement: true }); r?.catch?.(() => { try { cv.requestPointerLock()?.catch?.(() => pause(true)); } catch { pause(true); } }); } catch { try { cv.requestPointerLock(); } catch { pause(true); } } }, free = () => { if (document.pointerLockElement) document.exitPointerLock(); };
-const open = () => !$('prac').hidden || !$('menu').hidden || !$('mend').hidden || !$('pset').hidden || !$('help').hidden || !$('mp').hidden || !xm.hidden || !xi.hidden || !!CAS.el && !CAS.el.hidden || !!INV.el && !INV.el.hidden || !!SUG.el && !SUG.el.hidden;
+const open = () => !$('prac').hidden || !$('menu').hidden || !$('mend').hidden || !$('pset').hidden || !$('help').hidden || !$('mp').hidden || !xm.hidden || !xi.hidden || !!CAS.el && !CAS.el.hidden || !!INV.el && !INV.el.hidden || !!ATT.el && !ATT.el.hidden || !!SUG.el && !SUG.el.hidden;
 function pause(on) { pauseOn = on; $('pause').hidden = !on; if (on) { firing = false; adsOn = false; for (const k in keys) keys[k] = 0; } }
 document.addEventListener('pointerlockchange', () => { locked = document.pointerLockElement === cv; if (locked) { pause(false); } else { firing = false; adsOn = false; if (walking && !open() && !PAD.on) pause(true); } });
 document.addEventListener('pointerlockerror', () => { if (walking && !locked && !open() && !PAD.on) pause(true); });
@@ -79,6 +79,7 @@ const selO = () => W.objs.find(o => o.id === selId);
 addEventListener('keydown', e => {
   if (SUG.el && !SUG.el.hidden) { if (e.key === 'Escape') SUG.shut(); return; } if (e.target.tagName === 'INPUT') { if (e.key === 'Escape' || e.key === 'Enter') e.target.blur(); return; } const k = e.key.toLowerCase(), c = e.code, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); }; if (!booted) return;
   const np = /^Numpad(\d)$/.exec(c); if (np) { stop(); if (!e.repeat) { xgd(np[1]); } return; } if (c === 'NumpadEnter' && xge()) { stop(); return; } if (k === '\\' || k === '|') { stop(); if (!e.repeat) xf(); return; } if (!xi.hidden) { if (k === 'escape' || c === 'Tab') { stop(); xiX(); } return; } if (!xm.hidden) { if (k === 'escape' || c === 'Tab') { stop(); xm.querySelector('.x').onclick(); } return; }
+  if (ATT.el && !ATT.el.hidden) { if (k === 'escape') { stop(); if (!e.repeat) attShut(); } else e.stopImmediatePropagation(); return; }
   if (INV.el && !INV.el.hidden) { if (k === 'escape' || k === 'i') { stop(); if (!e.repeat) invShut(); } else { e.stopImmediatePropagation(); invKey(e); } return; }
   if (CAS.el && !CAS.el.hidden) { if (k === 'escape' || k === 'e' || c === 'Tab') { stop(); if (!e.repeat) casinoShut(); } return; }
   if (c === 'Tab') { stop(); if (e.repeat || fly || !$('mend').hidden) return; if (!$('menu').hidden || !$('pset').hidden) return; audio(); if (TB.on) return toast('Finish the battle first.'); if (walking) { if (match?.ph === 'wave') return toast('Finish this wave first.'); popOut(); free(); pause(false); } else { $('prac').hidden = true; dropIn(); if (walking) lock(); } return; }

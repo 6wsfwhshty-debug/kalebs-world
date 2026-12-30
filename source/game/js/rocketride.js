@@ -41,8 +41,8 @@ const rkCam = () => { const c = drv, D = jetDir(c.ay, clamp(c.ap, -1.15, 1.15)),
 // words that glow at the bottom of the launcher's sight while you hold R, in the sight's own color
 const rkText = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: dot.material.color.clone(), depthTest: false, depthWrite: false, transparent: true })); rkText.renderOrder = 3; rkText.visible = false;
 function rkSight() {
-  rkText.visible = RK.t > 0 && gun === 'rocket' && dot.visible; if (!rkText.visible) return; const m = rkText.material; if (!m.map) { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 1024; c.height = 144; g.font = '800 112px "Overpass","Avenir Next",Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = g.shadowColor = '#ffb01f'; g.shadowBlur = 18; g.fillText('Rocket Ride Ready', 512, 80, 984); m.map = new T.CanvasTexture(c); m.map.colorSpace = T.SRGBColorSpace; m.needsUpdate = true; vmG.add(rkText); }
-  const s = GUNS.rocket.sight, w = .1; rkText.position.set(s[0], s[1] - .0345, RET.rocket.z - .01); rkText.scale.set(w, w * 144 / 1024, 1); m.opacity = dot.material.opacity;
+  rkText.visible = RK.t > 0 && gun === 'rocket' && ads > .3; if (!rkText.visible) return; const m = rkText.material; if (!m.map) { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 1024; c.height = 144; g.font = '800 112px "Overpass","Avenir Next",Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = g.shadowColor = '#ffb01f'; g.shadowBlur = 18; g.fillText('Rocket Ride Ready', 512, 80, 984); m.map = new T.CanvasTexture(c); m.map.colorSpace = T.SRGBColorSpace; m.needsUpdate = true; vmG.add(rkText); }
+  const s = attOf('rocket').s, w = .1; rkText.position.set(s[0], s[1] - (attOf('rocket').re ? .034 : .05), AMT.rocket.s[2] - .01); rkText.scale.set(w, w * 144 / 1024, 1); m.opacity = smooth(.5, .95, ads);
 }
 function stepRk(dt) {
   for (const s of shots) if (s.rk) rkBeep(s.rk, s.t, s.p);

@@ -1,7 +1,8 @@
 {
- "version": "1.30.0",
+ "version": "1.31.0",
  "runtime": 1,
  "notes": [
+  "Gun attachments. Guns now start with no sights. Open Attachments from the pause menu or your inventory to buy sights, scopes, muzzle parts, lasers, lights, grips, finishes and charms. Buy a part once and use it on every gun it fits. Everyone can see what is on your guns.",
   "New setting: Press Q to aim, and again to stop. Turn it on in Settings if you don't want to hold right click.",
   "In multiplayer, everyone now has their own wanted stars and their own police. If you break the law, they only come for you. Everybody's stars show to the right of their score in the top left.",
   "New reloads for every gun. Magazines slide out and fresh ones go in, slides and bolts get pulled, rockets go in the front, and the shotgun takes one shell at a time, so you can shoot before it is full. All of it has new sounds, and friends can see and hear you reload.",
@@ -372,8 +373,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 43823,
-   "h": "4193babd5566d80243450abd9d5d7fdd485e53f62e30903f753e34fda2e9d42b"
+   "s": 43909,
+   "h": "1fb9dcf3a4dd175aca1540ba7a6aea765dbcaa6ea12a9e198516faddc37839b8"
   },
   {
    "p": "game/js/ai.js",
@@ -384,6 +385,11 @@
    "p": "game/js/app.js",
    "s": 18784,
    "h": "fbfdbb6b1a52e96316dcf0035956e80eab137b25ae79f68261c12031428a62ca"
+  },
+  {
+   "p": "game/js/attach.js",
+   "s": 34806,
+   "h": "fe1f697d1dfc1f9dceea83ac41c4dd82367174dba5f2175dbd8c1c0abc43dbce"
   },
   {
    "p": "game/js/battle.js",
@@ -417,8 +423,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 72895,
-   "h": "b4f97fcba0e3d5e10360b27bf5c74e1664b5fd12bce06b7e0965480b06fbe332"
+   "s": 70668,
+   "h": "aeb86a0d5fc26582ed12a09f63129b99b0fcef8bf73757d2240ac3b6fdefeebe"
   },
   {
    "p": "game/js/core.js",
@@ -427,13 +433,13 @@
   },
   {
    "p": "game/js/figures.js",
-   "s": 22888,
-   "h": "9ebf9e78610a9038de59ad521c7f7140c1cfa63e7d33d5041f01b12c0726f99a"
+   "s": 22928,
+   "h": "42e099e80bf015b0e8b8a91b1d82debc41145fef954c7aa9a35025ff5e598534"
   },
   {
    "p": "game/js/game.js",
-   "s": 104484,
-   "h": "ca56ac6901a6636eafc2b48bcf1d46133f8f5f820fd3b5eae47f16d1da8526aa"
+   "s": 104485,
+   "h": "487bd56af3cd4168c3f381f60b2a1c1fd9798d2b9aee73c4427476c607d81f25"
   },
   {
    "p": "game/js/hunger.js",
@@ -442,8 +448,8 @@
   },
   {
    "p": "game/js/inventory.js",
-   "s": 6998,
-   "h": "d5b8137847202dde2d0caccca189f85ee326ec6d8ec4a305a93fed42bddd97f9"
+   "s": 7150,
+   "h": "def2948ac207c45f8a2ec19e838f28b73b3b1792105958919238f792af864db3"
   },
   {
    "p": "game/js/jets.js",
@@ -457,13 +463,13 @@
   },
   {
    "p": "game/js/more.js",
-   "s": 34303,
-   "h": "02a9c9953a190f52f4528434dd42914f3f3907b0b839ae89a8c81ec1eef86cbf"
+   "s": 34316,
+   "h": "01770fd4ff3511fe23952ba7b6d48c60f421f3682535648dc143d781e62c0646"
   },
   {
    "p": "game/js/net.js",
-   "s": 45699,
-   "h": "25608ffbba5a5bf3d690b51302f65fb5db0ead17f4b12aa5ae0f18b975d68aee"
+   "s": 45864,
+   "h": "9d4e990b97aa27639ee497e30bee939ed2a69655dd0f8c949ea4aef42e84275c"
   },
   {
    "p": "game/js/oldfolk.js",
@@ -472,18 +478,18 @@
   },
   {
    "p": "game/js/pad.js",
-   "s": 12255,
-   "h": "5602b97408238af063bc0531fa81ac47e4c83f1cf6c38b7d55465e2872da7bfb"
+   "s": 12259,
+   "h": "ffa6d5cc2e6bf22039102e48f6e031f1afe43ad6b9d18ae4fc98308a8f332e04"
   },
   {
    "p": "game/js/pcgfx.js",
-   "s": 66450,
-   "h": "e269d4c9968e85973a55a03f668f5d34534eaa1fab31a340c05ff6a4bd465868"
+   "s": 66751,
+   "h": "3feaeda21cfc22210e1fca09a1c835ebb7b39fe1d735b9e08ab03700ed6125d8"
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 52628,
-   "h": "9ff58226f3eafb09401f229c7859472c20fd36ea84d8c1032e88793a4d84eaf9"
+   "s": 53070,
+   "h": "64a168128cab2ba091a03ff7926b20f8fc7fc60f69b519b4e6416613d7721629"
   },
   {
    "p": "game/js/pcrt.js",
@@ -587,8 +593,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 15414,
-   "h": "d39b819019ac2c74237eb06126fca4a758b33010a65b98ea2dfc07a52643c642"
+   "s": 15451,
+   "h": "a6235cbe4324bde9e31127b8c9c5fe3fdb74560d8070ff8a48ee067444fa4654"
   },
   {
    "p": "game/js/poker.js",
@@ -607,8 +613,8 @@
   },
   {
    "p": "game/js/rc.js",
-   "s": 12841,
-   "h": "400e4fb92612cf5857fb4db86f7be95778d137a250271ae98ba0f44fab74b21a"
+   "s": 12875,
+   "h": "4858a0d8c7aad292958924be928714a83fb2ad5af4bda37db5a2dc3f42a81bb2"
   },
   {
    "p": "game/js/rebuild.js",
@@ -617,8 +623,8 @@
   },
   {
    "p": "game/js/reload.js",
-   "s": 17521,
-   "h": "79d2ae5c65e4f3c9aee5061673665e8aec5cd7013a465fce5f85c5d1d7f298bb"
+   "s": 17561,
+   "h": "c0a346f9d4577e8e173b80cc0441d319adb1d1e97a2e7ea746d73a76f1871249"
   },
   {
    "p": "game/js/rides.js",
@@ -627,8 +633,8 @@
   },
   {
    "p": "game/js/rocketride.js",
-   "s": 7715,
-   "h": "f50f47c8936041dfd56f9089a1f6a1980aff6469931fd64c3850385b78da9c45"
+   "s": 7743,
+   "h": "a035003b442d0e93abcb492d6abed6ed42643bc4ae2fa9e15d45b01383cab40a"
   },
   {
    "p": "game/js/sound.js",
@@ -637,8 +643,8 @@
   },
   {
    "p": "game/js/style.js",
-   "s": 9279,
-   "h": "784f8bd13bdc010b8262f2e39536917642e2a2cecda87ab6e70f9e6d290e28fb"
+   "s": 9296,
+   "h": "5fd2944afba52093dcd8203f79598673a8f1c6beebc17dc94b2f41bcff9cc3cb"
   },
   {
    "p": "game/js/suggest.js",
