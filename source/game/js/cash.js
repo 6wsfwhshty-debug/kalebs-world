@@ -7,9 +7,8 @@ function drawCash() { const e = CASH.el ??= document.getElementById('cash'); if 
 function earn(c, why) {
   c = Math.round(c); if (!(c > 0)) return; CASH.v = Math.min(CASHMAX, CASH.v + c); try { localStorage.setItem('gw:cash', String(CASH.v)); } catch { } drawCash(); const e = CASH.el, b = document.createElement('i'); b.textContent = `+${usd(c)} ${why}`; e.append(b); while (e.querySelectorAll('i').length > 4) e.querySelector('i').remove(); setTimeout(() => b.remove(), 2400); blip(1320, .07, .05, 1760);
 }
-const PAY = { civ: 50, npc: 500, win: 10000, player: 5000 };
-const cashKill = b => { if (!STY.q && !b.T_ && !b.boss) earn(KIND[b.kind]?.pay ?? PAY.npc, KIND[b.kind]?.nm ?? 'Soldier'); };
+const PAY = { win: 10000 }; // money comes from quests (quests.js), battles and the casino. Taking people down pays nothing
 
 // ---------- people on the pavements can be hit
 function folkOn(O, D, max) { let best = null; if (match?.ph === 'wave' || match?.ph === 'over') return null; for (const f of folk) { if (!f.on || f.rag || f.hit > 0 || Math.hypot(f.x - O.x, f.z - O.z) > 260) continue; const h = hitBot(f, O, D, best ? best.t : max); if (h) best = { t: h.t, f, p: O.clone().addScaledVector(D, h.t) }; } return best; }
-function killFolk(f, push, p) { if (!f.on || f.rag || f.hit > 0) return; ragStart(f, push); f.hit = 7; if (!f.rag) { f.on = false; f.hit = 0; } scare = 8; if (p) puff(p, 3, 0xb9b0a4, 1, .12, .5, .4); earn(PAY.civ, 'Civilian'); crime(15); }
+function killFolk(f, push, p) { if (!f.on || f.rag || f.hit > 0) return; ragStart(f, push); f.hit = 7; if (!f.rag) { f.on = false; f.hit = 0; } scare = 8; if (p) puff(p, 3, 0xb9b0a4, 1, .12, .5, .4); crime(15); }
