@@ -19,6 +19,7 @@ function meleeHit() {
   const h = trail(O, D, M.reach); if (h.glass.length) return shatter(h.glass[0], O, D); if (!h.k) return; strike(h, D, true); if (h.k === 'car') crime(1); if (h.k === 'park' && h.c.cop) crime(1.5); if (h.k !== 'sea') thud(h.p);
 }
 function stepMelee(dt) {
+  if (XT.parry) pryShots();
   ML.t += dt; if (!ML.did && ML.t >= MEL[ML.k].hit) { ML.did = true; if (canMelee()) meleeHit(); } if (gun || !walking) return; if (firing && !ML.held && !(lift?.in && panHov !== null)) { ML.held = true; meleeGo(); } if (!firing) ML.held = false;
 }
 // ---------- what you see. Each row: time, then moves and turns
@@ -36,3 +37,35 @@ function drawFists(dt) {
 }
 // how far into the swing a figure is, 0 to 1 and back
 const mlSwing = b => b.ml < .45 ? Math.sin(Math.PI * Math.pow(clamp(b.ml / .45, 0, 1), .6)) : 0;
+// ---------- sending things back: a swing that meets a rocket, a grenade or a bullet returns it to where you look
+const PRY = { fz: 0, t: -1e4, el: null, by: new Map(), buf: null, d: null }, pryOn = () => !!XT.parry && walking && ML.t < .3 && canMelee();
+const pryLoad = async u => { try { audio(); const b = Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0)); PRY.buf = await AC.decodeAudioData(b.buffer); return true; } catch { PRY.buf = null; return false; } };
+try { PRY.d = localStorage.getItem('gw:psnd'); } catch { }
+// your own sound for it, kept on this computer
+function pryPick(done) {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = 'audio/*'; i.onchange = () => { const f = i.files[0]; if (!f) return; if (f.size > 1e6) return toast('That sound is too big. Pick one under 1 MB.'); const r = new FileReader(); r.onload = async () => { if (!await pryLoad(r.result)) { if (PRY.d) pryLoad(PRY.d); return toast('That file is not a sound this game can play.'); } PRY.d = r.result; try { localStorage.setItem('gw:psnd', r.result); } catch { toast('It works now, but there was no room to save it.'); } prySound(); done(); }; r.readAsDataURL(f); }; i.click();
+}
+function pryDrop() { PRY.d = PRY.buf = null; try { localStorage.removeItem('gw:psnd'); } catch { } prySound(); }
+function prySound() { if (PRY.d && !PRY.buf) pryLoad(PRY.d); if (PRY.buf) { SND.b.parryU = [PRY.buf]; play('parryU', { vol: .95, wet: .1, vary: 0 }); } else play('parry', { vol: .95, wet: .2 }); }
+function pryFx(p) {
+  chunk(p, 12, 0xffe08a, 7, .045); puff(p, 3, 0xfff2c0, 1, .5, .5, .16, 1); const n = performance.now(); if (n - PRY.t < 140) return; prySound(); shake = Math.max(shake, .4); sty('Parry', 100, '#8fe8ff'); if (n - PRY.t > 450) { if (!window.NET?.on) PRY.fz = .09; if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { const e = PRY.el ??= (() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none'; document.body.append(d); return d; })(); e.animate([{ opacity: .42 }, { opacity: 0 }], { duration: 160, easing: 'ease-out' }); } } PRY.t = n;
+}
+function pryShots() {
+  if (!pryOn()) return; const E = cam.position.clone(), D = new T.Vector3(); cam.getWorldDirection(D); const fl = Math.hypot(D.x, D.z) || 1e-4;
+  for (const s of [...shots]) {
+    if (s.rk || s.k === 'x' || s.pn === ML.n) continue; const R = s.p.clone().sub(E), d = R.length(), sp = s.v.length(), fr = Math.hypot(R.x, R.z), face_ = (R.x * D.x + R.z * D.z) / (fl * (fr || 1e-4)), t = sp > 1 ? -R.dot(s.v) / (sp * sp) : -1; if (!(d < 3.6 || t > 0 && t < .11 && R.clone().addScaledVector(s.v, t).length() < 2.2) || face_ < .25 && fr > .9) continue;
+    const i = shots.indexOf(s); if (i < 0) continue; shots.splice(i, 1); window.NET?.shotGone(s); const M = E.clone().addScaledVector(D, .9), h = trail(E, D, 400), v = h.p.clone().sub(M); if (h.t < 1.2 || v.dot(D) <= 0) v.copy(D); v.normalize().multiplyScalar(s.k === 'c' ? 32 : clamp(sp * 1.5, 75, 200));
+    if (s.k === 'c') shots.push({ k: 'c', p: M, v, t: 8, pn: ML.n }); else { shots.push({ k: s.k === 'n' ? 'n' : 'r', par: 1, pn: ML.n, p: M, v, t: 8, r: Math.max(s.r || 0, 4.05), jm: 1, o: { dmg: Math.max(s.o?.dmg || 0, 2), red: 1, safe: 1 } }); window.NET?.shot('r', M, v); } pryFx(M);
+  }
+}
+// a bullet that would have hit you. True means it did not
+function pryHit(q, dmg) {
+  if (!pryOn()) return false; const E = cam.position.clone(), D = new T.Vector3(); cam.getWorldDirection(D); let to = null; if (q) { to = new T.Vector3(q.x, (q.y ?? me.y) + (q.boss ? 1.6 : 1.2), q.z).sub(E).normalize(); if (to.x * D.x + to.z * D.z < .15 * Math.hypot(to.x, to.z) * Math.hypot(D.x, D.z)) return false; }
+  const n = performance.now(), k = q || PRY; if (n - (PRY.by.get(k) || -1e4) < 70) return true; if (PRY.by.size > 60) PRY.by.clear(); PRY.by.set(k, n); let d = D, h = trail(E, D, 400); if (to && h.k !== 'bot' && h.k !== 'peer') { const g = trail(E, to, 400); if (g.k === 'bot' || g.k === 'peer') { h = g; d = to; } }
+  const M = E.clone().addScaledVector(d, .9), P = clamp(dmg * 5, 50, 150); streak(M, h.p, 2); window.NET?.tracer(M, h.p, 'rifle', 0); h.glass.slice(0, 3).forEach(g => shatter(g, E, d)); if (h.k === 'peer') NET.hit(h.b, P, 'body', h.p); else if (h.k === 'bot') hitTarget(h.b, P, 'body', h.p); else strike(h, d, true); pryFx(M); return true;
+}
+// a friend's rocket can go off on their computer before your swing gets there. If you were swinging at it, it still counts
+function pryBlast(q) {
+  if (!pryOn()) return false; const E = cam.position.clone(), D = new T.Vector3(), R = q.clone().sub(E); cam.getWorldDirection(D); const fr = Math.hypot(R.x, R.z); if (R.length() > 4.5 || fr > .9 && (R.x * D.x + R.z * D.z) / (fr * (Math.hypot(D.x, D.z) || 1e-4)) < .1) return false;
+  const M = E.clone().addScaledVector(D, .9), v = D.clone().multiplyScalar(80); shots.push({ k: 'r', par: 1, pn: ML.n, p: M, v, t: 8, r: 4.05, jm: 1, o: { dmg: 2, red: 1, safe: 1 } }); window.NET?.shot('r', M, v); pryFx(M); return true;
+}
