@@ -1,11 +1,13 @@
 {
- "version": "1.33.0",
+ "version": "1.33.1",
  "runtime": 1,
  "notes": [
+  "Fixed other players' rockets. They used to shoot off far too fast to see. Now they fly the same on everyone's screen, and homing missiles turn on everyone's screen too.",
+  "Melee is on F now.",
   "Quests. People with a yellow mark over their head have a job for you. Deliveries, taxi rides, races, lost boxes, soldiers and even a tank. The harder it is, the more they pay. Taking people down doesn't pay anymore.",
   "Drifting. Hold Space while you turn a car, or A on a controller. The tires smoke, leave marks on the road, and you score drift points.",
   "Gun shop. Attachments moved out of the pause menu and into a gun shop you can walk into. Open your inventory to see which way the closest one is, or place one from Build, under City. Guns, melee weapons and ammo will be sold there later.",
-  "Melee. Press V, click the mouse wheel, or click the right stick to hit with your gun. Press your weapon's number again to put it away and fight with your fists. Hits from behind do double damage.",
+  "Melee. Press F, click the mouse wheel, or click the right stick to hit with your gun. Press your weapon's number again to put it away and fight with your fists. Hits from behind do double damage.",
   "Gun attachments. Guns now start with no sights. Open Attachments from the pause menu or your inventory to buy sights, scopes, muzzle parts, lasers, lights, grips, finishes and charms. Buy a part once and use it on every gun it fits. Everyone can see what is on your guns.",
   "New setting: Press Q to aim, and again to stop. Turn it on in Settings if you don't want to hold right click.",
   "In multiplayer, everyone now has their own wanted stars and their own police. If you break the law, they only come for you. Everybody's stars show to the right of their score in the top left.",
@@ -378,7 +380,7 @@
   {
    "p": "game/index.html",
    "s": 44099,
-   "h": "0d9135611cb7d74acec14915234f0f14f439a46580dbfd778547b574b85a5824"
+   "h": "4daa3fb61f9cb19885ec4d7c330932ef4ab786c3bd1525e750d1a5ea4148f9ab"
   },
   {
    "p": "game/js/ai.js",
@@ -427,8 +429,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 70985,
-   "h": "171b589ce89c20878f16937a71a260aa235d0d967350a93337519fed7ae86fef"
+   "s": 71120,
+   "h": "a6af67d2ca10978a8a58688c16b6611bf10351d4706f9414633f35a54f908e29"
   },
   {
    "p": "game/js/core.js",
@@ -453,7 +455,7 @@
   {
    "p": "game/js/hunger.js",
    "s": 12536,
-   "h": "45232cca3df13180214bffe8e45eedb290b566704cb85022b1ec5d4dee30e9b9"
+   "h": "58591892444bca6ec71797001a86abb1c87e575f220f1ccb907cbc78697f8039"
   },
   {
    "p": "game/js/inventory.js",
@@ -462,8 +464,8 @@
   },
   {
    "p": "game/js/jets.js",
-   "s": 27923,
-   "h": "9120187b55d0f6f9de65b92fad6f311707aff9c365d3b41daeac64c2e13cb8be"
+   "s": 28004,
+   "h": "0c7697c9189105029f0b83334021bb04a958bee19ca565fcae88c5b0954ad88f"
   },
   {
    "p": "game/js/match.js",
@@ -482,8 +484,8 @@
   },
   {
    "p": "game/js/net.js",
-   "s": 46416,
-   "h": "88896df34b8045fc7845ceca78cbb01bbcb64fd42c2bfb4d4d0420397cbad62f"
+   "s": 46829,
+   "h": "d1df32f723e87f01ae8c6448c438c6b02835f38b3476c7df66b263c30996fa0f"
   },
   {
    "p": "game/js/oldfolk.js",
@@ -502,8 +504,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 55873,
-   "h": "89f4a501e7321c8515caf354f3629c78d38e7dc5870a9b55e2499999345e71b0"
+   "s": 56069,
+   "h": "09e92278b99725972c687f4c1cf3a6be8b4e3b051cb0da7fbb0b1819fca53a0c"
   },
   {
    "p": "game/js/pcrt.js",

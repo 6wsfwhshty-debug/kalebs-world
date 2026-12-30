@@ -92,7 +92,7 @@ addEventListener('keydown', e => {
   if (walking) {
     if (pauseOn) { if (c === 'Space' || c === 'Enter') { stop(); lock(); } return; }
     if (c === 'Space') { e.preventDefault(); keys[' '] = 1; if (!drv) wantJump = true; e.stopImmediatePropagation(); return; }
-    if (k === 'v' && match?.ph === 'build') { stop(); return fixCity(); } if (k === 'v') { stop(); if (!e.repeat) meleeGo(); return; } if (c === 'Enter' && match?.ph === 'build') { stop(); return startWave(); } if (k === 'q' || k === 'f') { stop(); if (e.repeat) return; if (k === 'q' && +set.qa) { if (gun && !drv && !fly && !me.sw && !me.pan && !me.dead && !me.ch) { audio(); toggleAim(); } } else if (k === (+set.qa ? 'f' : 'q')) eatSauce(); return; }
+    if (k === 'v' && match?.ph === 'build') { stop(); return fixCity(); } if (k === 'f') { stop(); if (!e.repeat) meleeGo(); return; } if (c === 'Enter' && match?.ph === 'build') { stop(); return startWave(); } if (k === 'q' || k === 'v') { stop(); if (e.repeat) return; if (k === 'q' && +set.qa) { if (gun && !drv && !fly && !me.sw && !me.pan && !me.dead && !me.ch) { audio(); toggleAim(); } } else if (k === (+set.qa ? 'v' : 'q')) eatSauce(); return; }
     if (!$('lift').hidden) { const m = { ArrowUp: 1, ArrowDown: -1, Home: 'roof', End: 'lobby' }[c]; if (m !== undefined) { stop(); audio(); return ride(m); } }
     if (k === 'i' && !e.repeat && !fly && !me.dead) { stop(); return invOpen(); }
     if (k === 'g' && !e.repeat && !drv) { stop(); const was = gun; if (gun !== 'nade') { setGun('nade'); X.back = was; } return; } if (e.ctrlKey) e.preventDefault(); return;
