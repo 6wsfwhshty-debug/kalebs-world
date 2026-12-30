@@ -1,7 +1,9 @@
 {
- "version": "1.31.0",
+ "version": "1.32.0",
  "runtime": 1,
  "notes": [
+  "Gun shop. Attachments moved out of the pause menu and into a gun shop you can walk into. Open your inventory to see which way the closest one is, or place one from Build, under City. Guns, melee weapons and ammo will be sold there later.",
+  "Melee. Press V, click the mouse wheel, or click the right stick to hit with your gun. Press your weapon's number again to put it away and fight with your fists. Hits from behind do double damage.",
   "Gun attachments. Guns now start with no sights. Open Attachments from the pause menu or your inventory to buy sights, scopes, muzzle parts, lasers, lights, grips, finishes and charms. Buy a part once and use it on every gun it fits. Everyone can see what is on your guns.",
   "New setting: Press Q to aim, and again to stop. Turn it on in Settings if you don't want to hold right click.",
   "In multiplayer, everyone now has their own wanted stars and their own police. If you break the law, they only come for you. Everybody's stars show to the right of their score in the top left.",
@@ -373,8 +375,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 43909,
-   "h": "1fb9dcf3a4dd175aca1540ba7a6aea765dbcaa6ea12a9e198516faddc37839b8"
+   "s": 44012,
+   "h": "32c7ac733c2b1b82f819bab0d67be4a090da1702541df2d48f5aebaeae94095f"
   },
   {
    "p": "game/js/ai.js",
@@ -388,13 +390,13 @@
   },
   {
    "p": "game/js/attach.js",
-   "s": 34806,
-   "h": "fe1f697d1dfc1f9dceea83ac41c4dd82367174dba5f2175dbd8c1c0abc43dbce"
+   "s": 35956,
+   "h": "5cfe302ed3d9c332601f1ea35a933f7361b202905ee389201c97a23e6ce42412"
   },
   {
    "p": "game/js/battle.js",
-   "s": 15474,
-   "h": "9636ccc8304fa0e507d23b401ab3cc1fd2a6a78a30a5efe5ddaefa6261b7c01f"
+   "s": 15565,
+   "h": "10c85ae8c7e2ec20b0555ea42f28a25fb85995df11fd94f556c497525db92862"
   },
   {
    "p": "game/js/boss.js",
@@ -423,8 +425,8 @@
   },
   {
    "p": "game/js/combat.js",
-   "s": 70668,
-   "h": "aeb86a0d5fc26582ed12a09f63129b99b0fcef8bf73757d2240ac3b6fdefeebe"
+   "s": 70932,
+   "h": "1908190658147cb595943c37e39a5c331abce556622b78a2720ad78c965e17fc"
   },
   {
    "p": "game/js/core.js",
@@ -433,13 +435,18 @@
   },
   {
    "p": "game/js/figures.js",
-   "s": 22928,
-   "h": "42e099e80bf015b0e8b8a91b1d82debc41145fef954c7aa9a35025ff5e598534"
+   "s": 23237,
+   "h": "1d4175ac43f6cefc9c9460965e473ab277d86c3089e4aa6e423cd4a2fb01464b"
   },
   {
    "p": "game/js/game.js",
-   "s": 104485,
-   "h": "487bd56af3cd4168c3f381f60b2a1c1fd9798d2b9aee73c4427476c607d81f25"
+   "s": 104916,
+   "h": "3cabc3737f47b13b24c190bcac91f79fc2c396a5f5d79bcfc69a0534da3028fc"
+  },
+  {
+   "p": "game/js/gunshop.js",
+   "s": 11169,
+   "h": "054b82a092dd4049b09e9a9522ccc4f32ff7f528e859611cc450f3ed475c2114"
   },
   {
    "p": "game/js/hunger.js",
@@ -448,8 +455,8 @@
   },
   {
    "p": "game/js/inventory.js",
-   "s": 7150,
-   "h": "def2948ac207c45f8a2ec19e838f28b73b3b1792105958919238f792af864db3"
+   "s": 7135,
+   "h": "d5c926f8afb4016dde64dc782081fcca5d2e608cee1da6864a8a81a4b8d327e3"
   },
   {
    "p": "game/js/jets.js",
@@ -462,14 +469,19 @@
    "h": "ee42f61189b578f8d869b0b5d0a3a10f5bc6e69ba57ff88ee718fd5c855e57fa"
   },
   {
+   "p": "game/js/melee.js",
+   "s": 6916,
+   "h": "8a9107e7166f898e93650708b108c1f5ce09775a37fd012edc074d9194e902d4"
+  },
+  {
    "p": "game/js/more.js",
-   "s": 34316,
-   "h": "01770fd4ff3511fe23952ba7b6d48c60f421f3682535648dc143d781e62c0646"
+   "s": 34348,
+   "h": "43d34db55c6f01fb936b83a46b2e30611fb489271da09755c85ac568d9f56b82"
   },
   {
    "p": "game/js/net.js",
-   "s": 45864,
-   "h": "9d4e990b97aa27639ee497e30bee939ed2a69655dd0f8c949ea4aef42e84275c"
+   "s": 46160,
+   "h": "83e2f761376b2cdb8abebb35b45d14841d323f4c1992832d10495dc7e16d28aa"
   },
   {
    "p": "game/js/oldfolk.js",
@@ -478,8 +490,8 @@
   },
   {
    "p": "game/js/pad.js",
-   "s": 12259,
-   "h": "ffa6d5cc2e6bf22039102e48f6e031f1afe43ad6b9d18ae4fc98308a8f332e04"
+   "s": 12294,
+   "h": "441770fa6f573f05cf1f7934c30cda446d2b92e6f13f597d18aa7796e557205d"
   },
   {
    "p": "game/js/pcgfx.js",
@@ -488,8 +500,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 53070,
-   "h": "64a168128cab2ba091a03ff7926b20f8fc7fc60f69b519b4e6416613d7721629"
+   "s": 53637,
+   "h": "80608aeccd8a0fe4a72550f5e112729a538f39dafc9a52fbd2beac8d16eb9d5b"
   },
   {
    "p": "game/js/pcrt.js",
@@ -588,13 +600,13 @@
   },
   {
    "p": "game/js/pieces.js",
-   "s": 99633,
-   "h": "1942a17305004aafc66e383b2af9dc24350f4690ec1221ce2e7feb9b039cfb97"
+   "s": 99944,
+   "h": "332fa0029727e9be7a67c427a2d12302edddc821c7582638c177f1f63a33ffee"
   },
   {
    "p": "game/js/play.js",
-   "s": 15451,
-   "h": "a6235cbe4324bde9e31127b8c9c5fe3fdb74560d8070ff8a48ee067444fa4654"
+   "s": 15608,
+   "h": "29e26f81b9956720e2c6c460b432a68d6fcba66b47d2519704a1784872345839"
   },
   {
    "p": "game/js/poker.js",
@@ -638,8 +650,8 @@
   },
   {
    "p": "game/js/sound.js",
-   "s": 30340,
-   "h": "fc16975f56e036babc533e1d06f355648694235dc21c5728c4c24dde16b5f860"
+   "s": 31551,
+   "h": "0fb2023777f9de560dc5e289bb06104d83510fe7faf96aafe9ae3decb1971c05"
   },
   {
    "p": "game/js/style.js",
