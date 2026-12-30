@@ -1,7 +1,8 @@
 {
- "version": "1.33.2",
+ "version": "1.34.0",
  "runtime": 1,
  "notes": [
+  "Jobs. Work as a shop keeper, cook, mechanic, gas station attendant, office worker or truck driver. Look for the blue briefcase signs, or open Jobs from the pause menu to be shown the way. Keep working a job to get promoted and earn more.",
   "When something you sent through the suggestion box gets added to the game, you get a message.",
   "Fixed other players' rockets. They used to shoot off far too fast to see. Now they fly the same on everyone's screen, and homing missiles turn on everyone's screen too.",
   "Melee is on F now.",
@@ -380,8 +381,8 @@
   },
   {
    "p": "game/index.html",
-   "s": 44099,
-   "h": "4daa3fb61f9cb19885ec4d7c330932ef4ab786c3bd1525e750d1a5ea4148f9ab"
+   "s": 44177,
+   "h": "560b367c429a8b952d9721f5db3f17c931b1b48f23f81b67f989b582cc2ebc27"
   },
   {
    "p": "game/js/ai.js",
@@ -469,19 +470,24 @@
    "h": "0c7697c9189105029f0b83334021bb04a958bee19ca565fcae88c5b0954ad88f"
   },
   {
+   "p": "game/js/jobs.js",
+   "s": 37640,
+   "h": "a5df213e48949892cb5b3ef175a3292a4517a97c4403a0b139e57a52ba11a94a"
+  },
+  {
    "p": "game/js/match.js",
-   "s": 19417,
-   "h": "0afa8e538d4549878251703eecf4b3b811b5dd69f53d40b14fb270cc37d4bddd"
+   "s": 19435,
+   "h": "38ed71a49ab5b3c6454a115ae2f7aca567cc27dda9972f99224ba90e3f86f9cf"
   },
   {
    "p": "game/js/melee.js",
-   "s": 12016,
-   "h": "5eea5b61d0fcead15490fe9bcbb3370950200a3286e9ea9e75d180e05b271358"
+   "s": 12036,
+   "h": "77f9e93a23e56b8a85bffb7ee640205929b13dd19381e235cf3ba07e1c3d707d"
   },
   {
    "p": "game/js/more.js",
-   "s": 34374,
-   "h": "49b66937804f9cc591794755c1e0cc70a34f43fb1cc2976a01dbf9ad9c341a2c"
+   "s": 34388,
+   "h": "b88d05920e4d390758fe172cfec71fa656bfd420bbb617c2fb2de42791b1fd0c"
   },
   {
    "p": "game/js/net.js",
@@ -505,8 +511,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 56458,
-   "h": "62fb6f0c2d6af3cdac2138a7896f78568440168e164396a211dc89a725d571a7"
+   "s": 56992,
+   "h": "a45edd8d510bafd42da606c3f042556f782b70dc96c1a6b88736b4d049d09522"
   },
   {
    "p": "game/js/pcrt.js",
@@ -610,8 +616,8 @@
   },
   {
    "p": "game/js/play.js",
-   "s": 15841,
-   "h": "9f937daf9ad09a76f35e7a545d189c09d77dd1c23cd204207c2d08b920425cde"
+   "s": 16054,
+   "h": "36340cdc0cdf1019d36f8fccc68553ac8dbd83aebee9b75cd12a3873aa18d15e"
   },
   {
    "p": "game/js/poker.js",
@@ -625,8 +631,8 @@
   },
   {
    "p": "game/js/quests.js",
-   "s": 24526,
-   "h": "9fdb2a687107574fe626a37562ab5f43908b0727b03c310be7a8f9fb96a8a970"
+   "s": 24805,
+   "h": "1cbc90a7de19508c4658746fefda3e53daaa36c0c178cf030f28370941a42cef"
   },
   {
    "p": "game/js/rap.js",

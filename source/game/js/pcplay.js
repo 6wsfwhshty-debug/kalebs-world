@@ -11,7 +11,7 @@ X.say = s => { let t = say0(s); if (PAD.on) for (const [a, b] of PSAY) t = t.rep
 
 // ---------- mouse capture while you are on foot, driving or flying
 let locked = false, wantLock = false, pauseOn = false; const lock = () => { if (locked || !walking) return; if (PAD.on) { pause(false); return; } wantLock = true; try { const r = cv.requestPointerLock({ unadjustedMovement: true }); r?.catch?.(() => { try { cv.requestPointerLock()?.catch?.(() => pause(true)); } catch { pause(true); } }); } catch { try { cv.requestPointerLock(); } catch { pause(true); } } }, free = () => { if (document.pointerLockElement) document.exitPointerLock(); };
-const open = () => !$('prac').hidden || !$('menu').hidden || !$('mend').hidden || !$('pset').hidden || !$('help').hidden || !$('mp').hidden || !xm.hidden || !xi.hidden || !!CAS.el && !CAS.el.hidden || !!INV.el && !INV.el.hidden || !!ATT.el && !ATT.el.hidden || !!QS.el && !QS.el.hidden || !!SUG.el && !SUG.el.hidden;
+const open = () => !$('prac').hidden || !$('menu').hidden || !$('mend').hidden || !$('pset').hidden || !$('help').hidden || !$('mp').hidden || !xm.hidden || !xi.hidden || !!CAS.el && !CAS.el.hidden || !!INV.el && !INV.el.hidden || !!ATT.el && !ATT.el.hidden || !!QS.el && !QS.el.hidden || !!JB.el && (!JB.el.hidden || !JB.me.hidden) || !!SUG.el && !SUG.el.hidden;
 function pause(on) { pauseOn = on; $('pause').hidden = !on; if (on) { firing = false; adsOn = false; for (const k in keys) keys[k] = 0; } }
 document.addEventListener('pointerlockchange', () => { locked = document.pointerLockElement === cv; if (locked) { pause(false); } else { firing = false; adsOn = false; if (walking && !open() && !PAD.on) pause(true); } });
 document.addEventListener('pointerlockerror', () => { if (walking && !locked && !open() && !PAD.on) pause(true); });
@@ -79,6 +79,8 @@ const selO = () => W.objs.find(o => o.id === selId);
 addEventListener('keydown', e => {
   if (SUG.el && !SUG.el.hidden) { if (e.key === 'Escape') SUG.shut(); return; } if (e.target.tagName === 'INPUT') { if (e.key === 'Escape' || e.key === 'Enter') e.target.blur(); return; } const k = e.key.toLowerCase(), c = e.code, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); }; if (!booted) return;
   const np = /^Numpad(\d)$/.exec(c); if (np) { stop(); if (!e.repeat) { xgd(np[1]); } return; } if (c === 'NumpadEnter' && xge()) { stop(); return; } if (k === '\\' || k === '|') { stop(); if (!e.repeat) xf(); return; } if (!xi.hidden) { if (k === 'escape' || c === 'Tab') { stop(); xiX(); } return; } if (!xm.hidden) { if (k === 'arrowleft' || k === 'arrowright') { const b = xm.querySelector(k === 'arrowleft' ? '.pl_' : '.pr_'); if (b) { stop(); b.click(); return; } } if (k === 'escape' || c === 'Tab') { stop(); xm.querySelector('.x').onclick(); } return; }
+  if (JB.el && !JB.el.hidden) { e.stopImmediatePropagation(); jobKey(e); return; }
+  if (JB.me && !JB.me.hidden) { if (k === 'escape' || c === 'Tab') { stop(); if (!e.repeat) jobsShut(true); } return; }
   if (QS.el && !QS.el.hidden) { if (k === 'escape' || k === 'e' || c === 'Tab') { stop(); if (!e.repeat) questShut(); } return; }
   if (ATT.el && !ATT.el.hidden) { if (k === 'escape' || k === 'e' || c === 'Tab') { stop(); if (!e.repeat) attShut(); } else e.stopImmediatePropagation(); return; }
   if (INV.el && !INV.el.hidden) { if (k === 'escape' || k === 'i') { stop(); if (!e.repeat) invShut(); } else { e.stopImmediatePropagation(); invKey(e); } return; }
@@ -103,7 +105,7 @@ addEventListener('keydown', e => {
   if (c === 'Delete' || c === 'Backspace') { stop(); if (selId) $('bDel').onclick(); return; } if (k === 'r') { stop(); const d = (e.shiftKey ? -1 : 1) * Math.PI / 12; if (selId) { const o = selO(); if (o) change({ r: o.r + d }, 1); } else if (piece) { X.turn = (X.turn ?? gr) + d; ghostK = ''; } return; }
   if (k === 'c' && selId) { stop(); return pick(selO()); } if (k === 'enter' && match?.ph === 'build') { stop(); startWave(); return lock(); } if (k === 'v' && match?.ph === 'build') { stop(); return fixCity(); } if (k === 'x' && selId) { stop(); return $('bEdit').onclick(); } if (k === '+' || k === '=') zoomTo(.8); if (k === '-') zoomTo(1.25); if (k === 'm') { stop(); $('menuB').onclick(); }
 }, true);
-addEventListener('keyup', e => { if (e.code === 'Space') keys[' '] = 0; }, true);
+addEventListener('keyup', e => { if (JB.el && !JB.el.hidden) jobKey(e, true); if (e.code === 'Space') keys[' '] = 0; }, true);
 const full = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => navigator.keyboard?.lock?.(['Escape'])).catch(() => toast('Full screen is not available here.')); } catch { toast('Full screen is not available here.'); } };
 const weather = () => { set.wx = (X.weather + 1) % 3; keep(); X.setWeather(set.wx); toast(X.WE[set.wx]); };
 
