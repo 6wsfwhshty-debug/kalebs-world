@@ -1,7 +1,8 @@
 {
- "version": "1.33.1",
+ "version": "1.33.2",
  "runtime": 1,
  "notes": [
+  "When something you sent through the suggestion box gets added to the game, you get a message.",
   "Fixed other players' rockets. They used to shoot off far too fast to see. Now they fly the same on everyone's screen, and homing missiles turn on everyone's screen too.",
   "Melee is on F now.",
   "Quests. People with a yellow mark over their head have a job for you. Deliveries, taxi rides, races, lost boxes, soldiers and even a tank. The harder it is, the more they pay. Taking people down doesn't pay anymore.",
@@ -39,8 +40,8 @@
  "files": [
   {
    "p": "box.js",
-   "s": 8202,
-   "h": "a9f0cb1514485e104b1557d1a701f65d12382b43b9a44f0e2d46594cdfa772d3"
+   "s": 11149,
+   "h": "df3b2d2e7a4d9881f76d70614e37c176b654978c7cd73d01d157ac7cf53bce4d"
   },
   {
    "p": "game/art/CREDITS.txt",
@@ -504,8 +505,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 56069,
-   "h": "09e92278b99725972c687f4c1cf3a6be8b4e3b051cb0da7fbb0b1819fca53a0c"
+   "s": 56458,
+   "h": "62fb6f0c2d6af3cdac2138a7896f78568440168e164396a211dc89a725d571a7"
   },
   {
    "p": "game/js/pcrt.js",
@@ -669,8 +670,8 @@
   },
   {
    "p": "game/js/suggest.js",
-   "s": 4798,
-   "h": "5fe306fa19c6880b0eac55ca30a5250c1d3bd4475a576bb740528850935c0a39"
+   "s": 6267,
+   "h": "ef765fa4d4c8e133d696f18c4e83c51c59c1baca8e4bb00748fc9af0b29429bb"
   },
   {
    "p": "game/js/tank.js",
@@ -699,8 +700,8 @@
   },
   {
    "p": "main.js",
-   "s": 5496,
-   "h": "829da259734ab776b0ab1dc0ad35bf68fa25a0bbb9fe4e3f0d20c19bf64e5f8e"
+   "s": 5671,
+   "h": "2259afaba5deb5dffa3d071aba508158817a9ebf0368422dda3f97fb3c319a33"
   },
   {
    "p": "meet.js",
@@ -709,8 +710,8 @@
   },
   {
    "p": "preload.js",
-   "s": 1061,
-   "h": "e84a90feb404f2dae2d2b4eb76440cff3de57cc41927fa36a928e599252e894d"
+   "s": 1135,
+   "h": "37062c2ed7976cecba92104ec54141e5a8607a04486a6b4fc883668fa0b0b2b6"
   }
  ]
 }
