@@ -1,0 +1,7 @@
+{
+  "name": "kalebs-world-relay",
+  "private": true,
+  "description": "Passes Kaleb's World online games between players so nobody sees anyone's internet address.",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

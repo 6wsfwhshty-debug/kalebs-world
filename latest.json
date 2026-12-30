@@ -1,7 +1,8 @@
 {
- "version": "1.34.0",
+ "version": "1.34.1",
  "runtime": 1,
  "notes": [
+  "Your PC's home address stays hidden on the Multiplayer screen unless you choose to show it.",
   "Jobs. Work as a shop keeper, cook, mechanic, gas station attendant, office worker or truck driver. Look for the blue briefcase signs, or open Jobs from the pause menu to be shown the way. Keep working a job to get promoted and earn more.",
   "When something you sent through the suggestion box gets added to the game, you get a message.",
   "Fixed other players' rockets. They used to shoot off far too fast to see. Now they fly the same on everyone's screen, and homing missiles turn on everyone's screen too.",
@@ -391,8 +392,8 @@
   },
   {
    "p": "game/js/app.js",
-   "s": 18784,
-   "h": "fbfdbb6b1a52e96316dcf0035956e80eab137b25ae79f68261c12031428a62ca"
+   "s": 22401,
+   "h": "a3bf23ce84eee26a3673160ce88106321d39e5720912d8a2de969a37954fe39a"
   },
   {
    "p": "game/js/attach.js",
@@ -511,8 +512,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 56992,
-   "h": "a45edd8d510bafd42da606c3f042556f782b70dc96c1a6b88736b4d049d09522"
+   "s": 57089,
+   "h": "6a5e94250ab17b1cd6cb36448e5f8a2051ed0d40c0f5d2b90280d4f989f04266"
   },
   {
    "p": "game/js/pcrt.js",
@@ -706,18 +707,18 @@
   },
   {
    "p": "main.js",
-   "s": 5671,
-   "h": "2259afaba5deb5dffa3d071aba508158817a9ebf0368422dda3f97fb3c319a33"
+   "s": 5896,
+   "h": "4e832bf0abf274747308070f9911389452bbb952926337a29a7a85553a5134bb"
   },
   {
    "p": "meet.js",
-   "s": 5503,
-   "h": "3ea8eed868fa62eaa3fea1a4c123de9741051b3599a75c27f9ffd01148a794ed"
+   "s": 9880,
+   "h": "69df656374053638ca9171570619f76b86a8e62e70dffc1e61a7b98b7d20b5bf"
   },
   {
    "p": "preload.js",
-   "s": 1135,
-   "h": "37062c2ed7976cecba92104ec54141e5a8607a04486a6b4fc883668fa0b0b2b6"
+   "s": 1229,
+   "h": "26db085eed4364aaf9745f64e50ec87f0bb251f9c1da09ae8adbe16b65be5c48"
   }
  ]
 }
