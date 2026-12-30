@@ -276,7 +276,7 @@ function stepWalk(dt) {
   const mv = Math.hypot(me.x - ox, me.z - oz); if (me.on && !(me.sl > 0)) me.bob += mv * 1.9; crouchTo(dt);
 }
 let swam = 0; const splash = (x, z, n) => { puff(new T.Vector3(x, .1, z), n, 0xe4f3f8, 2.4, .4, 1.6, .7); hiss('lowpass', 1400, 200, .3, .3); };
-function land_() { const drop = me.top - me.y, vy = me.vy; me.vy = 0; if (drop > 2) { shake = Math.max(shake, Math.min(.6, drop * .04)); hiss('lowpass', 500, 90, .15, .3); } const safe = me.blast > 1 ? 1e6 : me.blast ? 24 : 7; me.blast = 0; if (drop > safe && hAt(me.x, me.z) > -1) hurtMe((drop - safe) * 6.5); if (me.sl < 0) { me.sl = 0; if (me.low && Math.hypot(me.mx, me.mz) > 5) goSlide(); } }
+function land_() { const drop = me.top - me.y, vy = me.vy; me.vy = 0; if (drop > 2) { shake = Math.max(shake, Math.min(.6, drop * .04)); hiss('lowpass', 500, 90, .15, .3); } const safe = me.blast ? 24 : 7; me.blast = 0; if (drop > safe && hAt(me.x, me.z) > -1) hurtMe((drop - safe) * 6.5); if (me.sl < 0) { me.sl = 0; if (me.low && Math.hypot(me.mx, me.mz) > 5) goSlide(); } }
 function crouchTo(dt) { me.cr = lerp(me.cr, me.low ? 1 : 0, 1 - Math.exp(-dt * 13)); me.ht = me.low ? 1.02 : headRoom() ? 1.72 : me.ht; me.eh = lerp(me.eh, me.sl > 0 ? 1.02 : me.low ? .72 : 0, 1 - Math.exp(-dt * 13)); }
 // swimming: float at the surface, dive by looking down, come up for air
 function stepSwim(dt, mx, my, l) {

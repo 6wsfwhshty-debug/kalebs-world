@@ -1,5 +1,5 @@
 {
- "version": "1.29.0",
+ "version": "1.29.1",
  "runtime": 1,
  "notes": [
   "In multiplayer, everyone now has their own wanted stars and their own police. If you break the law, they only come for you. Everybody's stars show to the right of their score in the top left.",
@@ -431,8 +431,8 @@
   },
   {
    "p": "game/js/game.js",
-   "s": 104505,
-   "h": "ac96646190e7b2822a27e8dcb30b8e6f4b14d0ca90152b27b10adea4ffcadd8d"
+   "s": 104484,
+   "h": "ca56ac6901a6636eafc2b48bcf1d46133f8f5f820fd3b5eae47f16d1da8526aa"
   },
   {
    "p": "game/js/hunger.js",
@@ -481,8 +481,8 @@
   },
   {
    "p": "game/js/pcplay.js",
-   "s": 52102,
-   "h": "56db8c6f3f10e17f27de0ffbfadf3c539dd1cc2caad561ce7f653d1c3de2fa5f"
+   "s": 52256,
+   "h": "1c9155b7a7c352fd3c5669d92690ddc6e173d7abf27451c512bb84ca6b417751"
   },
   {
    "p": "game/js/pcrt.js",
@@ -606,8 +606,8 @@
   },
   {
    "p": "game/js/rc.js",
-   "s": 12781,
-   "h": "6a590f29c30983d092ad67e423dfe8a64a5e6871fc96a9caf669e3f4ca4a3c4b"
+   "s": 12841,
+   "h": "400e4fb92612cf5857fb4db86f7be95778d137a250271ae98ba0f44fab74b21a"
   },
   {
    "p": "game/js/rebuild.js",
