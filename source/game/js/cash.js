@@ -2,7 +2,7 @@
 "use strict";
 const CASH = { v: 0, el: null }, CASHMAX = 9e13, usd = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 try { if (localStorage.getItem('gw:cashR') !== '1') { localStorage.setItem('gw:cash', '0'); localStorage.setItem('gw:cashR', '1'); } } catch { } // everyone started over at zero, once, with 1.7.1
-try { CASH.v = clamp(Math.round(+localStorage.getItem('gw:cash')) || 0, 0, CASHMAX); } catch { }
+try { CASH.v = clamp(Math.round(+localStorage.getItem('gw:cash')) || 0, 0, CASHMAX); if (localStorage.getItem('gw:cashD') !== '1') { CASH.v = Math.round(CASH.v / 10); localStorage.setItem('gw:cash', String(CASH.v)); localStorage.setItem('gw:cashD', '1'); } } catch { } // divided by ten, once, with 1.35.0
 function drawCash() { const e = CASH.el ??= document.getElementById('cash'); if (e) e.firstChild.textContent = usd(CASH.v); }
 function earn(c, why) {
   c = Math.round(c); if (!(c > 0)) return; CASH.v = Math.min(CASHMAX, CASH.v + c); try { localStorage.setItem('gw:cash', String(CASH.v)); } catch { } drawCash(); const e = CASH.el, b = document.createElement('i'); b.textContent = `+${usd(c)} ${why}`; e.append(b); while (e.querySelectorAll('i').length > 4) e.querySelector('i').remove(); setTimeout(() => b.remove(), 2400); blip(1320, .07, .05, 1760);

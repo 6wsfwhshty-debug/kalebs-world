@@ -6,7 +6,7 @@ const HID = (() => { let v = null; try { v = localStorage.getItem('gw:hid'); } c
 const keepBar = () => { try { if (HU.on && HU.by) localStorage.setItem('gw:hun', JSON.stringify(HU.saved = { v: HU.v, by: HU.by })); else if (HU.saved) localStorage.setItem('gw:hun', JSON.stringify(HU.saved)); else localStorage.removeItem('gw:hun'); } catch { } };
 try { const q = JSON.parse(localStorage.getItem('gw:hun')); if (q && typeof q.by === 'string' && q.v >= 0 && q.v <= 1) HU.saved = { v: q.v, by: q.by }; } catch { }
 try { HU.n = localStorage.getItem('gw:sauce') === '1' ? 1 : 0; } catch { }
-const putSauce = n => { HU.n = n; try { localStorage.setItem('gw:sauce', String(n)); } catch { } if (!n && gun === 'sauce') setGun(HU.back && HU.back !== 'sauce' && guns().includes(HU.back) ? HU.back : 'rifle'); drawGuns(); hud(true); };
+const putSauce = n => { HU.n = n; try { localStorage.setItem('gw:sauce', String(n)); } catch { } if (!n && gun === 'sauce') setGun(HU.back && HU.back !== 'sauce' && guns().includes(HU.back) ? HU.back : null); drawGuns(); hud(true); };
 // it goes wherever you go. Closing the game stops the clock, and it carries on from there next time
 function wakeHungry() { const s = HU.saved; if (HU.on || !s || !booted) return; setHungry(1, 1, 0, s.by); HU.v = s.v; HU.warn = s.v <= .1 ? .1 : s.v <= .25 ? .25 : 1; toast('You are still hungry. The bar is right where you left it.'); }
 // who has it, kept by whoever cast it, so the list still shows people who left

@@ -118,6 +118,6 @@ function stepSound(dt) {
     const s = Math.abs(c.v || 0), at = roars(c.k) ? 60 / (50 + c.sd) : fly_ ? 26 / (22 + c.sd) : 5 / (4 + c.sd); if (drv) v.g.gain.value = .5; else v.g.gain.value = 1; if (fly_) setV(v.L.e, v.dp * (c.boss ? 1.05 : 1), at * .9, 700 + 5000 * Math.exp(-c.sd / 60)); else { const e = c.k === 'tank' ? 2.4 : 1; setV(v.L.e, (e > 1 ? 2.1 : 1.05 + (s % 6) * .16 + s * .07) * v.dp, at * .55 * e, 500 + 2200 * Math.exp(-c.sd / 26)); setV(v.L.r, (.75 + s * .02) * v.dp, at * clamp(s / 14, 0, 1) * 1.1, 500 + 3000 * Math.exp(-c.sd / 22)); } }
 }
 const X_in = () => !!PCX.inside && walking;
-const shotAt = { rifle: ['rifle', .62], sniper: ['sniper', .95], shot: ['shot', .9], pistol: ['pistol', .66], p9: ['pistol', .6], rocket: ['rocket', .85], nade: ['thunk', .4] };
+const shotAt = { rifle: ['rifle', .62], sniper: ['sniper', .95], shot: ['shot', .9], pistol: ['pistol', .66], p9: ['pistol', .6], rocket: ['rocket', .85], nade: ['thunk', .4], rev: ['magnum', .85], snub: ['magnum', .72], smg: ['smg', .55], uzi: ['smg', .52], dmr: ['dmr', .8], lmg: ['mg', .7], dbl: ['shot', 1.05], foam: ['dart', .6] };
 // someone else's gun, heard from where they stand
 function heard(kind, p, vol = 1) { const [n, v] = shotAt[kind] || [kind, .8]; return play(n, { p, vol: v * vol * 1.5, ref: n === 'sniper' || n === 'tank' ? 34 : 20, wet: .45 }); }
